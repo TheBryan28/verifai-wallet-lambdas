@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import unicodedata
 from datetime import datetime, timezone
 
 import boto3
@@ -109,7 +110,7 @@ def lambda_handler(event, context):
     progress.set_stage(analysis_id, progress.PROTECTING_PERSONAL_DATA, pages=len(pages))
     pages = remove_page_furniture([normalize_whitespace(page) for page in pages])
     pseudonymizer = Pseudonymizer()
-    pages = [pseudonymizer.apply(page) for page in pages]
+    pages = pseudonymizer.apply_pages(pages)
     if sum(len(page) for page in pages) < 20:
         raise NoTextFound("The document does not contain readable text")
 
@@ -257,16 +258,133 @@ PII_PATTERNS = [
 ]
 
 
+# ----- person names (local heuristic, no external service) -----
+# A name is 2 to 5 capitalized or uppercase words, optionally joined by particles (de, del, de la, y).
+# It is only taken where the context says a person is named: after a courtesy title, a party role
+# with a colon ("ARRENDATARIO: ...") or a signature label, or before "identificado con", "mayor de
+# edad", "con DNI"... A name found once is replaced in the whole document. Names written without
+# any of these cues are not detected: the consent notice in the app says so.
+_UPPER = "A-ZÁÉÍÓÚÜÑ"
+_LOWER = "a-záéíóúüñ"
+_NAME_WORD = rf"(?:[{_UPPER}][{_LOWER}]+|[{_UPPER}]{{2,}})"
+_PARTICLE = r"(?:de\s+la|de\s+los|de\s+las|del|de|y|DE\s+LA|DE\s+LOS|DEL|DE|Y)"
+_NAME = rf"(?P<name>{_NAME_WORD}(?:[ \t]+(?:{_PARTICLE}[ \t]+)?{_NAME_WORD}){{0,4}})"
+_TITLE = r"(?i:se[ñn]or(?:it)?a?|sr(?:t)?a?\.|sr\.?|don|do[ñn]a|d\.|d[ñn]a\.)"
+_ROLE = (
+    r"(?i:arrendador(?:a)?|arrendatari[oa]|emplead(?:or|ora)|trabajador(?:a)?|comprador(?:a)?|vendedor(?:a)?"
+    r"|prestatari[oa]|prestamista|fiador(?:a)?|codeudor(?:a)?|deudor(?:a)?|acreedor(?:a)?|contratante"
+    r"|contratista|propietari[oa]|inquilin[oa]|consumidor(?:a)?|usuari[oa]|cliente|titular|testigo"
+    r"|beneficiari[oa]|c[óo]nyuge|apoderad[oa]|representante(?:\s+legal)?|promitente\s+(?:comprador|vendedor)(?:a)?"
+    r"|nombre(?:\s+completo)?|firma(?:do)?|fdo\.?)"
+)
+_FOLLOWED_BY = (
+    r"(?i:\s*,?\s*(?:mayor(?:es)?\s+de\s+edad|identificad[oa]s?|con\s+(?:c[ée]dula|c\.?\s?c\.?|dni|nie|pasaporte)"
+    r"|vecin[oa]\s+de|domiciliad[oa]|de\s+nacionalidad|en\s+(?:su\s+)?(?:propio\s+)?nombre|en\s+calidad\s+de"
+    r"|c\.?\s?c\.?\s|dni\s|nie\s))"
+)
+PERSON_PATTERNS = [
+    re.compile(rf"(?<![{_UPPER}{_LOWER}]){_TITLE}[ \t]+{_NAME}"),
+    re.compile(rf"(?<![{_UPPER}{_LOWER}])(?i:yo|el\s+suscrito|la\s+suscrita)\s*,?[ \t]+{_NAME}"),
+    re.compile(rf"(?<![{_UPPER}{_LOWER}]){_ROLE}[ \t]*:[ \t]*{_NAME}"),
+    re.compile(rf"(?<![{_UPPER}{_LOWER}]){_NAME}(?={_FOLLOWED_BY})"),
+]
+# Words that end a name or show it is not a person: roles, contract terms, companies, places, months
+NOT_NAME_WORDS = {
+    "el", "la", "los", "las", "parte", "partes", "contrato", "cláusula", "clausula", "artículo", "articulo",
+    "arrendador", "arrendadora", "arrendatario", "arrendataria", "empleador", "empleadora", "trabajador",
+    "trabajadora", "comprador", "compradora", "vendedor", "vendedora", "prestatario", "prestataria",
+    "prestamista", "fiador", "fiadora", "codeudor", "codeudora", "deudor", "deudora", "acreedor", "acreedora",
+    "contratante", "contratista", "propietario", "propietaria", "inquilino", "inquilina", "consumidor",
+    "consumidora", "usuario", "usuaria", "cliente", "titular", "testigo", "promitente", "representante",
+    "legal", "sociedad", "empresa", "compañía", "compania", "inmobiliaria", "constructora", "banco",
+    "agencia", "fiduciaria", "corporación", "corporacion", "fundación", "fundacion", "grupo", "entidad",
+    "república", "republica", "colombia", "españa", "espana", "bogotá", "bogota", "medellín", "medellin",
+    "cali", "barranquilla", "cartagena", "madrid", "barcelona", "valencia", "sevilla", "ciudad", "municipio",
+    "notaría", "notaria", "registro", "señor", "señora", "don", "doña", "enero", "febrero", "marzo", "abril",
+    "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre", "pesos", "euros",
+    "primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava", "novena", "décima",
+    "objeto", "precio", "canon", "plazo", "firma", "nombre", "identificado", "identificada", "mayor", "con",
+}
+COMPANY_SUFFIX = re.compile(r"^\s*,?\s*(?:S\.?\s?A\.?\s?S\.?|S\.?\s?A\.?|LTDA\.?|S\.?\s?L\.?|S\.?\s?L\.?\s?U\.?|E\.?\s?U\.?)(?![\w])",
+                            re.IGNORECASE)
+
+
+# Capitalized words that start a sentence before the name ("Comparece JUAN PÉREZ, mayor de edad")
+LEADING_WORDS = {"que", "entre", "por", "para", "comparece", "comparecen", "reunidos", "conste", "suscriben",
+                 "nosotros", "yo", "a", "en", "y", "de", "otra", "una", "presente", "intervienen", "interviene"}
+
+
+def _clean_name(raw):
+    """Skips sentence words before the name and cuts it at the first word that cannot be part of it."""
+    words = raw.split()
+    while words and (words[0].lower() in LEADING_WORDS or words[0].lower() in NOT_NAME_WORDS):
+        words.pop(0)
+    kept = []
+    for word in words:
+        # "la", "los", "las" belong to the name after "de" ("López de la Torre")
+        in_particle = word.lower() in {"la", "los", "las"} and kept and kept[-1].lower() == "de"
+        if word.lower() in NOT_NAME_WORDS and not in_particle:
+            break
+        kept.append(word)
+    words = kept
+    while words and words[-1].lower() in {"de", "del", "y", "la", "los", "las"}:
+        words.pop()
+    return " ".join(words)
+
+
+def find_person_names(text):
+    """Names of people the document introduces, with how they were found (for the tests)."""
+    names = []
+    for index, pattern in enumerate(PERSON_PATTERNS):
+        for match in pattern.finditer(text):
+            if COMPANY_SUFFIX.match(text[match.end("name"):]):
+                continue
+            name = _clean_name(match.group("name"))
+            # A single word is only trusted after a courtesy title ("don Pérez")
+            if len(name.split()) >= 2 or (index == 0 and name):
+                names.append(name)
+    return names
+
+
+def _name_key(name):
+    return " ".join(strip_accents(name).lower().split())
+
+
+def strip_accents(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
 class Pseudonymizer:
     """Replaces personal data with stable tokens such as [EMAIL_1], consistent across pages.
 
     The token map only lives in memory during this invocation: the report refers to
-    tokens, never to the original values. Person names are not detected by these
-    patterns (see Amazon Comprehend DetectPiiEntities for that).
+    tokens, never to the original values. Person names are found with the contextual
+    heuristic above, so a name written without any cue can still reach the model.
     """
 
     def __init__(self):
         self.seen = {label: {} for label, _ in PII_PATTERNS}
+        self.seen["PERSON"] = {}
+
+    def apply_pages(self, pages):
+        """Names are collected from the whole document first, so a name introduced on page 3
+        is also replaced where it appears on page 1 without any cue."""
+        names = {}
+        for page in pages:
+            for name in find_person_names(page):
+                names.setdefault(_name_key(name), name)
+        # Longest first, so "Juan Pérez Gómez" is replaced before "Juan Pérez"
+        patterns = []
+        for key in sorted(names, key=len, reverse=True):
+            token = self.seen["PERSON"].setdefault(key, f"[PERSON_{len(self.seen['PERSON']) + 1}]")
+            words = [re.escape(w) for w in names[key].split()]
+            patterns.append((re.compile(r"(?<!\w)" + r"\s+".join(words) + r"(?!\w)", re.IGNORECASE), token))
+        result = []
+        for page in pages:
+            for pattern, token in patterns:
+                page = pattern.sub(token, page)
+            result.append(self.apply(page))
+        return result
 
     def apply(self, text):
         for label, pattern in PII_PATTERNS:

@@ -3,13 +3,13 @@ import hashlib, importlib.util, io, json, os, shutil, sys, tempfile, types
 import numpy as np
 from botocore.exceptions import ClientError
 
-# Usage: python lambdas/tests/e2e_test.py   (needs boto3, numpy, pypdf and snowballstemmer installed)
-W = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# Usage: python tests/e2e_test.py   (needs boto3, numpy, pypdf and snowballstemmer installed)
+W = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))  # repository root
 SP = tempfile.mkdtemp(prefix="verifai-e2e-")
 os.environ.update(AWS_DEFAULT_REGION="eu-south-2", AWS_REGION="eu-south-2", BUCKET="verifai-auditoria",
                   ANALYSES_TABLE="verifai-analyses", MODEL_ID="eu.test-claude", CORPUS_DIR=f"{SP}/corpus-tmp")
 shutil.rmtree(f"{SP}/corpus-tmp", ignore_errors=True)
-sys.path.insert(0, f"{W}/lambdas/shared")
+sys.path.insert(0, f"{W}/shared")
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -86,7 +86,7 @@ for name, text, meta in [
     s3.objects[f"corpus-source/CO/2026-11/{name}.txt"] = text.encode()
     s3.objects[f"corpus-source/CO/2026-11/{name}.json"] = json.dumps(meta).encode()
 
-ic = load("index_corpus", f"{W}/lambdas/index-corpus/app.py")
+ic = load("index_corpus", f"{W}/index-corpus/app.py")
 ic.s3, ic.bedrock = s3, bedrock
 ctx = types.SimpleNamespace(get_remaining_time_in_millis=lambda: 600_000)
 out = ic.lambda_handler({"code": "co", "version": "2026-11", "activate": True}, ctx)
@@ -111,7 +111,7 @@ try:
 except ic.TimeBudgetExceeded: pass
 
 # ---- extract segmentation ----
-ex = load("extract_app", f"{W}/lambdas/extract/app.py")
+ex = load("extract_app", f"{W}/extract/app.py")
 filler = " ".join(["texto"] * 60)
 page1 = f"CONTRATO DE ARRENDAMIENTO\nEntre las partes, con cédula de ciudadanía No. 79.123.456 y correo ana@example.com.\nPRIMERA.- OBJETO. {filler}\nSEGUNDA.- Corta."
 page2 = f"CLÁUSULA 3. PENALIZACIÓN. Si el arrendatario termina antes pagará 24 meses, conforme al art. 24 de la Ley 820 de 2003. {filler}\n" \
@@ -132,7 +132,7 @@ print("FALLBACK", [(b["heading"], b["word_count"]) for b in blocks])
 assert len(blocks) == 3 and all(b["word_count"] <= 400 for b in blocks)
 
 # ---- analyze ----
-an = load("analyze_app", f"{W}/lambdas/analyze/app.py")
+an = load("analyze_app", f"{W}/analyze/app.py")
 an.s3, an.bedrock = s3, bedrock
 s3.objects["processed/abc/text.json"] = json.dumps({"country": "CO", "clauses": clauses}).encode()
 result = an.lambda_handler({"analysis_id": "abc", "bucket": "verifai-auditoria", "processed_key": "processed/abc/text.json"}, None)
