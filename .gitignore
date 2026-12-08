@@ -14,3 +14,6 @@ __pycache__/
 # Secrets
 .env
 *.key
+
+# Evaluation outputs (contain model answers about the test contracts)
+tests/eval/results/
