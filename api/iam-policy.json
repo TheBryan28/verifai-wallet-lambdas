@@ -1,0 +1,78 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadGlobalConfig",
+      "Effect": "Allow",
+      "Action": "dynamodb:GetItem",
+      "Resource": "arn:aws:dynamodb:eu-south-2:353503499788:table/verifai-config",
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "dynamodb:LeadingKeys": [
+            "GLOBAL"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "IncrementDailyQuota",
+      "Effect": "Allow",
+      "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:eu-south-2:353503499788:table/verifai-config",
+      "Condition": {
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "QUOTA#*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "IncrementSessionAndClientQuotas",
+      "Effect": "Allow",
+      "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:eu-south-2:353503499788:table/verifai-session-quotas"
+    },
+    {
+      "Sid": "SignSessionTokens",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Sign",
+        "kms:GetPublicKey"
+      ],
+      "Resource": "arn:aws:kms:eu-south-2:353503499788:key/9ef33348-0ecc-4b07-823a-2f51440cd4f8"
+    },
+    {
+      "Sid": "ManageAnalyses",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:DeleteItem"
+      ],
+      "Resource": "arn:aws:dynamodb:eu-south-2:353503499788:table/verifai-analyses"
+    },
+    {
+      "Sid": "SignUploadUrls",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::verifai-auditoria/uploads/*"
+    },
+    {
+      "Sid": "DeleteUserDocuments",
+      "Effect": "Allow",
+      "Action": "s3:DeleteObject",
+      "Resource": [
+        "arn:aws:s3:::verifai-auditoria/uploads/*",
+        "arn:aws:s3:::verifai-auditoria/processed/*",
+        "arn:aws:s3:::verifai-auditoria/reports/*"
+      ]
+    },
+    {
+      "Sid": "SignReportUrls",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::verifai-auditoria/reports/*"
+    }
+  ]
+}
