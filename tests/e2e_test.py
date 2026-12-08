@@ -43,6 +43,7 @@ class FakeBedrock:
     def __init__(self):
         self.embeds = 0; self.converse_calls = []; self.tools = []
         self.citation_style = "ids"; self.judge_label = "pertinent"
+        self.misnumbered_answers = 0  # answers that number clauses by their heading, as models did
     def invoke_model(self, modelId, body, **kw):
         self.embeds += 1
         return {"body": io.BytesIO(json.dumps({"embedding": fake_vector(json.loads(body)["inputText"])}).encode())}
@@ -59,7 +60,9 @@ class FakeBedrock:
                     "stopReason": "tool_use", "usage": {"inputTokens": 300, "outputTokens": 50}}
         texts = dict(re.findall(r'<source id="([^"]+)"[^>]*>\n(.*?)\n</source>', prompt, re.S))
         findings = []
-        for idx, attributes in re.findall(r'<clause index="(\d+)"([^>]*)>', prompt):
+        misnumber = self.misnumbered_answers > 0
+        self.misnumbered_answers -= misnumber
+        for idx, attributes in re.findall(r'<clause id="c(\d+)"([^>]*)>', prompt):
             ids = re.search(r'sources="([^"]*)"', attributes)
             first = ids.group(1).split(",")[0] if ids and ids.group(1) else ""
             if self.citation_style == "free":
@@ -73,7 +76,8 @@ class FakeBedrock:
             else:
                 quote = " ".join(texts[first].split()[:12]) if self.citation_style == "quoted" else "texto que no aparece en ninguna norma"
                 citations = [{"source_id": first, "quote": quote}, {"source_id": "INVENTED-99", "quote": "x"}]
-            findings.append({"clause_index": int(idx), "risk": "high" if "penaliz" in prompt else "low",
+            number = max(1, int(idx) - 1) if misnumber else int(idx)  # preamble and PRIMERA both become c1
+            findings.append({"clause_id": f"c{number}", "risk": "high" if "penaliz" in prompt else "low",
                              "category": "abusive_clause", "explanation": "e", "citations": citations})
         return {"output": {"message": {"content": [{"toolUse": {"name": "report_findings", "input": {"findings": findings}}}]}},
                 "stopReason": "tool_use", "usage": usage}
@@ -197,6 +201,23 @@ assert report["usage"]["judge"]["llm_calls"] == 1 and bedrock.tools[-1] == "judg
 assert sum(report["pertinence_summary"].values()) == len(all_citations(report))
 prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]["messages"][0]["content"][0]["text"]
 assert prompt.count('<source id="CO-ley-820-2003-art24"') == 1, "sources must be deduplicated"
+
+# ---- clause ids: a model that numbers clauses by their heading is retried, never trusted ----
+calls = bedrock.tools.count("report_findings")
+bedrock.misnumbered_answers = 1
+_, report = run()
+assert bedrock.tools.count("report_findings") - calls == 2, "misnumbered answer must be retried once"
+assert all(f["evaluated"] for f in report["findings"]), "the retry answered every clause"
+bedrock.misnumbered_answers = 2  # wrong twice: duplicated c1 is dropped, the last clause has no finding
+_, report = run()
+assert [f["evaluated"] for f in report["findings"]] == [False] + [True] * (len(clauses) - 2) + [False],     [f["evaluated"] for f in report["findings"]]
+assert an.assignment_problems(clauses, [{"clause_id": f"c{c['index']}"} for c in clauses]) == {}
+assert an.assignment_problems(clauses, [{"clause_id": "c1"}, {"clause_id": "C1"}, {"clause_id": "c99"}]) ==     {"duplicated": [1], "missing": [c["index"] for c in clauses[1:]], "unknown": ["99"]}
+assert an.finding_index({"clause_id": " c7 "}) == 7 and an.finding_index({"clause_index": 4}) == 4
+assert an.finding_index({"clause_id": "CLÁUSULA 3"}) is None
+prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]
+assert '<clause id="c1"' in prompt["messages"][0]["content"][0]["text"] and "index=" not in prompt["messages"][0]["content"][0]["text"]
+assert "not ids" in prompt["system"][0]["text"]
 
 # ---- pertinence: score above the threshold, judge against, quote not in the source ----
 bedrock.citation_style = "quoted"

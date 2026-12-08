@@ -392,7 +392,9 @@ signer should negotiate. "low": worth knowing. "none": no issue found.
 - coverage "partial_eu_only" means national law is not included: say so when it matters.
 - Write explanation and recommendation in {language}, in plain words for a non-lawyer, at most \
 three sentences each.
-- Call the report_findings tool exactly once, with exactly one entry per clause."""
+- Identify each clause in clause_id only by the id attribute of its <clause> tag (c1, c2, ...). The \
+numbers or ordinals in the headings (PRIMERA, CLÁUSULA 3, 5.) are part of the text, not ids.
+- Call the report_findings tool exactly once, with exactly one entry per clause id."""
 
 SYSTEM_PROMPT = """You review contract clauses for a person who is about to sign, and you warn them about \
 clauses that are abusive or contrary to the law of their jurisdiction.
@@ -429,7 +431,7 @@ FINDINGS_TOOL = {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "clause_index": {"type": "integer"},
+                        "clause_id": {"type": "string", "description": "The id attribute of the <clause>, e.g. c3"},
                         "risk": {"type": "string", "enum": RISK_LEVELS},
                         "category": {"type": "string", "enum": [
                             "abusive_clause", "contrary_to_law", "unclear_terms", "informational"]},
@@ -441,7 +443,7 @@ FINDINGS_TOOL = {
                             "required": ["source_id", "quote"],
                         }},
                     },
-                    "required": ["clause_index", "risk", "category", "explanation", "citations"],
+                    "required": ["clause_id", "risk", "category", "explanation", "citations"],
                 },
             },
         },
@@ -475,7 +477,8 @@ def build_prompt(clauses, sources_per_clause, country, coverage, with_sources=Tr
                          f"article=\"{escape(source.get('article', ''))}\">\n{escape(source['text'])}\n</source>")
         parts.append("</sources>")
     for clause, sources in zip(clauses, sources_per_clause):
-        attributes = f"index=\"{clause['index']}\" heading=\"{escape(clause['heading'])}\""
+        # Opaque ids: models tend to use the number in the heading ("CLÁUSULA 3") instead of a numeric index
+        attributes = f"id=\"c{clause['index']}\" heading=\"{escape(clause['heading'])}\""
         if with_sources:
             attributes += f" sources=\"{escape(','.join(s['id'] for s in sources))}\""
         parts.append(f"<clause {attributes}>\n{escape(clause['text'])}\n</clause>")
@@ -490,8 +493,8 @@ def analyze_clauses(provider, settings, clauses, sources_per_clause, country, co
     tool = FINDINGS_TOOL if with_sources else FINDINGS_TOOL_NO_RAG
     prompt = build_prompt(clauses, sources_per_clause, country, coverage, with_sources)
 
-    usages = []
-    for _ in range(2):  # one retry if the model answers without calling the tool
+    usages, raw_findings = [], None
+    for attempt in range(2):  # one retry without the tool call, or with findings on the wrong clauses
         result = provider.call(system, prompt, tool, MAX_TOKENS)
         usages.append(result.usage)
         if result.truncated and len(clauses) > 1:
@@ -503,10 +506,17 @@ def analyze_clauses(provider, settings, clauses, sources_per_clause, country, co
             return first + second, usages + first_usage + second_usage
         tool_input = result.tool_input
         if tool_input and isinstance(tool_input.get("findings"), list):
-            if with_sources:
-                return verify_findings(clauses, sources_per_clause, tool_input["findings"]), usages
-            return collect_free_findings(clauses, tool_input["findings"]), usages
-    raise LlmOutputInvalid(f"No report_findings call for clauses {[c['index'] for c in clauses]}")
+            raw_findings = tool_input["findings"]
+            problems = assignment_problems(clauses, raw_findings)
+            if not problems:
+                break
+            print(json.dumps({"event": "findings_assignment_problem", "attempt": attempt + 1, **problems}))
+    if raw_findings is None:
+        raise LlmOutputInvalid(f"No report_findings call for clauses {[c['index'] for c in clauses]}")
+    # After the retry, clauses without a finding are reported as not evaluated
+    if with_sources:
+        return verify_findings(clauses, sources_per_clause, raw_findings), usages
+    return collect_free_findings(clauses, raw_findings), usages
 
 
 def citation_parts(citation):
@@ -516,11 +526,44 @@ def citation_parts(citation):
     return str(citation), ""
 
 
+CLAUSE_ID = re.compile(r"^c(\d+)$")
+
+
+def finding_index(finding):
+    """The clause a finding belongs to: clause_id "c3" -> 3 (an integer clause_index is accepted too)."""
+    if not isinstance(finding, dict):
+        return None
+    match = CLAUSE_ID.match(str(finding.get("clause_id", "")).strip().lower())
+    if match:
+        return int(match.group(1))
+    return finding.get("clause_index") if isinstance(finding.get("clause_index"), int) else None
+
+
+def assignment_problems(clauses, raw_findings):
+    """Duplicated, missing or unknown clause ids: a sign that the model numbered the clauses itself."""
+    seen = [finding_index(f) for f in raw_findings]
+    expected = {c["index"] for c in clauses}
+    duplicated = sorted({i for i in seen if i is not None and seen.count(i) > 1})
+    missing = sorted(expected - set(seen))
+    unknown = sorted({i for i in seen if i not in expected}, key=str)
+    if not (duplicated or missing or unknown):
+        return {}
+    return {"duplicated": duplicated, "missing": missing, "unknown": [str(i) for i in unknown]}
+
+
 def findings_by_index(raw_findings):
-    by_index = {}
+    """One finding per clause. If a clause still has several, none is used: any of them could belong to
+    another clause, and a warning under the wrong heading is worse than "not evaluated"."""
+    by_index, duplicated = {}, set()
     for finding in raw_findings:
-        if isinstance(finding, dict) and isinstance(finding.get("clause_index"), int):
-            by_index.setdefault(finding["clause_index"], finding)
+        index = finding_index(finding)
+        if index is None:
+            continue
+        if index in by_index:
+            duplicated.add(index)
+        by_index.setdefault(index, finding)
+    for index in duplicated:
+        del by_index[index]
     return by_index
 
 
