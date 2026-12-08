@@ -111,9 +111,11 @@ verifai-auditoria/
 lambdas/
 ├── extract/app.py         Lambda extract
 ├── analyze/app.py         Lambda analyze
+├── analyze/llm.py         proveedores del modelo: Bedrock y Vertex AI
 ├── index-corpus/app.py    Lambda index-corpus
 ├── shared/lexical.py      tokenizador y BM25, compartido por analyze e index-corpus
 ├── tests/e2e_test.py      prueba local de punta a punta
+├── tests/eval/            evaluación con repeticiones (run_eval.py)
 ├── build.sh               genera los .zip para Lambda
 └── build/                 extract.zip, analyze.zip, index-corpus.zip
 ```
@@ -583,8 +585,17 @@ Los datos personales se reemplazan por marcas estables, coherentes entre página
 | `[CO_ID_n]` | Cédula colombiana después de "C.C." o "cédula" |
 | `[TAX_ID_n]` | NIT después de "NIT" (se procesa antes que los teléfonos para que sus dígitos no se confundan con uno) |
 | `[PHONE_n]` | Teléfonos de España y Colombia, aunque el PDF los parta en dos líneas |
+| `[PERSON_n]` | Nombres de personas (de 2 a 5 palabras con mayúscula inicial, con partículas como «de la») detectados por su contexto |
 
-La equivalencia entre marcas y valores solo existe en memoria durante la ejecución y nunca se guarda. **Los nombres de personas no se detectan** (sección 11).
+La equivalencia entre marcas y valores solo existe en memoria durante la ejecución y nunca se guarda.
+
+**Nombres de personas.** Se detectan con una heurística local, sin servicios externos. Un nombre se reconoce cuando aparece en uno de estos contextos:
+- después de un tratamiento: `señor(a)`, `Sr./Sra.`, `don/doña`, `D./Dña.`;
+- después de `Yo,` o `el suscrito`;
+- después de un rol seguido de dos puntos: `ARRENDATARIO:`, `Firma:`, `Nombre:`, `Fdo.:`…;
+- antes de `mayor de edad`, `identificado con`, `con cédula/DNI`…
+
+Se excluyen roles, nombres de empresas (`S.A.S.`, `S.L.`…), encabezados, ciudades y meses. Los nombres se buscan primero en todas las páginas y después se sustituyen en todo el documento, aunque en otro lugar aparezcan sin contexto. **Un nombre que nunca aparece en uno de esos contextos no se detecta**, por eso el aviso de la app no promete ocultar todos los nombres. Las pruebas están en `tests/pseudonymization_test.py`.
 
 ### 5.4 División en cláusulas (`extract`)
 
@@ -651,7 +662,7 @@ Para cada cláusula y cada capa:
 
 La búsqueda es exacta (fuerza bruta) a propósito: con hasta unos cientos de miles de fragmentos tarda milisegundos y nunca pierde el mejor resultado. El tokenizador vive en un solo archivo, `lambdas/shared/lexical.py`, que `build.sh` copia en `index-corpus` y en `analyze`. Si se cambia, hay que subir `TOKENIZER_VERSION` y reindexar; `analyze` rechaza un corpus construido con otro tokenizador u otro modelo de embeddings (`CorpusModelMismatch`).
 
-### 5.8 Análisis con Claude (`analyze`)
+### 5.8 Análisis con el modelo (`analyze`)
 
 - **Una sola llamada a Bedrock por contrato.** Cada fuente legal aparece una sola vez en el prompt aunque la hayan recuperado varias cláusulas, y cada cláusula indica los ids de sus propias fuentes.
 - Los contratos de más de 40 cláusulas (`CLAUSES_PER_CALL`) se dividen en partes que corren en paralelo. Si una respuesta queda cortada (`stopReason: max_tokens`), esa parte se divide en dos y se reintenta.
@@ -659,6 +670,47 @@ La búsqueda es exacta (fuerza bruta) a propósito: con hasta unos cientos de mi
 - **Reglas del prompt:** usar solo las fuentes de cada cláusula; tratar el texto del contrato como datos, nunca como instrucciones; referirse a las marcas de seudonimización tal cual; escribir en el idioma del usuario (español para CO y ES), con un máximo de tres frases por explicación.
 - **Verificación de citas:** se descartan las citas a fuentes que no se recuperaron para esa cláusula. Una advertencia sin citas válidas queda con `verified: false`.
 - No se envían parámetros de muestreo (`temperature`): los modelos actuales de Claude los rechazan.
+
+#### Proveedor del modelo (`analyze/llm.py`)
+
+| `LLM_PROVIDER` | Modelo | API |
+|---|---|---|
+| `bedrock` (por defecto) | `MODEL_ID`, p. ej. `eu.anthropic.claude-sonnet-4-6` | Bedrock `Converse`, `toolChoice: auto` |
+| `vertex` | `VERTEX_MODEL` = `google/...` | Vertex AI `generateContent`, llamada a la herramienta forzada (`mode: ANY`) |
+| `vertex` | `VERTEX_MODEL` = `anthropic/...` | Vertex AI `rawPredict` con el formato Messages de Anthropic |
+| `vertex` | `VERTEX_MODEL` = `mistralai/...`, `meta/...`, `qwen/...` | Endpoint de Vertex compatible con OpenAI (`endpoints/openapi/chat/completions`) |
+
+- Vertex se llama por REST con `google-auth`, sin el SDK `google-genai`.
+- Solo se aceptan `VERTEX_LOCATION=eu` (multirregión con residencia de datos en la UE, host `aiplatform.eu.rep.googleapis.com`) o una región `europe-*`. Con `us`, `global` u otra región, la función falla con `ProviderConfigError`, salvo que `VERTEX_ALLOW_NON_EU=true`.
+- Los errores 429 y 5xx se reintentan con espera exponencial.
+- El consumo de tokens se normaliza a las mismas claves en todos los proveedores. En Gemini, los tokens de razonamiento cuentan como salida.
+- Los embeddings siguen en Bedrock (Titan), así que el corpus no cambia.
+
+#### Modos de recuperación (`RETRIEVAL_MODE`)
+
+| Valor | Qué hace |
+|---|---|
+| `hybrid` (por defecto) | Referencias explícitas + vectorial + BM25 fusionados con RRF (sección 5.7) |
+| `vector` / `lexical` | Solo uno de los dos rankings, para la ablación |
+| `none` | **Línea base sin RAG**: no hay embeddings ni fuentes en el prompt. El modelo cita de memoria con los campos `norm`, `article` y `quote`. Después, cada cita se busca en el corpus (comparando el número o el nombre de la norma y el artículo) y se etiqueta como `found_in_corpus`, `nonexistent_article` (la norma está en el corpus, pero ese artículo no) o `not_in_corpus`. En este modo, `verified` es siempre `false` para los avisos. |
+
+#### Pertinencia de las citas (`PERTINENCE_CHECK`)
+
+El modelo da cada cita como `{source_id, quote}`, donde `quote` es la frase de la fuente que apoya el aviso. Luego, cada cita se revisa así:
+
+1. Si **no** es una referencia explícita y su similitud coseno con la cláusula es al menos `PERTINENCE_MIN_COSINE` (0.45), se acepta: `{"method": "score", "label": "pertinent"}`.
+2. Si no, se comprueba la **cita textual**: al menos el 90 % de sus palabras deben aparecer en la fuente, en el mismo orden (sin contar tildes, mayúsculas ni puntuación). Si la cita no está en la fuente, se descarta (`quote_not_in_source`).
+3. Con `quote+judge` (por defecto), las citas que quedan van a un **juez LLM**, en **una sola llamada por contrato**, con la herramienta `judge_citations`. El juez responde `pertinent`, `partial` o `not_pertinent`, con un motivo. Las referencias explícitas siempre pasan por el juez, porque el contrato puede citar un artículo que no aplica.
+4. Las citas `not_pertinent` o `quote_not_in_source` pasan a `discarded_citations`. Si a un aviso no le queda ninguna cita, se marca con `verified: false`.
+
+- Con `quote`, se omite el juez. Con `off`, no se comprueba la pertinencia.
+- El juez usa `JUDGE_MODEL` o, si no se define, el mismo modelo. Su consumo se registra aparte, en `usage.judge`.
+
+#### Overrides para evaluaciones
+
+`analyze` acepta un campo opcional `overrides` en el evento: `retrieval_mode`, `llm_provider`, `model`, `pertinence_check`, `pertinence_min_cosine`, `judge_model` y `run_label`. Una clave desconocida produce `InvalidOverrides`.
+
+Step Functions nunca envía este campo: solo llega en una invocación directa, que requiere `lambda:InvokeFunction`. Así, las pruebas no cambian lo que usa la app y no obligan a redesplegar. Lo usa `tests/eval/run_eval.py` (sección 8.4).
 
 ### 5.9 Informe (`reports/{id}/report.json`)
 
@@ -693,7 +745,16 @@ La búsqueda es exacta (fuerza bruta) a propósito: con hasta unos cientos de mi
 }
 ```
 
-El informe incluye además `model_id` (el perfil de inferencia de `MODEL_ID`). Valores de `risk`: `high`, `medium`, `low`, `none`. Valores de `category`: `abusive_clause`, `contrary_to_law`, `unclear_terms`, `informational`.
+El informe incluye además `llm_provider`, `model_id`, `retrieval_mode`, `pertinence_check`, `pertinence_min_cosine`, `elapsed_seconds` y, si se usó, `run_label`. Valores de `risk`: `high`, `medium`, `low`, `none`. Valores de `category`: `abusive_clause`, `contrary_to_law`, `unclear_terms`, `informational`.
+
+**Campos añadidos por la comprobación de pertinencia:**
+- Cada cita lleva `quote`, `match` (`reference`, `hybrid`, `vector` o `lexical`), `cosine` y `pertinence` (`{"method": "score|quote|judge", "label": "...", "reason": "..."}`).
+- Un aviso puede llevar `discarded_citations`.
+- El informe añade `pertinence_summary` (recuento por etiqueta) y `usage.judge`.
+
+**En el modo `none`**, las citas son `{norm, article, quote, corpus_check}`, más `source_id`, `url`, `layer` y `quote_in_source` cuando se encuentran en el corpus.
+
+La app ignora los campos que no conoce.
 
 ---
 
@@ -759,7 +820,17 @@ Las tres: **Python 3.13, x86_64**, handler **`app.lambda_handler`**.
 | `extract` | `MAX_SIZE_BYTES` | No | `10485760` | 10 MB |
 | `extract` | `REQUIRE_CHECKSUM` | No | `false` | `true` cuando suba la app |
 | `analyze` | `ANALYSES_TABLE` | Sí | | `verifai-analyses`. Sin ella el análisis funciona, pero la app no ve las etapas |
-| `analyze` | `MODEL_ID` | Sí | | ID del perfil de inferencia EU de Claude |
+| `analyze` | `LLM_PROVIDER` | No | `bedrock` | `bedrock` o `vertex` (sección 5.8) |
+| `analyze` | `MODEL_ID` | Con `bedrock` | | ID del perfil de inferencia EU de Claude |
+| `analyze` | `VERTEX_MODEL` | Con `vertex` | | `editor/modelo`, p. ej. `google/gemini-3.8-flash` |
+| `analyze` | `VERTEX_PROJECT` | Con `vertex` | | ID del proyecto de Google Cloud |
+| `analyze` | `VERTEX_LOCATION` | No | `eu` | `eu` o `europe-*`; cualquier otra se rechaza |
+| `analyze` | `GCP_WIF_CONFIG` | Con `vertex` | | JSON de configuración de la federación (sección 7.6). No es un secreto |
+| `analyze` | `VERTEX_MAX_ATTEMPTS` / `VERTEX_READ_TIMEOUT` | No | `5` / `600` | Reintentos ante 429/5xx y espera máxima de la respuesta, en segundos |
+| `analyze` | `RETRIEVAL_MODE` | No | `hybrid` | `hybrid`, `vector`, `lexical` o `none` |
+| `analyze` | `PERTINENCE_CHECK` | No | `quote+judge` | `quote+judge`, `quote` u `off` |
+| `analyze` | `PERTINENCE_MIN_COSINE` | No | `0.45` | Por debajo de este valor, la cita pasa a la cita textual y al juez. Se calibra con la evaluación |
+| `analyze` | `JUDGE_MODEL` / `JUDGE_MAX_TOKENS` | No | el de análisis / `8000` | Modelo del juez de pertinencia, del mismo proveedor |
 | `analyze` | `BEDROCK_REGION` | No | Región de la Lambda | |
 | `analyze` | `EMBEDDING_MODEL_ID` | No | `amazon.titan-embed-text-v2:0` | Debe coincidir con `meta.json` del corpus |
 | `analyze` | `TOP_K_NATIONAL` / `TOP_K_PARENT` | No | `4` / `2` | Fuentes por cláusula y capa |
@@ -819,7 +890,7 @@ Las tres: **Python 3.13, x86_64**, handler **`app.lambda_handler`**.
 }
 ```
 
-Si usas `GUARDRAIL_ID`, agrega `bedrock:ApplyGuardrail`. La política permite tanto Claude (`anthropic`) como Amazon Nova (`amazon.nova`), para poder cambiar de modelo solo con la variable `MODEL_ID`. Cada perfil de inferencia necesita **dos permisos**: el del perfil (`inference-profile/...`) y el del modelo base (`foundation-model/...`) en las regiones a las que el perfil envía las solicitudes.
+Con `LLM_PROVIDER=vertex` no hace falta ningún permiso de AWS adicional. La federación firma una petición `sts:GetCallerIdentity` con las credenciales temporales del rol, y esa acción no necesita permiso. Si usas `GUARDRAIL_ID`, agrega `bedrock:ApplyGuardrail`. La política permite tanto Claude (`anthropic`) como Amazon Nova (`amazon.nova`), para poder cambiar de modelo solo con la variable `MODEL_ID`. Cada perfil de inferencia necesita **dos permisos**: el del perfil (`inference-profile/...`) y el del modelo base (`foundation-model/...`) en las regiones a las que el perfil envía las solicitudes.
 
 `index-corpus-access`:
 
@@ -1063,25 +1134,103 @@ Los estados `Check*` existen porque, si una Lambda devuelve un resultado sin el 
 
 - Retry policy: antigüedad máxima del evento 1 hora, 10 reintentos. Dead-letter queue: `audit-eventbridge-dlq`.
 
+### 7.6 Vertex AI con federación de identidades (opcional)
+
+Solo hace falta para usar `LLM_PROVIDER=vertex`, o configuraciones de Vertex en la evaluación.
+
+La Lambda se autentica en Google con las credenciales temporales de su propio rol de AWS: Google las verifica y devuelve un token de corta duración. **No se guarda ninguna clave de Google.** Sustituye `<PROJECT>` (ID del proyecto de Google Cloud), `<PROJECT_NUMBER>`, `<AWS_ACCOUNT>` y `<ROLE>` (el nombre del rol de ejecución de `analyze`, el que aparece en **Configuration → Permissions**).
+
+```bash
+gcloud config set project <PROJECT>
+gcloud services enable aiplatform.googleapis.com sts.googleapis.com iamcredentials.googleapis.com
+
+# 1. Pool y proveedor AWS: solo el rol de analyze de esta cuenta puede usarlo
+gcloud iam workload-identity-pools create verifai-aws --location=global --display-name="VerifAI AWS"
+gcloud iam workload-identity-pools providers create-aws verifai-analyze \
+  --location=global --workload-identity-pool=verifai-aws --account-id=<AWS_ACCOUNT> \
+  --attribute-condition="attribute.aws_role=='arn:aws:sts::<AWS_ACCOUNT>:assumed-role/<ROLE>'"
+
+# 2. Cuenta de servicio con el permiso mínimo para llamar a modelos
+gcloud iam service-accounts create verifai-vertex --display-name="VerifAI analyze"
+gcloud projects add-iam-policy-binding <PROJECT> \
+  --member="serviceAccount:verifai-vertex@<PROJECT>.iam.gserviceaccount.com" --role="roles/aiplatform.user"
+
+# 3. El rol de AWS puede actuar como esa cuenta de servicio
+gcloud iam service-accounts add-iam-policy-binding verifai-vertex@<PROJECT>.iam.gserviceaccount.com \
+  --role="roles/iam.workloadIdentityUser" \
+  --member="principalSet://iam.googleapis.com/projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/verifai-aws/attribute.aws_role/arn:aws:sts::<AWS_ACCOUNT>:assumed-role/<ROLE>"
+
+# 4. Archivo de configuración (no contiene secretos)
+gcloud iam workload-identity-pools create-cred-config \
+  projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/verifai-aws/providers/verifai-analyze \
+  --service-account=verifai-vertex@<PROJECT>.iam.gserviceaccount.com --aws --output-file=verifai-wif.json
+```
+
+5. En `analyze`, define estas variables de entorno:
+   - `GCP_WIF_CONFIG` = el contenido de `verifai-wif.json`, en una sola línea;
+   - `VERTEX_PROJECT` = `<PROJECT>`;
+   - `VERTEX_LOCATION` = `eu`;
+   - `VERTEX_MODEL` = el modelo, por ejemplo `google/gemini-3.8-flash`.
+
+   En Lambda, `google-auth` toma las credenciales de AWS de las variables de entorno del runtime; no usa el servicio de metadatos.
+6. **Modelos de terceros** (Claude, Mistral, Llama en Vertex): habilítalos antes en **Model Garden** y comprueba que estén disponibles en `eu` o en la región `europe-*` elegida.
+7. Recomendado: restringe la ubicación de los recursos del proyecto a la UE con la política de organización `constraints/gcp.resourceLocations` (`in:eu-locations`).
+8. Prueba: invoca `analyze` con un evento de prueba que incluya `"overrides": {"llm_provider": "vertex", "model": "google/gemini-3.8-flash"}` y un `processed_key` existente. Errores frecuentes:
+   - `ProviderCallError: Vertex AI 403`: falta el permiso del paso 3, o la condición del proveedor no coincide con el ARN del rol.
+   - `404`: el modelo no está disponible en esa ubicación.
+
 ---
 
 ## 8. Pruebas y códigos de error
 
 ### 8.1 Prueba local (hecha)
 
-Desde la carpeta que contiene `lambdas/`, con `boto3`, `numpy`, `pypdf` y `snowballstemmer` instalados:
+Desde la raíz del repositorio, con `boto3`, `numpy`, `pypdf` y `snowballstemmer` instalados (`google-auth` no hace falta: las pruebas simulan el HTTP de Vertex):
 
 ```bash
-python3 lambdas/tests/e2e_test.py
+python3 -X utf8 tests/e2e_test.py                 # index-corpus -> extract -> analyze
+python3 -X utf8 tests/pseudonymization_test.py    # nombres propios y datos personales
+python3 -I -X utf8 api/tests/check_api.py api api/events
+python3 -I -X utf8 tests/eval/metrics_test.py     # métricas de la evaluación
 ```
 
-La prueba simula S3 y Bedrock en memoria y cubre: indexación con artículos derogados, bloques de jurisprudencia, reutilización de la caché, activación del manifiesto y corte por tiempo; seudonimización; división en cláusulas (unión de cortas, división de largas, prosa que no debe tomarse como encabezado, páginas de inicio, modo sin encabezados); referencias explícitas; una sola llamada a Bedrock por contrato con fuentes sin duplicar; partes en paralelo; y eliminación de citas inventadas.
+La prueba de extremo a extremo simula S3 y Bedrock en memoria y cubre:
+- **Indexación:** artículos derogados, bloques de jurisprudencia, reutilización de la caché, activación del manifiesto y corte por tiempo.
+- **Seudonimización.**
+- **División en cláusulas:** unión de las cortas, división de las largas, prosa que no debe tomarse como encabezado, páginas de inicio y modo sin encabezados.
+- **Análisis:** referencias explícitas; una sola llamada por contrato, con fuentes sin duplicar; partes en paralelo; eliminación de citas inventadas.
+- **Funciones nuevas:**
+  - los modos `vector`, `lexical` y `none` (citas `found_in_corpus`, `nonexistent_article` y `not_in_corpus`);
+  - la pertinencia (umbral, juez a favor y en contra, cita textual inexistente sin llamar al juez, `quote` y `off`);
+  - los `overrides` inválidos;
+  - los adaptadores de Vertex (Gemini, Claude y compatible con OpenAI, reintento ante 429, error 400 y rechazo de regiones fuera de la UE);
+  - un análisis completo por Vertex.
 
 Encontró dos fallos que ya están corregidos: el ordinal colombiano `ARTÍCULO 5o.` y un problema de concurrencia en el stemmer de español.
 
 ### 8.2 Prueba en AWS
 
-Fase 8 de la guía.
+Fase 8 de la guía. Para la API (cabeceras, borrado y límite de `/sessions`), usa `api/tests/live_check.py` (ver `api/README.md`).
+
+### 8.4 Evaluación con repeticiones
+
+`tests/eval/run_eval.py` hace dos cosas:
+- analiza cada contrato una vez por la API;
+- invoca `analyze` directamente con `overrides` para cada configuración (con o sin RAG, Bedrock o Vertex) y repetición (3 por defecto).
+
+Calcula P/R/F1, las citas descartadas, la tasa de artículos inexistentes de la línea base, el acuerdo entre repeticiones y la kappa de Fleiss. Al terminar, lo borra todo. Las instrucciones están en `tests/eval/README.md`.
+
+Quien lo ejecute necesita estos permisos:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": "arn:aws:lambda:eu-south-2:<AWS_ACCOUNT>:function:analyze"},
+    {"Effect": "Allow", "Action": ["s3:GetObject", "s3:DeleteObject"], "Resource": "arn:aws:s3:::verifai-auditoria/reports/*"}
+  ]
+}
+```
 
 ### 8.3 Códigos de error (`error_message`)
 
@@ -1102,7 +1251,10 @@ Fase 8 de la guía.
 | `CorpusNotFound` | `analyze` | Falta el manifiesto o algún archivo de la capa |
 | `CorpusModelMismatch` | `analyze` | Corpus construido con otro modelo de embeddings u otro tokenizador |
 | `EmptyDocument` | `analyze` | No hay cláusulas |
-| `LlmOutputInvalid` | `analyze` | Claude no devolvió las advertencias estructuradas tras un reintento |
+| `LlmOutputInvalid` | `analyze` | El modelo no devolvió las advertencias estructuradas tras un reintento |
+| `ProviderConfigError` | `analyze` | Falta `MODEL_ID`, `VERTEX_MODEL` o `VERTEX_PROJECT`, o `VERTEX_LOCATION` está fuera de la UE |
+| `ProviderCallError` | `analyze` | Vertex AI respondió con error después de los reintentos (403: federación; 404: modelo o ubicación) |
+| `InvalidOverrides` | `analyze` | Invocación directa con un `overrides` desconocido o con un valor inválido |
 | `Lambda.ResourceNotFoundException` | Step Functions | La Lambda no existe en la región |
 
 Errores propios de `index-corpus` (aparecen al ejecutarla desde la consola): `InvalidRequest` (código o versión inválidos, o capa padre sin activar), `SourceNotFound` (no hay `.txt` en la carpeta), `InvalidSource` (falta el `.json` o el campo `norm`), `TimeBudgetExceeded` (volver a ejecutar) y `ManifestChanged` (alguien modificó el manifiesto al mismo tiempo; volver a ejecutar).
@@ -1154,6 +1306,8 @@ Conviene pasar a búsqueda aproximada (FAISS con HNSW) o a un servicio administr
 - El rol de `analyze` no puede leer `uploads/`: solo ve texto seudonimizado.
 - El texto del contrato se trata como datos en el prompt, y las citas inventadas se eliminan.
 - Bedrock se usa mediante un perfil de inferencia EU: los datos no salen de la UE.
+- Vertex AI (opcional) solo acepta la multirregión `eu` o regiones `europe-*`, y se autentica por federación de identidades, sin claves guardadas.
+- Las citas pasan por una comprobación de pertinencia (umbral, cita textual y juez LLM). Las que no se sostienen se retiran del informe.
 - El registro de invocaciones de Bedrock permanece apagado.
 - Cifrado en reposo: cifrado por defecto de S3; usar una llave KMS propia si se requiere.
 - La app debe indicar que el informe lo genera una IA y que no es asesoría jurídica (transparencia del AI Act de la UE).
@@ -1169,7 +1323,8 @@ Conviene pasar a búsqueda aproximada (FAISS con HNSW) o a un servicio administr
 | Indexar y activar CO, EU y ES | ☐ | Fases 5 y 6 |
 | Reglas de ciclo de vida de S3 y TTL de DynamoDB | ☐ | Fase 2 |
 | PDF escaneados | No soportado | Textract asíncrono (`StartDocumentTextDetection`) |
-| Nombres de personas en los documentos | No se seudonimizan | Amazon Comprehend `DetectPiiEntities` |
+| Nombres de personas en los documentos | Heurística local por contexto (sección 5.3); los nombres sin contexto no se detectan | Un modelo NER local, o Amazon Comprehend `DetectPiiEntities` |
+| Calibrar `PERTINENCE_MIN_COSINE` | Valor inicial 0.45 | Ejecutar `run_eval.py --min-cosine 1.01` y comparar la etiqueta del juez con la similitud coseno |
 | Medir la calidad de la búsqueda | Falta | 50 a 100 cláusulas con su artículo esperado; medir recall@k antes de ajustar |
 | Reranking | No implementado | API `Rerank` de Bedrock sobre los candidatos fusionados |
 | Devolver la cuota si falla por un error interno | No implementado | Lambda pequeña en la rama `MarkFailed` |
