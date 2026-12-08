@@ -271,6 +271,24 @@ for cited, expected in [
     ("Ley 1581 de 2013", ["Ley 1581 de 2012 (protección de datos personales)"]),  # number wins over a wrong year
 ]:
     assert an.match_norm(cited, NORMS) == expected, (cited, an.match_norm(cited, NORMS))
+# Names of the 2026-12 corpus: dates inside a name are not the norm's number
+NORMS_ES = ["Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976)",
+            "Ley 29/1994 de Arrendamientos Urbanos (LAU)", "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+            "Ley 16/2011 de contratos de crédito al consumo (derogada con efectos de 25 de enero de 2027 por el Real Decreto-ley 44/2026)",
+            "Ley de 23 de julio de 1908 sobre nulidad de los contratos de préstamos usurarios (Ley de Represión de la Usura)",
+            "Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)",
+            "Código de Comercio (Decreto 410 de 1971)", "Ley 45 de 1990 (intermediación financiera; art. 72: sanción por el cobro de intereses en exceso)"]
+for cited, expected in [
+    ("Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos", [NORMS_ES[1]]),
+    ("Código Civil", [NORMS_ES[0]]),
+    ("Ley de Represión de la Usura", [NORMS_ES[4]]),
+    ("Ley 5/2019", [NORMS_ES[2]]),
+    ("Ley Orgánica 3/2018", [NORMS_ES[5]]),
+    ("Ley 16/2011", [NORMS_ES[3]]),
+    ("Código de Comercio, Decreto 410 de 1971", [NORMS_ES[6]]),
+    ("Ley 45 de 1990", [NORMS_ES[7]]),
+]:
+    assert an.match_norm(cited, NORMS_ES) == expected, (cited, an.match_norm(cited, NORMS_ES))
 assert an.normalize_article("Artículo 24.") == "24" and an.normalize_article("art. 1o") == "1"
 assert an.normalize_article("5 bis") == "5bis" and an.normalize_article("ÚNICO") == "unico"
 assert an.quote_in_source("pago de una indemnizacion equivalente", "...y pago de una indemnización equivalente al precio")

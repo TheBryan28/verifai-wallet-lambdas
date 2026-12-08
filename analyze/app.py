@@ -762,12 +762,19 @@ NORM_ALIASES = {
     "derechos de los consumidores": "2011/83",
 }
 NORM_NUMBER = re.compile(r"\d+(?:/\d+)*")
+SLASHED_NUMBER = re.compile(r"\d+/\d+(?:/\d+)*")
+TYPED_NUMBER = re.compile(r"\b(?:ley(?:\s+org[aá]nica)?|decreto(?:[\s-]+ley)?|real\s+decreto(?:[\s-]+(?:legislativo|ley))?"
+                          r"|directiva|reglamento|conpes)\b(?:\s*\(ue\))?\s+(\d+)", re.IGNORECASE)
 
 
 def norm_id(norm):
-    """The number that identifies a norm: 'Ley 1480 de 2011' -> '1480', 'Directiva 93/13/CEE' -> '93/13'."""
-    found = NORM_NUMBER.search(norm)
-    return found.group(0) if found else None
+    """The number that identifies a norm: 'Ley 1480 de 2011' -> '1480', 'Directiva 93/13/CEE' -> '93/13',
+    'Código de Comercio (Decreto 410 de 1971)' -> '410'. Dates are not numbers of a norm:
+    'Código Civil (Real Decreto de 24 de julio de 1889)' -> None, so it is matched by its name."""
+    found = SLASHED_NUMBER.search(norm) or TYPED_NUMBER.search(norm)
+    if not found:
+        return None
+    return found.group(1) if found.re is TYPED_NUMBER else found.group(0)
 
 
 def match_norm(cited_norm, corpus_norms):
