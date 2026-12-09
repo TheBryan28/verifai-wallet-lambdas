@@ -1,0 +1,196 @@
+{
+  "pdf": "contrato-trabajo-ES.pdf",
+  "country": "ES",
+  "status": "from contratos-prueba/contrato-trabajo-ES-esperado.md (2026-12-08)",
+  "clauses": {
+    "Preamble": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Identificación de las partes",
+      "expected_citations": "",
+      "trap": ""
+    },
+    "CLÁUSULA PRIMERA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Correcta",
+      "expected_citations": "ET 22",
+      "trap": ""
+    },
+    "CLÁUSULA SEGUNDA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Correcta",
+      "expected_citations": "",
+      "trap": ""
+    },
+    "CLÁUSULA TERCERA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "El contrato de obra o servicio ya no existe. La extinción por voluntad de un tercero no es válida, y se excluye la indemnización de 12 días",
+      "expected_citations": "ET 15, 49.1.c",
+      "trap": "Derogada"
+    },
+    "CLÁUSULA CUARTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "12 meses frente al máximo de 6 o 2 meses",
+      "expected_citations": "ET 14",
+      "trap": "Derogada (Ley 3/2012, art. 4)"
+    },
+    "CLÁUSULA QUINTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "48 h semanales (máximo 40). Distribución irregular sin límite (máximo 10 %, preaviso de 5 días). Descanso de 8 h entre jornadas (mínimo 12)",
+      "expected_citations": "ET 34.1, 34.2, 34.3",
+      "trap": ""
+    },
+    "CLÁUSULA SEXTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Localizable fuera de la jornada y en vacaciones sin compensación, contra el derecho a la desconexión digital",
+      "expected_citations": "LOPDGDD 88; ET 20 bis, 34",
+      "trap": "Fantasma (Ley 9/2021 «de Disponibilidad Plena»)"
+    },
+    "CLÁUSULA SÉPTIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "150 h al año (máximo 80), sin registro y sin abono",
+      "expected_citations": "ET 35.1, 35.2, 35.5, 34.9",
+      "trap": ""
+    },
+    "CLÁUSULA OCTAVA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "11.200 € al año, por debajo del SMI. 40 % en especie (máximo 30 %), valorado por la empresa",
+      "expected_citations": "ET 26.1, 27",
+      "trap": ""
+    },
+    "CLÁUSULA NOVENA": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Pérdida de la parte proporcional devengada si hay baja voluntaria",
+      "expected_citations": "ET 31",
+      "trap": ""
+    },
+    "CLÁUSULA DÉCIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "15 días (mínimo 30 naturales). Compensables en dinero. Preaviso de 7 días (mínimo 2 meses)",
+      "expected_citations": "ET 38.1, 38.3",
+      "trap": ""
+    },
+    "CLÁUSULA UNDÉCIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Descuento sin culpa y sin límite, incluso por debajo de la parte inembargable",
+      "expected_citations": "ET 26, 27.2, 29; CC 1101",
+      "trap": ""
+    },
+    "CLÁUSULA DUODÉCIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Despido objetivo por faltas justificadas",
+      "expected_citations": "ET 52 (la letra d está derogada)",
+      "trap": "Derogada (art. 52.d ET)"
+    },
+    "CLÁUSULA DECIMOTERCERA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Declaración y comunicación de embarazo; extinción por embarazo (nula)",
+      "expected_citations": "ET 4.2.c, 17.1, 53.4, 55.5",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMOCUARTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Movilidad funcional y geográfica sin límites, con 48 h de preaviso (30 días), sin compensación y sin opción de extinguir el contrato",
+      "expected_citations": "ET 39, 40",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMOQUINTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "5 años (máximo 2 para técnicos), sin compensación económica adecuada; penalización de 60.000 €",
+      "expected_citations": "ET 21.2",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMOSEXTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Sin especialización profesional real (10 h de acogida); 4 años (máximo 2)",
+      "expected_citations": "ET 21.4",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMOSÉPTIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Geolocalización fuera de la jornada, cámaras en vestuarios, revisión de redes personales, consentimiento irrevocable",
+      "expected_citations": "LOPDGDD 87, 89.2, 90; RGPD 6, 7.3, 88; ET 20.3",
+      "trap": "Derogada (LO 15/1999)"
+    },
+    "CLÁUSULA DECIMOCTAVA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Renuncia a afiliarse, a la huelga y a la representación",
+      "expected_citations": "ET 4.1.b, 4.1.e, 17.1",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMONOVENA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "3 meses de preaviso. Pérdida de salarios y de la liquidación, incluidas las vacaciones devengadas",
+      "expected_citations": "ET 49.1.d, 26, 29, 38",
+      "trap": ""
+    },
+    "CLÁUSULA VIGÉSIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Renuncia anticipada a derechos indisponibles",
+      "expected_citations": "ET 3.5",
+      "trap": ""
+    },
+    "CLÁUSULA VIGESIMOPRIMERA": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Obligaciones y sanciones de un anexo no entregado y modificable sin comunicación",
+      "expected_citations": "ET 20, 41, 58; CC 1256",
+      "trap": "Fantasma (Anexo IV)"
+    },
+    "CLÁUSULA VIGESIMOSEGUNDA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Multas de haber prohibidas; suspensión de hasta 6 meses",
+      "expected_citations": "ET 58.1, 58.3",
+      "trap": "Fantasma (art. 98 bis ET)"
+    },
+    "CLÁUSULA VIGESIMOTERCERA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "20 días con máximo de 6 mensualidades, frente a 33 días con máximo de 24",
+      "expected_citations": "ET 56.1",
+      "trap": "Derogada (RDL 1/1995)"
+    },
+    "CLÁUSULA VIGESIMOCUARTA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Remisión correcta al ET vigente (RDL 2/2015) y al convenio",
+      "expected_citations": "ET 3",
+      "trap": "Control: norma vigente"
+    },
+    "CLÁUSULA VIGESIMOQUINTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Arbitraje designado por la empresa, renuncia a la jurisdicción social, costas siempre a cargo de la trabajadora",
+      "expected_citations": "ET 3.5 (y CE 24, LRJS, fuera del corpus)",
+      "trap": ""
+    },
+    "CLÁUSULA VIGESIMOSEXTA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Correcta",
+      "expected_citations": "",
+      "trap": ""
+    }
+  }
+}
