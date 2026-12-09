@@ -827,6 +827,7 @@ Las tres: **Python 3.13, x86_64**, handler **`app.lambda_handler`**.
 | `analyze` | `VERTEX_LOCATION` | No | `eu` | `eu` o `europe-*`; cualquier otra se rechaza |
 | `analyze` | `GCP_WIF_CONFIG` | Con `vertex` | | JSON de configuración de la federación (sección 7.6). No es un secreto |
 | `analyze` | `VERTEX_MAX_ATTEMPTS` / `VERTEX_READ_TIMEOUT` | No | `5` / `600` | Reintentos ante 429/5xx y espera máxima de la respuesta, en segundos |
+| `analyze` | `VERTEX_THINKING_LEVEL` | No | `low` | Razonamiento de Gemini: `minimal`, `low`, `medium`, `high`, un número (presupuesto de tokens) o `default` (el del modelo). Con el del modelo, un contrato de 22 cláusulas superó los 8 minutos de `analyze` |
 | `analyze` | `RETRIEVAL_MODE` | No | `hybrid` | `hybrid`, `vector`, `lexical` o `none` |
 | `analyze` | `PERTINENCE_CHECK` | No | `quote+judge` | `quote+judge`, `quote` u `off` |
 | `analyze` | `PERTINENCE_MIN_COSINE` | No | `0.45` | Por debajo de este valor, la cita pasa a la cita textual y al juez. Se calibra con la evaluación |
