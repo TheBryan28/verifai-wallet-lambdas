@@ -242,7 +242,10 @@ def remove_page_furniture(pages):
 # Order matters: the most specific patterns run first.
 PII_PATTERNS = [
     ("EMAIL", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
-    ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,4})?\b")),
+    # A line break may split an IBAN in a PDF. A group after a break must start with a digit, so a
+    # capitalized word on the next line is not taken
+    ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}(?:(?:[ ]|[ ]?\n(?=\d))?[A-Z0-9]{4}){3,7}"
+                        r"(?:(?:[ ]|[ ]?\n(?=\d))?[A-Z0-9]{1,4})?\b")),
     ("CARD", re.compile(r"(?<!\d)(?:\d[ -]?){13,19}(?!\d)")),
     ("ES_ID", re.compile(r"\b[XYZ]?\d{7,8}-?[A-HJ-NP-TV-Z]\b")),
     ("CO_ID", re.compile(

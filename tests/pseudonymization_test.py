@@ -71,6 +71,12 @@ check("counts include PERSON", p.counts().get("PERSON") == 1, str(p.counts()))
 (out,), _ = pseudonymize("ANA MARÍA SUÁREZ, identificada con cédula de ciudadanía No. 52.345.678 de Bogotá")
 check("name and cédula", "[PERSON_1]" in out and "[CO_ID_1]" in out and "52.345.678" not in out, out)
 
+# An IBAN split by a line break is replaced whole, and a capitalized word on the next line is kept
+(out,), _ = pseudonymize("cuenta de cargo IBAN ES91 2100 0418 4502\n0005 1332. En adelante, el Socio.")
+check("IBAN across a line break", "[IBAN_1]" in out and "1332" not in out and "0005" not in out, repr(out))
+(out,), _ = pseudonymize("IBAN ES91 2100 0418 4502 0005 1332\nCLAUSULAS")
+check("IBAN keeps the next line", "[IBAN_1]" in out and "CLAUSULAS" in out, repr(out))
+
 # The contract used by the end-to-end test keeps its clause structure
 fixture = os.path.join(ROOT, "tests", "fixtures", "contrato-arrendamiento-prueba.pdf")
 with open(fixture, "rb") as f:
