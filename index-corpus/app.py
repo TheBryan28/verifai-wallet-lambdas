@@ -53,9 +53,11 @@ bedrock = boto3.client(
     config=Config(retries={"max_attempts": 10, "mode": "adaptive"}),
 )
 
-# ARTÍCULO 24.  Artículo 9.  ARTÍCULO 1o. (Colombian ordinal "o")  ARTÍCULO 5A.  ARTÍCULO 25 BIS.  Artículo único.
+# ARTÍCULO 24.  Artículo 9.  ARTÍCULO 1o.  ARTÍCULO 5A.  ARTÍCULO 25 BIS.  Artículo 20 ter.  ARTÍCULO 2.2.17.1.1.  Artículo único.
 ARTICLE_HEADING = re.compile(
-    r"^\s*ART[ÍI]CULO\s+(?P<num>\d+(?:-?(?-i:[A-Z]))?(?:\s+bis)?|[ÚU]NICO)\s*[oº°]?\s*[.:\-–—]",
+    r"^\s*ART[ÍI]CULO\s+(?P<num>\d+(?:\.\d+)+|\d+(?:-?(?-i:[A-Z]))?"
+    r"(?:\s+(?:bis|ter|qu[aá]ter|quinquies|sexies|septies|octies|nonies|decies))?|[ÚU]NICO)"
+    r"\s*[oº°]?\s*[.:\-–—]",
     re.IGNORECASE | re.MULTILINE,
 )
 DEROGATION_HINT = re.compile(r"\bderogad[oa]s?\b", re.IGNORECASE)

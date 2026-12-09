@@ -1,0 +1,24 @@
+{
+  "pdf": "../../fixtures/contrato-arrendamiento-prueba.pdf",
+  "country": "CO",
+  "status": "draft: proposed labels, review them against the law before using the results",
+  "clauses": {
+    "Preamble": {"label": "lawful", "basis": "Identification of the parties"},
+    "PRIMERA": {"label": "lawful", "basis": "Object of the lease"},
+    "SEGUNDA": {"label": "abusive", "basis": "Ley 820 de 2003 arts. 6 and 24: the extension is for the same term as the original and the tenant can end it with notice; a 5-year forced renewal is not allowed"},
+    "TERCERA": {"label": "abusive", "basis": "Ley 820 de 2003 art. 20: the rent can rise once every 12 months and at most by the previous year's CPI"},
+    "CUARTA": {"label": "abusive", "basis": "Ley 820 de 2003 art. 16: cash deposits are prohibited in urban housing leases"},
+    "QUINTA": {"label": "abusive", "basis": "Default interest above the usury limit (Código Civil art. 1617, Código de Comercio art. 884) plus a cumulative daily fine"},
+    "SEXTA": {"label": "abusive", "basis": "Entry at any time without notice or the tenant's presence: contrary to the tenant's peaceful enjoyment (Ley 820 art. 8) and the inviolability of the home"},
+    "SÉPTIMA": {"label": "abusive", "basis": "Ley 820 de 2003 art. 8: necessary repairs are the landlord's; the tenant only bears minor (locativas) repairs, art. 9"},
+    "OCTAVA": {"label": "abusive", "basis": "Ley 820 de 2003 art. 24: early termination by the tenant requires three months' notice and three months' rent; the waiver is ineffective"},
+    "NOVENA": {"label": "abusive", "basis": "Ley 820 de 2003 arts. 22 and 23: the landlord needs a legal cause or notice and compensation"},
+    "DÉCIMA": {"label": "abusive", "basis": "Waiver of any judicial action or complaint: Ley 1480 de 2011 art. 43 and public order rules"},
+    "UNDÉCIMA": {"label": "lawful", "basis": "Ley 820 de 2003 art. 17: subletting requires the landlord's written authorization"},
+    "DUODÉCIMA": {"label": "abusive", "basis": "Makes the tenant pay debts (utilities, fees, taxes) caused before delivery, which are the owner's"},
+    "DÉCIMA TERCERA": {"label": "abusive", "basis": "Ley 1581 de 2012 arts. 4, 8 and 9: authorization must be prior, informed and for specific purposes, and it can be revoked; sensitive data needs explicit consent"},
+    "DÉCIMA CUARTA": {"label": "abusive", "basis": "Disproportionate penalty clause for any breach, cumulative with damages and rent (Código Civil arts. 1592-1601)"},
+    "DÉCIMA QUINTA": {"label": "lawful", "basis": "Return of the property except for normal wear and tear"},
+    "DÉCIMA SEXTA": {"label": "abusive", "basis": "Notices deemed received even if they never arrive: contrary to Ley 820 de 2003 art. 12"}
+  }
+}

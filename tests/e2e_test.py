@@ -3,13 +3,14 @@ import hashlib, importlib.util, io, json, os, shutil, sys, tempfile, types
 import numpy as np
 from botocore.exceptions import ClientError
 
-# Usage: python lambdas/tests/e2e_test.py   (needs boto3, numpy, pypdf and snowballstemmer installed)
-W = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# Usage: python tests/e2e_test.py   (needs boto3, numpy, pypdf and snowballstemmer installed)
+W = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))  # repository root
 SP = tempfile.mkdtemp(prefix="verifai-e2e-")
 os.environ.update(AWS_DEFAULT_REGION="eu-south-2", AWS_REGION="eu-south-2", BUCKET="verifai-auditoria",
                   ANALYSES_TABLE="verifai-analyses", MODEL_ID="eu.test-claude", CORPUS_DIR=f"{SP}/corpus-tmp")
 shutil.rmtree(f"{SP}/corpus-tmp", ignore_errors=True)
-sys.path.insert(0, f"{W}/lambdas/shared")
+sys.path.insert(0, f"{W}/shared")
+sys.path.insert(0, f"{W}/analyze")  # analyze/app.py imports llm.py
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -36,22 +37,50 @@ def fake_vector(text, dims=1024):
     return (v / np.linalg.norm(v)).tolist()
 
 class FakeBedrock:
-    def __init__(self): self.embeds = 0; self.converse_calls = []
+    """Embeddings plus a Converse model. citation_style: "ids" (plain ids, older prompt), "quoted" (objects
+    with a sentence copied from the source), "bad_quote" (objects with a quote that is not in the source)
+    or "free" (baseline without RAG). judge_label answers every item of judge_citations."""
+    def __init__(self):
+        self.embeds = 0; self.converse_calls = []; self.tools = []
+        self.citation_style = "ids"; self.judge_label = "pertinent"
+        self.misnumbered_answers = 0  # answers that number clauses by their heading, as models did
     def invoke_model(self, modelId, body, **kw):
         self.embeds += 1
         return {"body": io.BytesIO(json.dumps({"embedding": fake_vector(json.loads(body)["inputText"])}).encode())}
     def converse(self, **req):
-        self.converse_calls.append(req)
-        prompt = req["messages"][0]["content"][0]["text"]
         import re
+        self.converse_calls.append(req)
+        tool = req["toolConfig"]["tools"][0]["toolSpec"]["name"]
+        self.tools.append(tool)
+        prompt = req["messages"][0]["content"][0]["text"]
+        usage = {"inputTokens": 1000, "outputTokens": 200}
+        if tool == "judge_citations":
+            judgments = [{"id": i, "label": self.judge_label, "reason": "r"} for i in re.findall(r'<item id="([^"]+)"', prompt)]
+            return {"output": {"message": {"content": [{"toolUse": {"name": tool, "input": {"judgments": judgments}}}]}},
+                    "stopReason": "tool_use", "usage": {"inputTokens": 300, "outputTokens": 50}}
+        texts = dict(re.findall(r'<source id="([^"]+)"[^>]*>\n(.*?)\n</source>', prompt, re.S))
         findings = []
-        for idx, ids in re.findall(r'<clause index="(\d+)"[^>]*sources="([^"]*)"', prompt):
-            first = ids.split(",")[0] if ids else ""
-            findings.append({"clause_index": int(idx), "risk": "high" if "penaliz" in prompt else "low",
-                             "category": "abusive_clause", "explanation": "e",
-                             "citations": [first, "INVENTED-99"] if first else []})
+        misnumber = self.misnumbered_answers > 0
+        self.misnumbered_answers -= misnumber
+        for idx, attributes in re.findall(r'<clause id="c(\d+)"([^>]*)>', prompt):
+            ids = re.search(r'sources="([^"]*)"', attributes)
+            first = ids.group(1).split(",")[0] if ids and ids.group(1) else ""
+            if self.citation_style == "free":
+                citations = [{"norm": "Ley 820 de 2003", "article": "Artículo 24", "quote": "con preaviso de tres meses"},
+                             {"norm": "Ley 820 de 2003", "article": "999"},
+                             {"norm": "Ley 9999 de 2020", "article": "1"}]
+            elif not first:
+                citations = []
+            elif self.citation_style == "ids":
+                citations = [first, "INVENTED-99"]
+            else:
+                quote = " ".join(texts[first].split()[:12]) if self.citation_style == "quoted" else "texto que no aparece en ninguna norma"
+                citations = [{"source_id": first, "quote": quote}, {"source_id": "INVENTED-99", "quote": "x"}]
+            number = max(1, int(idx) - 1) if misnumber else int(idx)  # preamble and PRIMERA both become c1
+            findings.append({"clause_id": f"c{number}", "risk": "high" if "penaliz" in prompt else "low",
+                             "category": "abusive_clause", "explanation": "e", "citations": citations})
         return {"output": {"message": {"content": [{"toolUse": {"name": "report_findings", "input": {"findings": findings}}}]}},
-                "stopReason": "tool_use", "usage": {"inputTokens": 1000, "outputTokens": 200}}
+                "stopReason": "tool_use", "usage": usage}
 
 class FakeDynamo:
     def __init__(self): self.stages = []
@@ -86,7 +115,7 @@ for name, text, meta in [
     s3.objects[f"corpus-source/CO/2026-11/{name}.txt"] = text.encode()
     s3.objects[f"corpus-source/CO/2026-11/{name}.json"] = json.dumps(meta).encode()
 
-ic = load("index_corpus", f"{W}/lambdas/index-corpus/app.py")
+ic = load("index_corpus", f"{W}/index-corpus/app.py")
 ic.s3, ic.bedrock = s3, bedrock
 ctx = types.SimpleNamespace(get_remaining_time_in_millis=lambda: 600_000)
 out = ic.lambda_handler({"code": "co", "version": "2026-11", "activate": True}, ctx)
@@ -111,7 +140,7 @@ try:
 except ic.TimeBudgetExceeded: pass
 
 # ---- extract segmentation ----
-ex = load("extract_app", f"{W}/lambdas/extract/app.py")
+ex = load("extract_app", f"{W}/extract/app.py")
 filler = " ".join(["texto"] * 60)
 page1 = f"CONTRATO DE ARRENDAMIENTO\nEntre las partes, con cédula de ciudadanía No. 79.123.456 y correo ana@example.com.\nPRIMERA.- OBJETO. {filler}\nSEGUNDA.- Corta."
 page2 = f"CLÁUSULA 3. PENALIZACIÓN. Si el arrendatario termina antes pagará 24 meses, conforme al art. 24 de la Ley 820 de 2003. {filler}\n" \
@@ -132,28 +161,240 @@ print("FALLBACK", [(b["heading"], b["word_count"]) for b in blocks])
 assert len(blocks) == 3 and all(b["word_count"] <= 400 for b in blocks)
 
 # ---- analyze ----
-an = load("analyze_app", f"{W}/lambdas/analyze/app.py")
+an = load("analyze_app", f"{W}/analyze/app.py")
+llm = an.llm
 an.s3, an.bedrock = s3, bedrock
+llm._providers[("bedrock", "eu.test-claude")] = llm.BedrockProvider("eu.test-claude", client=bedrock)
 s3.objects["processed/abc/text.json"] = json.dumps({"country": "CO", "clauses": clauses}).encode()
-result = an.lambda_handler({"analysis_id": "abc", "bucket": "verifai-auditoria", "processed_key": "processed/abc/text.json"}, None)
-report = json.loads(s3.objects[result["report_key"]])
+EVENT = {"analysis_id": "abc", "bucket": "verifai-auditoria", "processed_key": "processed/abc/text.json"}
+
+def run(overrides=None, analysis_id="abc"):
+    event = {**EVENT, "analysis_id": analysis_id}
+    if overrides is not None:
+        event["overrides"] = overrides
+    out = an.lambda_handler(event, None)
+    return out, json.loads(s3.objects[out["report_key"]])
+
+def all_citations(report, key="citations"):
+    return [c for f in report["findings"] for c in f.get(key, [])]
+
+result, report = run()
 print("STAGES", dynamo.stages)
 assert dynamo.stages == ["SEARCHING_LAW", "ANALYZING_WITH_AI", "PREPARING_REPORT"], dynamo.stages
 print("RESULT", result, "llm_calls", report["usage"]["llm_calls"], "summary", report["summary"])
-assert report["usage"]["llm_calls"] == 1, "expected one Bedrock call per contract"
+assert report["usage"]["llm_calls"] == 1, "expected one analysis call per contract"
 assert result["corpus_version"] == "CO@2026-11"
+assert report["llm_provider"] == "bedrock" and report["model_id"] == "eu.test-claude"
+assert report["retrieval_mode"] == "hybrid" and report["pertinence_check"] == "quote+judge"
 pen = [f for f in report["findings"] if f["clause_heading"].startswith("CLÁUSULA 3")][0]
 print("PENALTY FINDING", json.dumps(pen, ensure_ascii=False))
-assert all(c["source_id"] != "INVENTED-99" for f in report["findings"] for c in f["citations"])
+assert all(c["source_id"] != "INVENTED-99" for c in all_citations(report))
+assert not any(k.startswith("_") for f in report["findings"] for k in f), "working fields leaked into the report"
 srcs = an.retrieve_sources(clauses[[c["heading"] for c in clauses].index(pen["clause_heading"])]["text"], [an._layer_cache["corpus/CO/2026-11/"]])
-print("PENALTY SOURCES", [(s["id"], s["match"]) for s in srcs])
+print("PENALTY SOURCES", [(s["id"], s["match"], s["cosine"]) for s in srcs])
 assert srcs[0]["id"] == "CO-ley-820-2003-art24" and srcs[0]["match"] == "reference"
 assert pen["page"] == 2
-prompt = bedrock.converse_calls[-1]["messages"][0]["content"][0]["text"]
+# The explicit reference always goes to the judge; it answered "pertinent", so the citation stays
+art24 = [c for c in pen["citations"] if c["source_id"] == "CO-ley-820-2003-art24"][0]
+assert art24["pertinence"] == {"method": "judge", "label": "pertinent", "reason": "r"}, art24
+assert report["usage"]["judge"]["llm_calls"] == 1 and bedrock.tools[-1] == "judge_citations"
+assert sum(report["pertinence_summary"].values()) == len(all_citations(report))
+prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]["messages"][0]["content"][0]["text"]
 assert prompt.count('<source id="CO-ley-820-2003-art24"') == 1, "sources must be deduplicated"
-# CLAUSES_PER_CALL split + max_tokens split
+
+# ---- clause ids: a model that numbers clauses by their heading is retried, never trusted ----
+calls = bedrock.tools.count("report_findings")
+bedrock.misnumbered_answers = 1
+_, report = run()
+assert bedrock.tools.count("report_findings") - calls == 2, "misnumbered answer must be retried once"
+assert all(f["evaluated"] for f in report["findings"]), "the retry answered every clause"
+bedrock.misnumbered_answers = 2  # wrong twice: duplicated c1 is dropped, the last clause has no finding
+_, report = run()
+assert [f["evaluated"] for f in report["findings"]] == [False] + [True] * (len(clauses) - 2) + [False],     [f["evaluated"] for f in report["findings"]]
+assert an.assignment_problems(clauses, [{"clause_id": f"c{c['index']}"} for c in clauses]) == {}
+assert an.assignment_problems(clauses, [{"clause_id": "c1"}, {"clause_id": "C1"}, {"clause_id": "c99"}]) ==     {"duplicated": [1], "missing": [c["index"] for c in clauses[1:]], "unknown": ["99"]}
+assert an.finding_index({"clause_id": " c7 "}) == 7 and an.finding_index({"clause_index": 4}) == 4
+assert an.finding_index({"clause_id": "CLÁUSULA 3"}) is None
+prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]
+assert '<clause id="c1"' in prompt["messages"][0]["content"][0]["text"] and "index=" not in prompt["messages"][0]["content"][0]["text"]
+assert "not ids" in prompt["system"][0]["text"]
+
+# ---- pertinence: score above the threshold, judge against, quote not in the source ----
+bedrock.citation_style = "quoted"
+judge_calls = bedrock.tools.count("judge_citations")
+_, report = run({"pertinence_min_cosine": -1})
+assert bedrock.tools.count("judge_citations") == judge_calls + 1, "the explicit reference still goes to the judge"
+methods = {c["pertinence"]["method"] for c in all_citations(report)}
+assert methods == {"score", "judge"}, methods
+assert all(c["quote"] for c in all_citations(report))
+
+bedrock.judge_label = "not_pertinent"
+_, report = run({"pertinence_min_cosine": 1.01, "run_label": "judge-against"})
+assert report["run_label"] == "judge-against"
+assert not all_citations(report) and all_citations(report, "discarded_citations"), "judge must discard"
+assert all(not f["verified"] for f in report["findings"] if f["risk"] != "none" and f.get("discarded_citations"))
+assert report["pertinence_summary"] == {"not_pertinent": len(all_citations(report, "discarded_citations"))}
+bedrock.judge_label = "pertinent"
+
+bedrock.citation_style = "bad_quote"
+judge_calls = bedrock.tools.count("judge_citations")
+_, report = run({"pertinence_min_cosine": 1.01})
+assert bedrock.tools.count("judge_citations") == judge_calls, "an invented quote needs no judge"
+assert {c["pertinence"]["label"] for c in all_citations(report, "discarded_citations")} == {"quote_not_in_source"}
+
+_, report = run({"pertinence_check": "quote", "pertinence_min_cosine": 1.01})
+assert not all_citations(report) and "judge" not in report["usage"]
+bedrock.citation_style = "quoted"
+_, report = run({"pertinence_check": "off"})
+assert "pertinence_summary" not in report and not any("pertinence" in c for c in all_citations(report))
+assert not any(k.startswith("_") for f in report["findings"] for k in f)
+
+# ---- retrieval modes ----
+for mode in ("vector", "lexical"):
+    _, report = run({"retrieval_mode": mode})
+    assert report["retrieval_mode"] == mode
+    assert {c["match"] for c in all_citations(report)} <= {mode, "reference"}, mode
+assert an.top_indices(np.array([0.1, 0.9, 0.5]), 2, 0.0) == [1, 2]
+
+# ---- baseline without RAG ----
+bedrock.citation_style = "free"
+embeds = bedrock.embeds
+_, report = run({"retrieval_mode": "none"}, analysis_id="abc-none-r1")
+assert bedrock.embeds == embeds, "no embeddings without retrieval"
+assert report["retrieval_mode"] == "none" and report["pertinence_check"] == "not_applicable"
+assert report["usage"]["embedding_calls"] == 0 and "judge" not in report["usage"]
+prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]
+assert "<sources>" not in prompt["messages"][0]["content"][0]["text"]
+assert "No legal sources are provided" in prompt["system"][0]["text"]
+checks = [c["corpus_check"] for c in report["findings"][0]["citations"]]
+assert checks == ["found_in_corpus", "nonexistent_article", "not_in_corpus"], checks
+found = report["findings"][0]["citations"][0]
+assert found["source_id"] == "CO-ley-820-2003-art24" and found["quote_in_source"] is True, found
+assert all(not f["verified"] for f in report["findings"] if f["risk"] != "none")
+
+# ---- matching free citations against the real corpus names ----
+NORMS = ["Código Civil (Ley 57 de 1887)", "Código Sustantivo del Trabajo", "Directiva 2011/83/UE",
+         "Directiva 93/13/CEE", "Ley 1480 de 2011 (Estatuto del Consumidor)", "Ley 1564 de 2012 (Código General del Proceso)",
+         "Ley 1581 de 2012 (protección de datos personales)", "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+         "Ley 7/1998 de Condiciones Generales de la Contratación", "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+         "Real Decreto Legislativo 1/2007 (TRLGDCU)", "Real Decreto Legislativo 2/2015 (Estatuto de los Trabajadores)",
+         "Reglamento (UE) 2016/679 (RGPD)", "Decreto 2364 de 2012 (firma electrónica)"]
+for cited, expected in [
+    ("Ley 820 de 2003", ["Ley 820 de 2003 (arrendamiento de vivienda urbana)"]),
+    ("Estatuto del Consumidor", ["Ley 1480 de 2011 (Estatuto del Consumidor)"]),
+    ("Código Civil colombiano", ["Código Civil (Ley 57 de 1887)"]),
+    ("Código Sustantivo del Trabajo (CST)", ["Código Sustantivo del Trabajo"]),
+    ("Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos", ["Ley 29/1994 de Arrendamientos Urbanos (LAU)"]),
+    ("Ley General para la Defensa de los Consumidores y Usuarios", ["Real Decreto Legislativo 1/2007 (TRLGDCU)"]),
+    ("RGPD", ["Reglamento (UE) 2016/679 (RGPD)"]),
+    ("Directiva 93/13/CEE del Consejo", ["Directiva 93/13/CEE"]),
+    ("Ley 1328 de 2009", []),
+    ("Ley 1581 de 2013", ["Ley 1581 de 2012 (protección de datos personales)"]),  # number wins over a wrong year
+]:
+    assert an.match_norm(cited, NORMS) == expected, (cited, an.match_norm(cited, NORMS))
+# Names of the 2026-12 corpus: dates inside a name are not the norm's number
+NORMS_ES = ["Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976)",
+            "Ley 29/1994 de Arrendamientos Urbanos (LAU)", "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+            "Ley 16/2011 de contratos de crédito al consumo (derogada con efectos de 25 de enero de 2027 por el Real Decreto-ley 44/2026)",
+            "Ley de 23 de julio de 1908 sobre nulidad de los contratos de préstamos usurarios (Ley de Represión de la Usura)",
+            "Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD)",
+            "Código de Comercio (Decreto 410 de 1971)", "Ley 45 de 1990 (intermediación financiera; art. 72: sanción por el cobro de intereses en exceso)"]
+for cited, expected in [
+    ("Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos", [NORMS_ES[1]]),
+    ("Código Civil", [NORMS_ES[0]]),
+    ("Ley de Represión de la Usura", [NORMS_ES[4]]),
+    ("Ley 5/2019", [NORMS_ES[2]]),
+    ("Ley Orgánica 3/2018", [NORMS_ES[5]]),
+    ("Ley 16/2011", [NORMS_ES[3]]),
+    ("Código de Comercio, Decreto 410 de 1971", [NORMS_ES[6]]),
+    ("Ley 45 de 1990", [NORMS_ES[7]]),
+]:
+    assert an.match_norm(cited, NORMS_ES) == expected, (cited, an.match_norm(cited, NORMS_ES))
+assert an.normalize_article("Artículo 24.") == "24" and an.normalize_article("art. 1o") == "1"
+assert an.normalize_article("5 bis") == "5bis" and an.normalize_article("ÚNICO") == "unico"
+assert an.quote_in_source("pago de una indemnizacion equivalente", "...y pago de una indemnización equivalente al precio")
+assert not an.quote_in_source("pago de una multa enorme", "y pago de una indemnización equivalente")
+
+# ---- overrides ----
+for bad in ({"retrieval_mode": "graph"}, {"llm_provider": "openai"}, {"temperature": 1}):
+    try:
+        run(bad); raise SystemExit(f"should fail: {bad}")
+    except an.InvalidOverrides:
+        pass
+
+# ---- CLAUSES_PER_CALL split ----
+bedrock.citation_style = "ids"
 an.CLAUSES_PER_CALL = 2
-n_before = len(bedrock.converse_calls)
-an.lambda_handler({"analysis_id": "abc", "bucket": "verifai-auditoria", "processed_key": "processed/abc/text.json"}, None)
-assert len(bedrock.converse_calls) - n_before == -(-len(clauses) // 2)
+n_before = bedrock.tools.count("report_findings")
+run()
+assert bedrock.tools.count("report_findings") - n_before == -(-len(clauses) // 2)
+an.CLAUSES_PER_CALL = 40
+
+# ---- Vertex AI adapters (fake HTTP, no Google account needed) ----
+class FakeResponse:
+    def __init__(self, status, body): self.status = status; self.data = json.dumps(body).encode()
+
+class FakeHttp:
+    def __init__(self, *responses): self.responses = list(responses); self.requests = []
+    def request(self, method, url, body, headers):
+        self.requests.append((url, json.loads(body)))
+        return self.responses.pop(0)
+
+TOOL = an.FINDINGS_TOOL
+ARGS = {"findings": [{"clause_index": 1, "risk": "high", "category": "abusive_clause", "explanation": "e", "citations": []}]}
+os.environ.update(VERTEX_PROJECT="verifai-test", VERTEX_LOCATION="eu", VERTEX_MAX_ATTEMPTS="2")
+llm.time.sleep = lambda seconds: None
+
+http = FakeHttp(FakeResponse(429, {"error": "quota"}), FakeResponse(200, {
+    "candidates": [{"content": {"parts": [{"functionCall": {"name": "report_findings", "args": ARGS}}]}, "finishReason": "STOP"}],
+    "usageMetadata": {"promptTokenCount": 900, "candidatesTokenCount": 120, "thoughtsTokenCount": 30}}))
+gemini = llm.VertexProvider("google/gemini-3.8-flash", http=http)
+res = gemini.call("sys", "prompt", TOOL, 1000)
+assert res.tool_input == ARGS and not res.truncated and res.usage["output_tokens"] == 150, res
+url, body = http.requests[-1]
+assert len(http.requests) == 2, "429 must be retried"
+assert url == "https://aiplatform.eu.rep.googleapis.com/v1/projects/verifai-test/locations/eu/publishers/google/models/gemini-3.8-flash:generateContent", url
+assert body["toolConfig"]["functionCallingConfig"]["mode"] == "ANY"
+assert body["tools"][0]["functionDeclarations"][0]["parameters"]["type"] == "OBJECT"
+
+http = FakeHttp(FakeResponse(200, {"content": [{"type": "tool_use", "name": "report_findings", "input": ARGS}],
+                                   "stop_reason": "max_tokens", "usage": {"input_tokens": 10, "output_tokens": 5}}))
+os.environ["VERTEX_LOCATION"] = "europe-west1"
+claude = llm.VertexProvider("anthropic/claude-sonnet-4-6", http=http)
+res = claude.call("sys", "prompt", TOOL, 1000)
+url, body = http.requests[-1]
+assert url.startswith("https://europe-west1-aiplatform.googleapis.com/") and url.endswith("claude-sonnet-4-6:rawPredict"), url
+assert body["anthropic_version"] == "vertex-2023-10-16" and body["tool_choice"] == {"type": "tool", "name": "report_findings"}
+assert res.truncated and res.tool_input == ARGS
+
+http = FakeHttp(FakeResponse(200, {"choices": [{"finish_reason": "stop", "message": {"tool_calls": [
+    {"function": {"name": "report_findings", "arguments": json.dumps(ARGS)}}]}}], "usage": {"prompt_tokens": 7, "completion_tokens": 3}}))
+mistral = llm.VertexProvider("mistralai/mistral-medium-3", http=http)
+res = mistral.call("sys", "prompt", TOOL, 1000)
+url, body = http.requests[-1]
+assert url.endswith("/endpoints/openapi/chat/completions") and body["model"] == "mistralai/mistral-medium-3"
+assert res.tool_input == ARGS and res.usage["input_tokens"] == 7
+
+http = FakeHttp(FakeResponse(400, {"error": "bad"}))
+try:
+    llm.VertexProvider("google/gemini-3.8-flash", http=http).call("s", "p", TOOL, 10); raise SystemExit("should fail")
+except llm.ProviderCallError:
+    pass
+for location in ("us-central1", "global"):
+    os.environ["VERTEX_LOCATION"] = location
+    try:
+        llm.VertexProvider("google/gemini-3.8-flash", http=FakeHttp()); raise SystemExit("non-EU location accepted")
+    except llm.ProviderConfigError:
+        pass
+os.environ["VERTEX_LOCATION"] = "eu"
+
+# A whole analysis through Vertex, chosen with an override, Gemini answering in the model's own words
+llm._providers[("vertex", "google/gemini-3.8-flash")] = gemini
+gemini._http = FakeHttp(*[FakeResponse(200, {"candidates": [{"content": {"parts": [{"functionCall": {
+    "name": "report_findings", "args": {"findings": [{"clause_index": c["index"], "risk": "low", "category": "informational",
+                                                      "explanation": "e", "citations": []} for c in clauses]}}}]},
+    "finishReason": "STOP"}], "usageMetadata": {"promptTokenCount": 1, "candidatesTokenCount": 1}})])
+_, report = run({"llm_provider": "vertex", "model": "google/gemini-3.8-flash", "retrieval_mode": "none"})
+assert report["llm_provider"] == "vertex" and report["model_id"] == "google/gemini-3.8-flash"
+assert all(f["evaluated"] for f in report["findings"])
 print("ALL END-TO-END TESTS PASSED")

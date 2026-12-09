@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/analyses/00000000-0000-0000-0000-000000000000",
+  "rawQueryString": "",
+  "headers": {
+    "host": "test.lambda-url.eu-south-2.on.aws",
+    "user-agent": "lambda-console-test"
+  },
+  "requestContext": {
+    "accountId": "anonymous",
+    "apiId": "test",
+    "domainName": "test.lambda-url.eu-south-2.on.aws",
+    "domainPrefix": "test",
+    "http": {
+      "method": "GET",
+      "path": "/analyses/00000000-0000-0000-0000-000000000000",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "lambda-console-test"
+    },
+    "requestId": "console-test",
+    "routeKey": "$default",
+    "stage": "$default",
+    "time": "31/Oct/2026:12:00:00 +0000",
+    "timeEpoch": 1793448000000,
+    "authorizer": {
+      "jwt": {
+        "claims": {
+          "iss": "https://test.execute-api.eu-south-2.amazonaws.com",
+          "aud": "verifai-audit",
+          "sub": "11111111-1111-4111-8111-111111111111",
+          "iat": "1893369600",
+          "exp": "1893456000"
+        },
+        "scopes": null
+      }
+    }
+  },
+  "isBase64Encoded": false
+}

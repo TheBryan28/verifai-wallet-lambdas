@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/analyses",
+  "rawQueryString": "",
+  "headers": {
+    "host": "test.lambda-url.eu-south-2.on.aws",
+    "user-agent": "lambda-console-test",
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "accountId": "anonymous",
+    "apiId": "test",
+    "domainName": "test.lambda-url.eu-south-2.on.aws",
+    "domainPrefix": "test",
+    "http": {
+      "method": "POST",
+      "path": "/analyses",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "lambda-console-test"
+    },
+    "requestId": "console-test",
+    "routeKey": "$default",
+    "stage": "$default",
+    "time": "31/Oct/2026:12:00:00 +0000",
+    "timeEpoch": 1793448000000
+  },
+  "isBase64Encoded": false,
+  "body": "{\"country\": \"ES\", \"sha256\": \"Qjn1IDGYf4BrLaNBskyDEscrNw147IvPNtnDRunV3Vs=\", \"size_bytes\": 1762, \"content_type\": \"application/pdf\"}"
+}
