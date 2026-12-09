@@ -30,7 +30,7 @@ build() {
 }
 
 build extract yes pypdf
-# google-auth + urllib3 are only imported when LLM_PROVIDER=vertex (Workload Identity Federation, REST calls);
+# google-auth[urllib3] (which brings urllib3 and packaging) is only imported when LLM_PROVIDER=vertex (Workload Identity Federation, REST calls);
 # the google-genai SDK is not needed.
-build analyze yes numpy snowballstemmer google-auth urllib3
+build analyze yes numpy snowballstemmer "google-auth[urllib3]"
 build index-corpus yes numpy snowballstemmer
