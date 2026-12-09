@@ -18,6 +18,11 @@ Authentication with Vertex uses Workload Identity Federation: GCP_WIF_CONFIG hol
 configuration created with `gcloud iam workload-identity-pools create-cred-config --aws`. Google
 checks the Lambda's temporary AWS credentials and returns a short-lived token, so no Google key is
 stored. Without GCP_WIF_CONFIG, Application Default Credentials are used (for local tests).
+
+Gemini reasons before answering, and those thinking tokens are billed as output and take time:
+with the model's default level, a 22-clause contract did not finish within analyze's 8 minutes.
+VERTEX_THINKING_LEVEL limits it: minimal, low (default), medium or high go to thinkingLevel; a
+number goes to thinkingBudget (models that take a budget); "default" sends nothing.
 """
 import json
 import os
@@ -158,6 +163,9 @@ def to_gemini_schema(schema):
     return converted
 
 
+THINKING_LEVELS = {"minimal", "low", "medium", "high"}
+
+
 class VertexProvider:
     name = "vertex"
 
@@ -173,6 +181,7 @@ class VertexProvider:
             raise ProviderConfigError("VERTEX_PROJECT is required with LLM_PROVIDER=vertex")
         check_location(self.location)
         self.max_attempts = int(os.environ.get("VERTEX_MAX_ATTEMPTS", "5"))
+        self.thinking_level = os.environ.get("VERTEX_THINKING_LEVEL", "low").strip().lower()
         self._http = http  # injected in tests; created lazily otherwise
 
     # -- transport --
@@ -216,7 +225,7 @@ class VertexProvider:
             "tools": [{"functionDeclarations": [{"name": tool["name"], "description": tool["description"],
                                                  "parameters": to_gemini_schema(tool["schema"])}]}],
             "toolConfig": {"functionCallingConfig": {"mode": "ANY", "allowedFunctionNames": [tool["name"]]}},
-            "generationConfig": {"maxOutputTokens": max_tokens},
+            "generationConfig": {"maxOutputTokens": max_tokens, **self.thinking_config()},
         })
         candidate = (data.get("candidates") or [{}])[0]
         tool_input = next(
@@ -236,6 +245,17 @@ class VertexProvider:
                 "cache_write_input_tokens": 0,
             },
         )
+
+    def thinking_config(self):
+        level = self.thinking_level
+        if level in ("", "default"):
+            return {}
+        if level.isdigit():
+            return {"thinkingConfig": {"thinkingBudget": int(level)}}
+        if level not in THINKING_LEVELS:
+            raise ProviderConfigError(f"VERTEX_THINKING_LEVEL must be one of {sorted(THINKING_LEVELS)}, "
+                                      f"a number or 'default', not {level!r}")
+        return {"thinkingConfig": {"thinkingLevel": level}}
 
     def _anthropic(self, system, prompt, tool, max_tokens):
         url = f"{self.base_url()}/publishers/anthropic/models/{self.model_name}:rawPredict"

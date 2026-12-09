@@ -399,6 +399,17 @@ assert len(http.requests) == 2, "429 must be retried"
 assert url == "https://aiplatform.eu.rep.googleapis.com/v1/projects/verifai-test/locations/eu/publishers/google/models/gemini-3.8-flash:generateContent", url
 assert body["toolConfig"]["functionCallingConfig"]["mode"] == "ANY"
 assert body["tools"][0]["functionDeclarations"][0]["parameters"]["type"] == "OBJECT"
+assert body["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}, "thinking is limited by default"
+for level, expected in (("high", {"thinkingConfig": {"thinkingLevel": "high"}}),
+                        ("1024", {"thinkingConfig": {"thinkingBudget": 1024}}), ("default", {})):
+    os.environ["VERTEX_THINKING_LEVEL"] = level
+    assert llm.VertexProvider("google/gemini-3.8-flash", http=FakeHttp()).thinking_config() == expected, level
+os.environ["VERTEX_THINKING_LEVEL"] = "extreme"
+try:
+    llm.VertexProvider("google/gemini-3.8-flash", http=FakeHttp()).thinking_config(); raise SystemExit("bad level accepted")
+except llm.ProviderConfigError:
+    pass
+del os.environ["VERTEX_THINKING_LEVEL"]
 
 http = FakeHttp(FakeResponse(200, {"content": [{"type": "tool_use", "name": "report_findings", "input": ARGS}],
                                    "stop_reason": "max_tokens", "usage": {"input_tokens": 10, "output_tokens": 5}}))

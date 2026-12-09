@@ -232,6 +232,8 @@ def lambda_handler(event, context):
         "usage": usage,
         "disclaimer_code": "NOT_LEGAL_ADVICE",
     }
+    if settings.provider == "vertex" and settings.model.startswith("google/"):
+        report["thinking_level"] = os.environ.get("VERTEX_THINKING_LEVEL", "low").strip().lower()
     if pertinence_summary is not None:
         report["pertinence_summary"] = pertinence_summary
     if settings.run_label:
