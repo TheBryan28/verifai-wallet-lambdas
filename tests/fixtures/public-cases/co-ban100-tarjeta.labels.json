@@ -1,0 +1,76 @@
+{
+  "document": "co-ban100-tarjeta.pdf",
+  "source": "Reglamento de Tarjeta de Crédito Ban100, CL-OC-RE-001 v3, vigente desde el 12/12/2025 (documento público)",
+  "reviewer": "Abogada colombiana, derecho civil y comercial y cobranzas bancarias, 6 años de ejercicio. Revisión del 9/12/2026. Autorizó citar su revisión; por decisión del equipo se cita de forma anónima.",
+  "note": "Las claves son el primer token del encabezado del segmento que produce extract. El segmento 3.6 contiene también los numerales 4.1.1 a 4.1.4.",
+  "reviewed": {
+    "3.6": {
+      "clauses": "4.1.3 y 4.1.4",
+      "abusive": true,
+      "risk": "medium",
+      "basis": "Diferido automático a 36 meses de compras internacionales; Ley 1328 de 2009, Ley 1555 de 2012"
+    },
+    "4.1.5": {
+      "abusive": true,
+      "risk": "medium",
+      "basis": "Diferido automático de avances a 36 meses; válido solo con información previa y prepago sin sanción"
+    },
+    "4.2.3": {
+      "abusive": true,
+      "risk": "high",
+      "basis": "Modificación o cancelación del cupo por simple disposición unilateral; Ley 1328 art. 7 lit. e y art. 11; CBJ 6.2.48"
+    },
+    "4.2.4": {
+      "abusive": false,
+      "risk": "low",
+      "basis": "Suspensión del cupo de avances atada a criterios objetivos"
+    },
+    "4.2.5": {
+      "abusive": false,
+      "risk": "low",
+      "basis": "Pago del exceso al plazo de la operación que lo causó"
+    },
+    "4.2.8": {
+      "abusive": true,
+      "risk": "medium",
+      "basis": "Parágrafo: plazos remitidos a políticas internas no detalladas; Ley 1328 art. 7 lit. c y e, art. 11"
+    },
+    "4.2.9": {
+      "abusive": true,
+      "risk": "medium",
+      "basis": "Diferido automático a 36 cuotas y carga de pedir el cambio antes del corte; Ley 1555 de 2012; CBJ 6.2.61"
+    },
+    "4.2.10": {
+      "abusive": true,
+      "risk": "high",
+      "basis": "Comisiones por transacciones declinadas y por labores operativas indeterminadas; CBJ 6.2.53 y 6.1.6.8"
+    },
+    "4.2.11": {
+      "abusive": true,
+      "risk": "medium-high",
+      "basis": "Autorizaciones irrevocables, bloqueo cruzado de otros créditos e imputación de pagos remitida a la web"
+    },
+    "4.2.15": {
+      "abusive": true,
+      "risk": "high",
+      "basis": "Error de redacción y traslado total del riesgo de fraude al titular; Ley 1328 art. 7 lit. b y c, art. 11 lit. d; CBJ 6.1.4; C.C. art. 1624"
+    },
+    "4.2.18": {
+      "abusive": true,
+      "risk": "high",
+      "basis": "Cobros tras paz y salvo, aceleración por embargos de terceros, deuda exigible a cualquier heredero (C.C. art. 1411); CBJ 6.1.6"
+    },
+    "4.5.1": {
+      "clauses": "literal d",
+      "abusive": true,
+      "risk": "high",
+      "basis": "Exoneración por caídas del sistema; Ley 1328 art. 11 lit. d; CBJ 6.1.4.11 y 6.1.4.12"
+    }
+  },
+  "also_flagged_outside_the_12": {
+    "3.6": "4.1.1: variación unilateral de la cuota de manejo sin preaviso ni terminación sin penalidad",
+    "4.2.7": "Exoneración amplia por inconvenientes en dispositivos de otras redes",
+    "4.3": "Constancia preimpresa de haber recibido información sobre seguridad y fraudes",
+    "4.5.1": "Literales a y c: responsabilidad automática del cliente por retiros indebidos y valor probatorio pleno de los comprobantes del banco; Ley 1328 art. 11 lit. c y d"
+  }
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/bryan.cruz/projects/verifai-wallet/lambdas/tests/run_audit.py", line 83, in <module>
+    result = audit(sys.argv[1], sys.argv[2])
+  File "/Users/bryan.cruz/projects/verifai-wallet/lambdas/tests/run_audit.py", line 57, in audit
+    assert st in (200, 201), (st, created)
+AssertionError: (429, b'{"code": "DAILY_LIMIT_REACHED", "error": "Daily limit of 100 analyses reached (UTC). Try again tomorrow."}')

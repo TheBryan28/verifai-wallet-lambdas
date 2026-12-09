@@ -1,0 +1,243 @@
+{
+ "file": "co-promesa-compraventa-vivienda.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 23.3,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 46,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.7
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   19.5
+  ],
+  [
+   "COMPLETED",
+   23.3
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "1aca3fc8-b5c5-47bc-90b2-ae22021747b0",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T18:59:04.101470+00:00",
+  "elapsed_seconds": 16.5,
+  "summary": {
+   "high": 1,
+   "medium": 1,
+   "low": 2,
+   "none": 8
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "El preámbulo identifica a las partes contratantes y el marco general del contrato. No presenta estipulaciones lesivas ni contrarias a las normas citadas.",
+    "recommendation": "Verifique que los datos personales y de identificación de las partes estén correctamente diligenciados al momento de la firma.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula define claramente el bien inmueble objeto de la promesa de compraventa. No vulnera ninguna de las disposiciones legales aplicables.",
+    "recommendation": "Asegúrese de confrontar las características y el área privada descrita con los planos aprobados en la respectiva licencia de construcción.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Se fijan el precio acordado y las condiciones para el pago de la cuota inicial y el saldo final. No se detectan irregularidades jurídicas en sus términos.",
+    "recommendation": "Compruebe que los plazos y montos fijados para cada cuota coincidan de forma precisa con su capacidad de pago y la aprobación del crédito hipotecario.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- ENTREGA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece una fecha límite cierta para la entrega material del inmueble y los requisitos previos para la misma. Es una disposición válida y clara.",
+    "recommendation": "Conserve la constancia de esta fecha máxima pactada como referencia ante eventuales demoras en la finalización de las obras.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Obliga a la parte vendedora a comunicar variaciones en los planos y a suministrar los documentos técnicos y jurídicos del inmueble. No impone cargas abusivas al comprador.",
+    "recommendation": "Exija oportunamente la entrega de las copias físicas o digitales de la licencia y del reglamento de propiedad horizontal antes de recibir el inmueble.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La penalidad del 30 % no excede el valor total de la obligación dineraria principal fijada en el contrato. Por consiguiente, se ajusta al límite legal mercantil aplicable a las cláusulas penales.",
+    "recommendation": "Considere negociar una reducción de este porcentaje para que el impacto económico por desistimiento o incumplimiento involuntario sea menor.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "page": 1,
+    "risk": "medium",
+    "category": "informational",
+    "explanation": "La estipulación limita la indemnización de la constructora al reconocimiento del interés bancario corriente ante retrasos en la entrega. No se identifica una infracción directa a las disposiciones normativas remitidas para esta cláusula.",
+    "recommendation": "Procure negociar que los intereses moratorios correspondan a la tasa máxima legal permitida o que cubran expresamente los gastos de arrendamiento en caso de mora en la entrega.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula permite a la vendedora retractarse unilateralmente en cualquier momento sin pagar penalidad ni intereses. Esto contradice el principio mercantil según el cual las partes no pueden retractarse libremente mediando pactos de incumplimiento, generando además un desequilibrio injustificado frente a la cláusula QUINTA.",
+    "recommendation": "Solicite la eliminación total de esta facultad unilateral de desistimiento o exija reciprocidad con una sanción equivalente si la vendedora desiste del negocio.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Fija una sanción convencional del 20 % de la unidad en caso de que el promitente comprador desista de su vinculación fiduciaria. Las fuentes citadas para esta estipulación no restringen ni anulan esta modalidad de retención.",
+    "recommendation": "Revise cuidadosamente el reglamento y los términos del encargo fiduciario antes de vincularse para cerciorarse de las condiciones de salida o cesión.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La distribución acordada de los gastos notariales por partes iguales y los tributos de registro a cargo del comprador se ajusta a la ley y a los usos comerciales habituales. La normativa permite expresamente pactar la asignación de estas expensas.",
+    "recommendation": "Solicite previamente en la notaría una liquidación estimada de los gastos de escrituración y registro para contemplarlos en su presupuesto.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1862",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1862",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Las costas de la escritura de venta serán divisibles entre el vendedor y el comprador, a menos que las partes contratantes estipulen otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.4511,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- GARANTÍA.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula reitera con exactitud los términos mínimos legales de garantía obligatorios en Colombia para vivienda nueva. Cumple plenamente con el Estatuto del Consumidor.",
+    "recommendation": "No requiere cambios; conserve el acta de entrega con la relación de acabados para verificar eventuales reclamos dentro del año siguiente.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art8",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "8",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Para los bienes inmuebles la garantía legal comprende la estabilidad de la obra por diez (10) años, y para los acabados un (1) año.",
+      "match": "hybrid",
+      "cosine": 0.4657,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece la validez de los domicilios contractuales físicos y virtuales para recibir comunicaciones oficiales y notificaciones. Es una cláusula habitual y procesalmente idónea.",
+    "recommendation": "Asegúrese de registrar direcciones de correo y residenciales activas e informe inmediatamente cualquier cambio por escrito.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 14373,
+   "output_tokens": 1689,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12
+  },
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 2
+  }
+ }
+}

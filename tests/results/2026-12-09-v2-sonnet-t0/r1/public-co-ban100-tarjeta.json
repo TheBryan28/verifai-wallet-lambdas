@@ -1,0 +1,657 @@
+{
+ "file": "co-ban100-tarjeta.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 91.6,
+ "pages": 8,
+ "clauses": 27,
+ "legal_sources": 88,
+ "stages": [
+  [
+   "RECEIVED",
+   0.9
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.6
+  ],
+  [
+   "PREPARING_REPORT",
+   80.1
+  ],
+  [
+   "COMPLETED",
+   91.6
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "06060ac3-b839-4ed2-a4c4-3b8d45cf91ec",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:15:58.131495+00:00",
+  "elapsed_seconds": 86.7,
+  "summary": {
+   "high": 4,
+   "medium": 13,
+   "low": 6,
+   "none": 4
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "1. Objetivo",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta cláusula describe el objetivo y alcance del reglamento de la tarjeta de crédito Ban100. Es una cláusula introductoria que no impone obligaciones onerosas ni contiene términos abusivos.",
+    "recommendation": "No hay riesgo particular en esta cláusula. Es útil saber que este documento regula toda la relación con la tarjeta, por lo que conviene leerlo completo antes de firmar.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "3.1 Tarjeta de crédito: es un medio de pago emitido por una entidad financiera que permite a los",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Esta cláusula define la tarjeta de crédito como medio de pago sujeto a que el contrato y las condiciones de crédito estén vigentes según el Banco. Esto significa que el Banco puede suspender el acceso al crédito si modifica o termina las condiciones.",
+    "recommendation": "Tenga en cuenta que el acceso al crédito depende de que el Banco mantenga vigentes las condiciones aprobadas. Antes de firmar, compare las condiciones con las de otras entidades financieras.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "3.2 Cupo de crédito: es el límite máximo de dinero que una entidad financiera otorga a un individuo o",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula indica que el cupo se asigna conforme a las políticas internas del Banco, sin precisar los criterios objetivos para su determinación ni el procedimiento previo de análisis de riesgos antes de modificarlo. Esto puede permitir cambios en el cupo sin aviso suficiente.",
+    "recommendation": "En la práctica, el Banco puede cambiar su cupo sin que usted lo solicite. La normativa prohíbe aumentar o disminuir el crédito sin análisis previo de riesgos e información previa al consumidor, así que si nota cambios no informados, puede presentar una queja ante la Superintendencia Financiera de Colombia.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.48",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.48",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Disminuir o aumentar el monto del crédito vigente, sin que exista un análisis previo de riesgos, ni se informe de manera previa y expresa al consumidor financiero.",
+      "match": "hybrid",
+      "cosine": 0.4229,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 6.2.48 prohibits modifying credit limits without prior risk analysis and prior notice to the consumer, which supports the warning about lack of objective criteria and prior notice, but the clause here is merely definitional and does not explicitly authorize changes, so the source only partia"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "3.4 Cajeros Automáticos: son las máquinas utilizadas para realizar transacciones bancarias. Las",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Esta cláusula define los cajeros automáticos y las comisiones aplicables, indicando que estas se informarán de manera clara y oportuna conforme al tarifario vigente. Es una cláusula principalmente informativa.",
+    "recommendation": "Verifique el tarifario vigente antes de usar cajeros, especialmente de redes distintas a la del Banco, ya que las comisiones pueden variar. La ley prohíbe cobrar por operaciones fallidas en cajeros automáticos.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.53",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.53",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Cobrar al consumidor financiero por operaciones fallidas en cajeros automáticos. Se entiende por operaciones fallidas cuando el consumidor financiero no recibe el servicio que demandó por cualquier razón.",
+      "match": "hybrid",
+      "cosine": 0.3699,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 6.2.53 prohibits charging for failed ATM transactions, which is related to ATM operations mentioned in the clause, but the warning characterizes the clause as merely informative and low-risk, while the cited article addresses a specific abusive practice not directly reflected in the clause's"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "3.6 Avance en efectivo: es una operación que permite retirar dinero en efectivo usando el cupo de",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula establece que las compras internacionales se diferirán automáticamente a 36 meses y que el plazo de los avances en efectivo también se fija automáticamente, sin que el cliente pueda elegir el número de cuotas en todos los casos. Esto puede ser contrario a la normativa que prohíbe que la entidad fije unilateralmente el número de cuotas.",
+    "recommendation": "En la práctica, usted no podrá elegir el plazo de sus compras internacionales ni de sus avances en efectivo, pues el Banco los difiere automáticamente a 36 meses. La normativa señala que fijar unilateralmente el número de cuotas es una cláusula abusiva, salvo cuando por la naturaleza de la transacción no sea posible que el consumidor decida.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.1.5.1",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.1.5.1",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Las que señalan el número de cuotas en que se difieren las compras o avances que se hagan mediante tarjeta de crédito en el territorio nacional.",
+      "match": "hybrid",
+      "cosine": 0.3595,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 6.1.5.1 expressly prohibits clauses that unilaterally fix the number of installments for credit card purchases or advances in national territory, directly supporting the warning about automatic deferral of international purchases to 36 months without client choice."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "4.1.5 Cuando el Cliente tenga habilitado el cupo para avances en efectivo de acuerdo con su perfil",
+    "page": 2,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "Los avances en efectivo se difieren automáticamente a 36 cuotas sin que el cliente pueda elegir el plazo. Además, para cambiar el plazo de una utilización en el exterior o por internet, el cliente debe manifestarlo antes del siguiente corte, lo que impone una carga de acción inmediata.",
+    "recommendation": "Si realiza avances en efectivo, estos quedarán automáticamente a 36 meses sin posibilidad de elegir otro plazo. Si quiere cambiar el plazo de compras en el exterior o por internet, debe comunicarlo al Banco antes del siguiente corte; de lo contrario, quedará con el plazo que el Banco haya fijado.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "4.2.1 Aprobación: La aprobación de la Tarjeta de Crédito Ban100, se hace en consideración a las",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta cláusula establece que la tarjeta es personal e intransferible y que la aprobación del cupo general no implica automáticamente la habilitación de avances en efectivo. Son condiciones estándar y razonables.",
+    "recommendation": "No hay riesgo particular. Recuerde que no puede ceder la tarjeta a terceros y que el cupo para avances es independiente del cupo general de compras.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "4.2.2 Propiedad de la tarjeta: La Tarjeta de Crédito Ban100 es de propiedad del Banco, y el Cliente",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula establece que la tarjeta es propiedad del Banco y que el cliente debe custodiarla y devolverla o destruirla al terminar el contrato. Es una condición estándar en contratos de tarjeta de crédito.",
+    "recommendation": "No hay riesgo particular. Al cancelar la tarjeta, asegúrese de destruirla físicamente y de obtener confirmación escrita de la cancelación por parte del Banco.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "4.2.3 Cupo de crédito: Corresponderá a un cupo de crédito rotativo, el cual será utilizado por medio",
+    "page": 2,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula permite al Banco incrementar, disminuir o cancelar el cupo en cualquier momento, incluso 'por simple disposición unilateral del Banco', sin exigir análisis previo de riesgos ni notificación previa al cliente. Esto es contrario a la normativa que prohíbe modificar el crédito sin análisis previo e información anticipada al consumidor.",
+    "recommendation": "Esta cláusula le da al Banco poder para reducir o cancelar su cupo sin previo aviso y sin justificación objetiva. Si el Banco reduce su cupo sin haberle informado previamente y sin un análisis de riesgo, usted puede presentar una queja ante la Superintendencia Financiera de Colombia.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.48",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.48",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Disminuir o aumentar el monto del crédito vigente, sin que exista un análisis previo de riesgos, ni se informe de manera previa y expresa al consumidor financiero.",
+      "match": "hybrid",
+      "cosine": 0.3679,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 6.2.48 directly prohibits increasing, decreasing, or canceling a credit limit without prior risk analysis and prior express notice to the consumer, which is exactly what the clause allows 'by simple unilateral disposition of the Bank.'"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "4.2.4 Cupo para avances: Corresponde a la porción del cupo de crédito rotativo que el Banco",
+    "page": 2,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "El Banco puede restringir, suspender o dejar en cero el cupo para avances en cualquier momento según sus políticas internas, sin que se establezca claramente un procedimiento de notificación previa al cliente ni criterios objetivos y verificables.",
+    "recommendation": "El cupo para avances puede desaparecer en cualquier momento sin que usted lo solicite. Antes de planear un avance en efectivo, verifique que tenga cupo disponible, ya que el Banco puede haberlo restringido sin notificación previa expresa.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "4.2.5 Exceso sobre el cupo: El Cliente no podrá sobrepasar en ningún caso el cupo de crédito, en",
+    "page": 3,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula prohíbe sobrepasar el cupo y establece que si ocurre un exceso, el cliente debe pagarlo diferido al mismo plazo de la utilización que lo causó. Es una condición estándar, aunque el mecanismo por el cual puede producirse un exceso no queda del todo claro.",
+    "recommendation": "Controle siempre su saldo disponible antes de realizar compras para evitar excederse en el cupo, ya que cualquier exceso se convierte en deuda exigible de inmediato.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "4.2.6 Utilización: El Cliente mediante la exhibición de su Tarjeta de Crédito Ban100 y su plena",
+    "page": 3,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "El parágrafo de esta cláusula establece que el Banco no es responsable por la calidad, cantidad u otros aspectos de las mercancías o servicios adquiridos con la tarjeta. Si bien esto es propio de la autonomía del crédito documentario, puede dejar al cliente sin respaldo del Banco ante problemas con comercios afiliados.",
+    "recommendation": "Si tiene un problema con un bien o servicio pagado con la tarjeta (por ejemplo, no entrega o fraude del comercio), el Banco no asumirá responsabilidad. En esos casos, sus reclamaciones deben dirigirse directamente al comercio o a la Superintendencia de Industria y Comercio según el Estatuto del Consumidor.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1415",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1415",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "La carta de crédito es independiente del contrato en relación con el cual haya de aplicarse el crédito abierto. En consecuencia, ni el banco emisor ni el banco corresponsal, en su caso, contraerán ninguna responsabilidad en cuanto a la forma, suficiencia, exactitud, autenticidad...",
+      "match": "hybrid",
+      "cosine": 0.344,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 1415 of the Commercial Code governs letters of credit (cartas de crédito) in trade finance, not consumer credit card contracts, so it does not directly support the warning about the bank's exoneration of liability for goods or services purchased with a credit card."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 13,
+    "clause_heading": "4.2.7 El Banco no asume responsabilidad en caso de que cualquier establecimiento afiliado se niegue",
+    "page": 3,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "La cláusula exonera al Banco de responsabilidad por inconvenientes en el uso de la tarjeta en dispositivos fuera de su red. Sin embargo, la normativa prohíbe que las entidades impongan al cliente de manera anticipada toda la responsabilidad derivada del uso de instrumentos de pago, incluyendo el uso indebido por terceros.",
+    "recommendation": "Esta cláusula puede ser abusiva en la medida en que traslada al cliente la responsabilidad por problemas en redes externas. Si sufre un fraude o uso indebido de su tarjeta por un tercero, la ley limita que el Banco le traslade toda la responsabilidad; puede reclamar ante la Superintendencia Financiera de Colombia.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.1.4.2",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.1.4.2",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Las que imponen que este asuma de manera anticipada toda la responsabilidad derivada del uso de los diferentes instrumentos o claves para la realización de operaciones (tarjetas débito, crédito, talonarios, dispositivos móviles, títulos, entre otros), así como por cualquier falsedad, adulteración, extravío o uso indebido que de ellos se haga por un tercero.",
+      "match": "hybrid",
+      "cosine": 0.2866,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 6.1.4.2 prohibits clauses that impose on the consumer all responsibility for use of payment instruments including by third parties, which partially supports the warning, but the clause's exoneration concerns device failures outside the bank's network rather than fraudulent or unauthorized us"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 14,
+    "clause_heading": "4.2.8 Pago y diferido: Toda vez que el Cliente determina el plazo de las utilizaciones, dentro del plazo",
+    "page": 3,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula indica que el plazo de las utilizaciones en el exterior, por internet o para pago de impuestos será el que el Banco tenga establecido en sus políticas de riesgo, sin especificarlo en el contrato. Esto genera incertidumbre sobre las condiciones reales del diferido.",
+    "recommendation": "Antes de realizar compras en el exterior o por internet, consulte al Banco cuál es el plazo de diferido aplicable, ya que este no está fijado en el contrato y puede cambiar según las políticas internas del Banco. La ley exige que las condiciones del crédito sean informadas de manera clara y oportuna.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 15,
+    "clause_heading": "4.2.9 Los avances en efectivo a través de cajero automático serán diferidos a un plazo 36 cuotas de",
+    "page": 3,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "Los avances en efectivo se difieren automáticamente a 36 cuotas sin que el cliente pueda elegir el plazo. La normativa prohíbe que la entidad fije unilateralmente el número de cuotas en que se difieren los avances con tarjeta de crédito.",
+    "recommendation": "Al hacer un avance en efectivo, quedará automáticamente a 36 cuotas sin posibilidad de elegir otro plazo. Esto puede implicar el pago de más intereses de los que usted desearía. Esta práctica está identificada como potencialmente abusiva por la Superintendencia Financiera.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.1.5.1",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.1.5.1",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Las que señalan el número de cuotas en que se difieren las compras o avances que se hagan mediante tarjeta de crédito en el territorio nacional.",
+      "match": "hybrid",
+      "cosine": 0.2763,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 6.1.5.1 expressly prohibits clauses that unilaterally fix the number of installments for credit card advances, directly supporting the warning that automatic deferral of cash advances to 36 installments without client choice is abusive."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 16,
+    "clause_heading": "4.2.10 Intereses y Comisiones: El Cliente acepta en cuanto a intereses remuneratorios o de mora, las",
+    "page": 4,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula establece que el cliente acepta las tasas de interés que el Banco establezca dentro de los límites legales, y que el tarifario puede ser actualizado por el Banco. No se especifican las tasas actuales en el contrato, lo que dificulta la comparación y el conocimiento previo de los costos reales.",
+    "recommendation": "Solicite y guarde el tarifario vigente al momento de firmar, ya que las tasas y comisiones pueden cambiar. La ley obliga al Banco a informarle previamente cualquier modificación; si no lo hace, usted puede terminar el contrato sin penalidad. Verifique también que no se le cobren intereses sobre compras a una cuota cuando tenga otras compras diferidas a más cuotas.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.66",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.66",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Cobrar intereses remuneratorios sobre las utilizaciones de las tarjetas de crédito que se efectúan a una cuota cuando el tarjetahabiente difiere el pago de otra de las utilizaciones a un plazo superior dentro del periodo facturado.",
+      "match": "hybrid",
+      "cosine": 0.5248,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.58",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.58",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Vincular a los consumidores financieros o modificar las condiciones del contrato de apertura de crédito (tarjetas de crédito) con una tasa de interés remuneratoria variable, sin informar previamente al consumidor financiero de esta condición particular y cómo se afectarán sus pagos mensuales.",
+      "match": "hybrid",
+      "cosine": 0.385,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 6.2.58 prohibits binding consumers to a variable remuneration interest rate without prior information about this condition and its effect on monthly payments, directly supporting the warning that the clause fails to specify current rates and allows unilateral tariff updates."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 17,
+    "clause_heading": "4.2.11 Autorizaciones del Cliente al Banco: El Cliente autoriza irrevocablemente al Banco: a) Para que",
+    "page": 4,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "El literal d) autoriza al Banco a bloquear otros créditos y cupos del cliente (libre inversión, sobregiro, etc.) en caso de mora en la tarjeta. Esto constituye una modificación unilateral de otros contratos distintos al de tarjeta de crédito, impuesta de forma anticipada e irrevocable, lo que puede afectar gravemente la situación financiera del cliente.",
+    "recommendation": "Si se atrasa en el pago de la tarjeta, el Banco podrá bloquear automáticamente sus otros productos de crédito (como créditos de libre inversión o sobregiros), lo que puede afectar su liquidez. Esta autorización es irrevocable según el contrato, por lo que debe tenerla muy en cuenta antes de firmar y comparar con otras entidades.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 18,
+    "clause_heading": "4.2.12 Campañas promocionales: El Banco podrá realizar campañas dirigidas a sus clientes de Tarjeta",
+    "page": 4,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula permite al Banco ofrecer períodos de gracia a capital en campañas promocionales, con información previa sobre condiciones y restricciones. Es una cláusula favorable para el cliente, aunque las condiciones exactas de cada campaña no están predefinidas.",
+    "recommendation": "Las campañas promocionales pueden ser beneficiosas, pero asegúrese de leer bien las condiciones de cada una antes de participar, ya que los términos pueden variar. La ley obliga al Banco a mantener las condiciones de las promociones que ofrezca.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art33",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "33",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Los términos de las promociones y ofertas obligan a quien las realice y estarán sujetas a las normas incorporadas en la presente ley.",
+      "match": "hybrid",
+      "cosine": 0.3727,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 33 of Law 1480/2011 governs promotional offers and requires that their conditions be informed to consumers, which is related to the clause's promotional campaigns, but the warning is low-risk and the clause already contemplates prior notice, so the source only partially reinforces the concer"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 19,
+    "clause_heading": "4.2.13 Extractos: El Banco pondrá a disposición del Cliente, por cualquier medio digital, un extracto",
+    "page": 4,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula establece que los extractos se pondrán a disposición únicamente por medios digitales. Esto puede ser un inconveniente para clientes sin acceso fácil a medios digitales, y la normativa prohíbe cobrar por extractos en plataformas electrónicas.",
+    "recommendation": "Los extractos solo estarán disponibles en formato digital. La ley prohíbe cobrarle por descargar extractos desde plataformas electrónicas del Banco. Si no recibe el extracto por medios digitales, solicítelo en oficina; la normativa también prohíbe cobrarle por extractos en oficina cuando no se los han enviado previamente.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.54",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.54",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Cobrar por los extractos y consulta de saldos que se soliciten y descarguen a través de sus plataformas electrónicas, esto es página web, apps o cualquier otra que dispongan para tal fin.",
+      "match": "hybrid",
+      "cosine": 0.476,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.26",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.26",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Cobrar al consumidor financiero por los extractos entregados en oficinas, cuando no se le han hecho llegar de previamente.",
+      "match": "hybrid",
+      "cosine": 0.4273,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 6.2.26 prohibits charging for statements delivered at branches when they were not previously sent to the client, but the warning concerns delivery exclusively via digital means and potential access barriers, not charging for statements, so the source does not support the warning."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 20,
+    "clause_heading": "4.2.14 Extravío, hurto o pérdida de la Tarjeta de Crédito Ban100: El recibo de la Tarjeta de Crédito",
+    "page": 4,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula obliga al cliente a firmar la tarjeta al recibirla, custodiarla adecuadamente y reportar inmediatamente cualquier extravío o hurto. Son obligaciones razonables y estándar en este tipo de contratos.",
+    "recommendation": "Reporte inmediatamente cualquier pérdida o robo de su tarjeta por los canales indicados en la cláusula 4.4, ya que su responsabilidad por usos fraudulentos puede depender de la oportunidad del reporte.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 21,
+    "clause_heading": "4.2.15 Así mismo, el Cliente asumirá como deuda a su cargo la totalidad de las sumas y valores que",
+    "page": 4,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Esta cláusula hace responsable al cliente de todas las utilizaciones realizadas antes de la fecha del reporte de extravío o hurto, incluso si el aviso fue presentado antes de que ocurrieran esas transacciones fraudulentas. Esto puede interpretarse como que el cliente asume anticipadamente toda la responsabilidad por uso indebido de la tarjeta por terceros, lo cual está prohibido.",
+    "recommendation": "Según esta cláusula, usted responde por todas las compras hechas con su tarjeta antes de reportar el robo o extravío, incluso si fueron fraudulentas. La normativa prohíbe que el Banco le traslade anticipadamente toda la responsabilidad por uso indebido de la tarjeta por terceros. Si sufre un fraude, puede reclamar ante la Superintendencia Financiera de Colombia.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 22,
+    "clause_heading": "4.2.16 Seguro de Vida Deudor: conforme a la política vigente al momento de la aprobación o",
+    "page": 5,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula permite al Banco incluir al cliente en una póliza colectiva y cobrarle la prima si no presenta su propia póliza con los requisitos exigidos, sin que el cliente pueda rechazar el seguro colectivo. Además, las condiciones de la póliza colectiva pueden cambiar periódicamente.",
+    "recommendation": "Si no presenta su propia póliza de vida con los requisitos del Banco, este lo incluirá automáticamente en su póliza colectiva y le cobrará la prima. La normativa prohíbe exigir que la póliza del cliente sea idéntica a la colectiva si las coberturas son equivalentes. Verifique que las condiciones del seguro colectivo le sean informadas antes de cualquier cambio.",
+    "citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.2.38",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.2.38",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Exigir que las pólizas que aportan los deudores de seguros de vida o de bienes dados en garantía, sean redactadas de forma exacta al seguro colectivo contratado por la entidad financiera, aun cuando las coberturas otorgadas sean las mismas.",
+      "match": "hybrid",
+      "cosine": 0.4571,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 23,
+    "clause_heading": "4.2.17 Tener en cuenta los siguientes parágrafos:",
+    "page": 5,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "El parágrafo tercero advierte que si el cliente omite información en la declaración de asegurabilidad, la aseguradora puede objetar el pago del siniestro por reticencia o inexactitud, y el Banco no asume responsabilidad al respecto. Esto traslada al cliente el riesgo de quedar sin cobertura por errores u omisiones en la declaración.",
+    "recommendation": "Diligencie la declaración de asegurabilidad con la mayor precisión posible, incluyendo todos sus antecedentes médicos conocidos. Si omite información, la aseguradora puede negarse a pagar en caso de siniestro, y el Banco no responderá por ello. La ley establece las consecuencias de la reticencia en la declaración del estado del riesgo.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1058",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1058",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "La reticencia o la inexactitud sobre hechos o circunstancias que, conocidos por el asegurador, lo hubieren retraído de celebrar el contrato, o inducido a estipular condiciones más onerosas, producen la nulidad relativa del seguro.",
+      "match": "hybrid",
+      "cosine": 0.4112,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1058 of the Commercial Code directly governs the legal consequences of reticence or inaccuracy in the declaration of insurability, supporting the warning that the client bears the risk of losing coverage due to omissions or errors in that declaration."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 24,
+    "clause_heading": "4.2.18 Terminación de contrato TC: Cualquiera de las partes podrá en cualquier momento terminar",
+    "page": 5,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula permite al Banco acelerar la totalidad de la deuda (declarar de plazo vencido todos los saldos) por causales muy amplias, como ser perseguido judicialmente, dejar de cumplir parámetros de riesgo crediticio, o incluso por muerte del cliente. Además, el cliente queda obligado por utilizaciones reportadas después de solicitar la cancelación, incluso si ya se emitió paz y salvo.",
+    "recommendation": "Si el Banco cancela su tarjeta, puede exigirle el pago inmediato de toda la deuda pendiente. Causales como 'ser perseguido judicialmente' o 'no cumplir parámetros de riesgo' son muy amplias y pueden aplicarse de forma discrecional. Guarde siempre el paz y salvo que le emita el Banco al cancelar, aunque la cláusula advierte que pueden aparecer cargos posteriores.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1406",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1406",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Salvo pacto en contrario, el establecimiento de crédito no podrá terminar el contrato antes del vencimiento del término estipulado.",
+      "match": "hybrid",
+      "cosine": 0.5732,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 25,
+    "clause_heading": "4.3 Constancia de suministro de información sobre cuidado de la Tarjeta: El Cliente declara que el",
+    "page": 6,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "Al firmar este documento, el cliente declara haber recibido toda la información sobre el cuidado de la tarjeta y los posibles fraudes. Esto puede usarse para exonerar al Banco de responsabilidad en caso de fraude, argumentando que el cliente fue debidamente informado.",
+    "recommendation": "Al firmar, usted está declarando que el Banco le informó sobre todos los riesgos y cuidados de la tarjeta. Asegúrese de que efectivamente haya recibido esa información antes de firmar, ya que esta declaración puede limitar sus reclamaciones futuras frente al Banco.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1328-2009-art9",
+      "norm": "Ley 1328 de 2009 (régimen de protección al consumidor financiero)",
+      "article": "9",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1328_2009.html",
+      "layer": "CO",
+      "quote": "Las entidades vigiladas deben informar a los consumidores financieros, como mínimo, las características de los productos o servicios, los derechos y obligaciones, las condiciones, las tarifas o precios y la forma para determinarlos, las medidas para el manejo seguro del producto o servicio.",
+      "match": "hybrid",
+      "cosine": 0.2997,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 9 of Law 1328/2009 establishes the minimum information that must be provided to financial consumers, supporting the obligation to inform about card security, but it does not specifically address the risk of using such acknowledgment clauses to exonerate the bank from fraud liability."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 26,
+    "clause_heading": "4.5.1 El contrato de uso de la Tarjeta de Crédito se entenderá adicionado así:",
+    "page": 6,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "El literal a) hace al cliente responsable ante el Banco por retiros indebidos realizados con su tarjeta usando su identificación personal, lo que puede implicar que asume anticipadamente la responsabilidad por fraudes cometidos por terceros que hayan obtenido sus claves.",
+    "recommendation": "Esta cláusula puede hacerle responsable de retiros fraudulentos si se usó su identificación personal, incluso si fue víctima de fraude. La normativa prohíbe que el Banco le traslade anticipadamente toda la responsabilidad por uso indebido de sus instrumentos de pago por terceros. En caso de fraude, reporte inmediatamente y presente queja ante la Superintendencia Financiera de Colombia.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 27,
+    "clause_heading": "7 Control de cambios",
+    "page": 7,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta sección es un registro interno de versiones y cambios del documento. No contiene obligaciones para el cliente ni cláusulas que afecten sus derechos.",
+    "recommendation": "No hay riesgo particular. Esta sección le permite conocer cuándo fue creado y modificado el reglamento que está firmando.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 36540,
+   "output_tokens": 8895,
+   "cache_read_input_tokens": 1048,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 27,
+   "judge": {
+    "input_tokens": 9361,
+    "output_tokens": 1140,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": 0.0,
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "partial": 5,
+   "pertinent": 9,
+   "not_pertinent": 2
+  }
+ }
+}

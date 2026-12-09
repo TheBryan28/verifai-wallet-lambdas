@@ -23,6 +23,11 @@ Gemini reasons before answering, and those thinking tokens are billed as output 
 with the model's default level, a 22-clause contract did not finish within analyze's 8 minutes.
 VERTEX_THINKING_LEVEL limits it: minimal, low (default), medium or high go to thinkingLevel; a
 number goes to thinkingBudget (models that take a budget); "default" sends nothing.
+
+LLM_TEMPERATURE sets the sampling temperature for every provider (0 to 2). Unset or "default" sends
+nothing, so each model keeps its own default: 1.0 for Claude and Gemini, which makes repeated runs of
+the same contract differ. Google recommends keeping Gemini 3 at its default, so measure before
+lowering it there.
 """
 import json
 import os
@@ -51,6 +56,26 @@ class LlmResult:
     tool_input: dict = None
     truncated: bool = False
     usage: dict = field(default_factory=dict)
+
+
+def temperature_setting():
+    """LLM_TEMPERATURE as a float, or None to leave each model's default."""
+    value = os.environ.get("LLM_TEMPERATURE", "").strip().lower()
+    if value in ("", "default"):
+        return None
+    try:
+        temperature = float(value)
+    except ValueError:
+        raise ProviderConfigError(f"LLM_TEMPERATURE={value!r}: use a number from 0 to 2 or 'default'") from None
+    if not 0 <= temperature <= 2:
+        raise ProviderConfigError(f"LLM_TEMPERATURE={value!r}: use a number from 0 to 2 or 'default'")
+    return temperature
+
+
+def with_temperature(config):
+    """config plus the temperature, when one is set."""
+    temperature = temperature_setting()
+    return config if temperature is None else {**config, "temperature": temperature}
 
 
 def empty_usage():
@@ -95,7 +120,7 @@ class BedrockProvider:
             "modelId": self.model,
             "system": [{"text": system}, {"cachePoint": {"type": "default"}}],
             "messages": [{"role": "user", "content": [{"text": prompt}]}],
-            "inferenceConfig": {"maxTokens": max_tokens},
+            "inferenceConfig": with_temperature({"maxTokens": max_tokens}),
             "toolConfig": {
                 "tools": [{"toolSpec": {"name": tool["name"], "description": tool["description"],
                                         "inputSchema": {"json": tool["schema"]}}}],
@@ -205,7 +230,11 @@ class VertexProvider:
             if response.status not in RETRYABLE_STATUS or attempt == self.max_attempts:
                 # The body may echo the prompt: log only its beginning
                 raise ProviderCallError(f"Vertex AI {response.status}: {response.data[:300]!r}")
-            time.sleep(min(30, 2 ** attempt) + random.random())
+            wait = min(30, 2 ** attempt) + random.random()
+            # Status and wait only: the response body may echo the contract
+            print(json.dumps({"event": "llm_retry", "provider": self.name, "model": self.model,
+                              "status": response.status, "attempt": attempt, "wait_seconds": round(wait, 1)}))
+            time.sleep(wait)
         raise ProviderCallError("unreachable")
 
     # -- APIs --
@@ -225,7 +254,7 @@ class VertexProvider:
             "tools": [{"functionDeclarations": [{"name": tool["name"], "description": tool["description"],
                                                  "parameters": to_gemini_schema(tool["schema"])}]}],
             "toolConfig": {"functionCallingConfig": {"mode": "ANY", "allowedFunctionNames": [tool["name"]]}},
-            "generationConfig": {"maxOutputTokens": max_tokens, **self.thinking_config()},
+            "generationConfig": with_temperature({"maxOutputTokens": max_tokens, **self.thinking_config()}),
         })
         candidate = (data.get("candidates") or [{}])[0]
         tool_input = next(
@@ -259,14 +288,14 @@ class VertexProvider:
 
     def _anthropic(self, system, prompt, tool, max_tokens):
         url = f"{self.base_url()}/publishers/anthropic/models/{self.model_name}:rawPredict"
-        data = self.post(url, {
+        data = self.post(url, with_temperature({
             "anthropic_version": "vertex-2023-10-16",
             "system": system,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": max_tokens,
             "tools": [{"name": tool["name"], "description": tool["description"], "input_schema": tool["schema"]}],
             "tool_choice": {"type": "tool", "name": tool["name"]},
-        })
+        }))
         tool_input = next((block.get("input") for block in data.get("content", [])
                            if block.get("type") == "tool_use" and block.get("name") == tool["name"]), None)
         usage = data.get("usage", {})
@@ -283,14 +312,14 @@ class VertexProvider:
 
     def _openai_compatible(self, system, prompt, tool, max_tokens):
         url = f"{self.base_url()}/endpoints/openapi/chat/completions"
-        data = self.post(url, {
+        data = self.post(url, with_temperature({
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             "max_tokens": max_tokens,
             "tools": [{"type": "function", "function": {"name": tool["name"], "description": tool["description"],
                                                         "parameters": tool["schema"]}}],
             "tool_choice": {"type": "function", "function": {"name": tool["name"]}},
-        })
+        }))
         choice = (data.get("choices") or [{}])[0]
         tool_input = None
         for call in choice.get("message", {}).get("tool_calls") or []:

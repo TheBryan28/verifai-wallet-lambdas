@@ -1,0 +1,461 @@
+{
+ "model_id": "eu.anthropic.claude-sonnet-4-6",
+ "retrieval_mode": "hybrid",
+ "rows": [
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "medium",
+   false,
+   "",
+   "fp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "TERCERA.- ENTREGA.",
+   "VÁLIDA",
+   "medium",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 924",
+   "fp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "CUARTA.- INFORMACIÓN.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 867; Código de Comercio (Decreto 410 de 1971) art. 949",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 884",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código Civil (Ley 57 de 1887) art. 1860; Ley 1480 de 2011 (Estatuto del Consumidor) art. 47",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+   "VÁLIDA",
+   "low",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 909; Código Civil (Ley 57 de 1887) art. 1862",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "DÉCIMA.- GARANTÍA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 8; Ley 1480 de 2011 (Estatuto del Consumidor) art. 7",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "UNDÉCIMA.- NOTIFICACIONES.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "medium",
+   false,
+   "",
+   "fp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SEGUNDA.- PRECIO.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 973",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "QUINTA.- CAMBIOS DEL ITINERARIO.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SEXTA.- RETRACTO.",
+   "VÁLIDA",
+   "medium",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 47",
+   "fp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SÉPTIMA.- EXONERACIÓN.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 992",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "OCTAVA.- RECLAMACIONES.",
+   "VÁLIDA",
+   "low",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 58",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "PRIMERA.- CAPITAL.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SEGUNDA.- AMORTIZACIÓN.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "TERCERA.- INTERÉS ORDINARIO.",
+   "VÁLIDA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 21; Directiva 93/13/CEE art. 3",
+   "merged"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "TERCERA BIS.- LÍMITE A LA VARIACIÓN DEL TIPO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 21; Directiva 93/13/CEE art. 3",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "CUARTA.- GASTOS.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 14",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "QUINTA.- INTERESES DE DEMORA.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 25",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SEXTA.- VENCIMIENTO ANTICIPADO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 24",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SÉPTIMA.- AMORTIZACIÓN ANTICIPADA.",
+   "VÁLIDA",
+   "medium",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 23",
+   "fp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "OCTAVA.- SEGURO DE DAÑOS.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "NOVENA.- INFORMACIÓN.",
+   "VÁLIDA",
+   "medium",
+   false,
+   "",
+   "fp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "DÉCIMA.- FUERO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley de 23 de julio de 1908 sobre nulidad de los contratos de préstamos usurarios (Ley de Represión de la Usura) art. 1",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "UNDÉCIMA.- PROTECCIÓN DE DATOS.",
+   "VÁLIDA",
+   "low",
+   false,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 2",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SEGUNDA.- DURACIÓN.",
+   "VÁLIDA",
+   "medium",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 9; Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 10",
+   "fp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "TERCERA.- RENTA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 17",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 18",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "QUINTA.- FIANZA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 36",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SEXTA.- GASTOS Y SUMINISTROS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 20",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SÉPTIMA.- CONSERVACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 21",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+   "VÁLIDA",
+   "high",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 11",
+   "fp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "NOVENA.- OBRAS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 23",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 8",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 20",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976) art. 1",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOCUARTA.- NOTIFICACIONES.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOSEXTA.- SEGURO DE HOGAR.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 36",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+   "VÁLIDA",
+   "low",
+   true,
+   "Reglamento (UE) 2016/679 (RGPD) art. 5",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOCTAVA.- JURISDICCIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ]
+ ],
+ "totals": {
+  "tp": 18,
+  "fp": 8,
+  "fn": 0,
+  "tn": 22,
+  "cited_ok": 13,
+  "high_fp": 1,
+  "merged": 1
+ },
+ "metrics": {
+  "precision": 0.69,
+  "recall": 1.0,
+  "f1": 0.82
+ }
+}

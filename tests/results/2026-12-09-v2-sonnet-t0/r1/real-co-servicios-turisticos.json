@@ -1,0 +1,316 @@
+{
+ "file": "co-servicios-turisticos.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 42.3,
+ "pages": 1,
+ "clauses": 9,
+ "legal_sources": 54,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.6
+  ],
+  [
+   "PREPARING_REPORT",
+   34.7
+  ],
+  [
+   "COMPLETED",
+   42.3
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "4c007b92-90d9-4b89-8134-079dc34e0b91",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:14:22.125610+00:00",
+  "elapsed_seconds": 35.5,
+  "summary": {
+   "high": 3,
+   "medium": 2,
+   "low": 4,
+   "none": 0
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "El preámbulo identifica a las partes y declara que el contrato se rige por la Ley 1480 de 2011 (Estatuto del Consumidor). La Ley 527 de 1999 confirma que un contrato celebrado por mensajes de datos es válido. No se detectan cláusulas problemáticas en este apartado.",
+    "recommendation": "Este apartado es meramente identificatorio. Verifique que sus datos personales y los de la agencia estén correctamente escritos antes de firmar.",
+    "citations": [
+     {
+      "source_id": "CO-ley-527-1999-art14",
+      "norm": "Ley 527 de 1999 (mensajes de datos, comercio electrónico y firmas digitales)",
+      "article": "14",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0527_1999.html",
+      "layer": "CO",
+      "quote": "No se negará validez o fuerza obligatoria a un contrato por la sola razón de haberse utilizado en su formación uno o más mensajes de datos.",
+      "match": "hybrid",
+      "cosine": 0.3234,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Ley 527 de 1999 Art. 14 confirms validity of contracts formed via electronic messages, which is relevant if the contract was concluded digitally, but the clause itself is a standard written preamble with no electronic-formation issue flagged, making the citation only indirectly supportive."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula describe el servicio de forma general (7 noches, alojamiento, desayunos y traslados) pero remite a un 'itinerario anexo' sin especificar su contenido en el cuerpo del contrato. Si el anexo no está firmado o no se entrega junto con el contrato, puede ser difícil exigir el cumplimiento exacto de lo prometido.",
+    "recommendation": "Antes de firmar, asegúrese de que el itinerario anexo esté adjunto, firmado por ambas partes y describa con detalle el hotel, la aerolínea, las fechas y los traslados. Sin ese anexo, le será más difícil reclamar si el servicio no coincide con lo ofrecido.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula fija el precio en $6.000.000 pagaderos en tres cuotas antes del viaje. No se indica la fecha exacta de cada cuota ni qué ocurre si la agencia modifica el precio después del pago. Las fuentes asignadas a esta cláusula no regulan directamente contratos turísticos con consumidores.",
+    "recommendation": "Verifique que el contrato o el itinerario anexo especifique las fechas de vencimiento de cada cuota. Pague solo lo pactado y conserve todos los comprobantes de pago.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula obliga a la agencia a informar el hotel, la aerolínea y las condiciones antes del primer pago, lo cual es favorable para el viajero. La Ley 1328 de 2009 exige notificación previa de cualquier modificación contractual, reforzando este deber de información.",
+    "recommendation": "Exija que esa información le sea entregada por escrito (correo electrónico o documento firmado) antes de realizar el primer pago, para que quede constancia de lo que se le ofreció.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-ley-1328-2009-art10",
+      "norm": "Ley 1328 de 2009 (régimen de protección al consumidor financiero)",
+      "article": "10",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1328_2009.html",
+      "layer": "CO",
+      "quote": "Cualquier modificación a las condiciones del contrato... deberá ser notificada previamente a los consumidores financieros en los términos que deben establecerse en el contrato.",
+      "match": "hybrid",
+      "cosine": 0.3131,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Ley 1328 de 2009 governs the financial consumer protection regime and applies to entities supervised by the Superintendencia Financiera (banks, insurers, etc.), not to travel agencies, so it does not support the warning about a tourism services contract."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula permite a la agencia retener la totalidad de las sumas pagadas ante cualquier retraso en un pago, incluso si el viajero luego paga. Esto equivale a una pena sin límite que puede superar el perjuicio real. Además, el Código de Comercio prohíbe que el proveedor de un suministro lo termine sin dar aviso previo al consumidor.",
+    "recommendation": "Esta cláusula es muy desfavorable: un simple retraso en una cuota podría hacerle perder todo lo pagado. Tenga en cuenta que la ley exige aviso previo antes de terminar el contrato. Si la agencia retiene sumas desproporcionadas, puede reclamar ante la Superintendencia de Industria y Comercio al amparo del Estatuto del Consumidor (Ley 1480 de 2011). Compare otras ofertas antes de firmar.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art973",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "973",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "En ningún caso el que efectúa el suministro podrá poner fin al mismo, sin dar aviso al consumidor como se prevé en el artículo precedente.",
+      "match": "hybrid",
+      "cosine": 0.4068,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Art. 973 of the Código de Comercio governs the supply (suministro) contract and supports the warning's point about requiring prior notice before termination, but the clause in question is a tourism services contract, not a suministro, and the article does not directly address unlimited penalty reten"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CAMBIOS DEL ITINERARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Esta cláusula faculta a la agencia para cambiar fechas, hoteles y servicios de forma unilateral, sin previo aviso y sin ningún reembolso ni compensación para el viajero. El Código de Comercio establece que la variación voluntaria del destino de la nave acarrea la terminación del contrato, y la normativa de la Superintendencia Financiera prohíbe cláusulas que autoricen modificaciones unilaterales sin notificación previa cuando ello cause perjuicio al consumidor.",
+    "recommendation": "Esta cláusula es abusiva: le quita toda protección si la agencia cambia lo que contrató. En la práctica, si la agencia modifica el servicio de forma sustancial, usted podría exigir la terminación del contrato y la devolución de lo pagado. Puede comparar otras agencias que ofrezcan condiciones más equilibradas antes de firmar.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1724",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1724",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "La variación voluntaria del destino de la nave, una vez iniciado el viaje, se sancionará con la terminación del contrato.",
+      "match": "hybrid",
+      "cosine": 0.3912,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Art. 1724 of the Código de Comercio specifically regulates voluntary deviation of a ship's destination in maritime transport contracts, not unilateral itinerary changes in a general tourism services contract."
+      }
+     },
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.1.5.4",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.1.5.4",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Las que facultan a las entidades vigiladas para modificar unilateralmente las tarifas, tasas de interés, precios o los costos asociados a los productos o servicios pactados sin notificación previa al titular del mismo... cuando ello implique un mayor costo o un perjuicio para él.",
+      "match": "hybrid",
+      "cosine": 0.3443,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "The Circular Básica Jurídica of the Superintendencia Financiera applies exclusively to supervised financial entities (banks, insurers, etc.) and not to travel agencies, so it does not support the warning about this tourism services clause."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RETRACTO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula reconoce el derecho de retracto de 5 días hábiles solo si el contrato se celebró a distancia, lo cual es correcto según el Estatuto del Consumidor. Sin embargo, omite mencionar que los costos de devolución corren por cuenta del viajero, que el reembolso debe hacerse en máximo 15 días calendario, y que existen excepciones legales al retracto.",
+    "recommendation": "Si contrató a distancia (por teléfono, internet, etc.), tiene 5 días hábiles desde la celebración del contrato para arrepentirse y recuperar su dinero. Tenga en cuenta que los gastos de devolución son suyos y que la agencia tiene hasta 15 días calendario para reintegrarle el dinero.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art47",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "47",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "El término máximo para ejercer el derecho de retracto será de cinco (5) días hábiles contados a partir de la entrega del bien o de la celebración del contrato en caso de la prestación de servicios.",
+      "match": "hybrid",
+      "cosine": 0.5812,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- EXONERACIÓN.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Esta cláusula exonera a la agencia de toda responsabilidad por fallas en alojamiento o transporte, incluso cuando sean causadas por su propia negligencia. El Código de Comercio prohíbe expresamente las cláusulas que impliquen exoneración total o parcial del transportador de sus obligaciones o responsabilidades, declarándolas sin efecto. Además, el Código Civil establece que los actos inválidos no dejan de serlo por cláusulas de renuncia a la nulidad.",
+    "recommendation": "Esta cláusula es contraria a la ley y no produce efectos legales: la agencia sigue siendo responsable por su propia negligencia aunque el contrato diga lo contrario. Si sufre un perjuicio por falla del servicio, puede reclamar ante la Superintendencia de Industria y Comercio o ante el juez competente.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art992",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "992",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Las cláusulas del contrato que impliquen la exoneración total o parcial por parte del transportador de sus obligaciones o responsabilidades, no producirán efectos.",
+      "match": "hybrid",
+      "cosine": 0.3329,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Art. 992 of the Código de Comercio directly and expressly voids contractual clauses that totally or partially exonerate a carrier from its obligations or liabilities, squarely supporting the warning about the exoneration clause covering transport services."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- RECLAMACIONES.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula establece que las reclamaciones se pueden presentar en oficinas o por correo electrónico y serán respondidas en 15 días hábiles, plazo que coincide con el previsto en el Estatuto del Consumidor. El Estatuto del Consumidor también permite acudir a la Superintendencia de Industria y Comercio si la respuesta es negativa o no se recibe a tiempo.",
+    "recommendation": "Guarde siempre copia de sus reclamaciones y la fecha de envío. Si la agencia no responde en 15 días hábiles o la respuesta es desfavorable, puede acudir a la Superintendencia de Industria y Comercio, que tiene competencia en todo el territorio nacional.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art58-p1",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "58",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "El productor o el proveedor deberá dar respuesta dentro de los quince (15) días hábiles siguientes a la recepción de la reclamación.",
+      "match": "hybrid",
+      "cosine": 0.3355,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Art. 58 of Ley 1480 de 2011 establishes the 15-business-day response period for consumer complaints and confirms the consumer's right to resort to the Superintendencia de Industria y Comercio, directly supporting both points in the warning."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 18215,
+   "output_tokens": 3263,
+   "cache_read_input_tokens": 1048,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 9,
+   "judge": {
+    "input_tokens": 4588,
+    "output_tokens": 691,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": 0.0,
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "partial": 2,
+   "not_pertinent": 3,
+   "pertinent": 3
+  }
+ }
+}

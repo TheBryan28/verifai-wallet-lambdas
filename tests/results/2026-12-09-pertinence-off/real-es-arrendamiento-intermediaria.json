@@ -1,0 +1,321 @@
+{
+ "file": "es-arrendamiento-intermediaria.pdf",
+ "country": "ES",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 27.8,
+ "pages": 3,
+ "clauses": 19,
+ "legal_sources": 83,
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "9b3d1422-6e97-48b7-af1c-aab935246fe5",
+  "country": "ES",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "ES",
+   "EU"
+  ],
+  "corpus_version": "ES@2026-12+EU@2026-12",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "off",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T18:02:00.328307+00:00",
+  "elapsed_seconds": 22.4,
+  "summary": {
+   "high": 4,
+   "medium": 3,
+   "low": 0,
+   "none": 12
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "El preámbulo identifica a las partes contratantes y el marco general del contrato de arrendamiento de vivienda habitual. No contiene obligaciones gravosas ni contraviene la normativa aplicable.",
+    "recommendation": "No se requiere ninguna acción sobre este apartado.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La estipulación define la vivienda arrendada y su destino primordial a residencia habitual, de conformidad con lo previsto en la Ley de Arrendamientos Urbanos. No impone condiciones perjudiciales ni lesivas.",
+    "recommendation": "Verifique que la descripción y superficie del inmueble coincidan con la realidad.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- DURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula respeta la duración pactada de un año con derecho a prórroga anual obligatoria hasta un mínimo de cinco años a voluntad del arrendatario. Esto concuerda con las previsiones legales básicas de la Ley de Arrendamientos Urbanos.",
+    "recommendation": "Tenga en cuenta que dispone de prórrogas hasta los cinco años y recuerde avisar con al menos treinta días de antelación si no desea renovar al cumplirse cada anualidad.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Se fija libremente la renta acordada y se establece el pago mensual dentro de los primeros siete días mediante transferencia bancaria. Esta regulación se ajusta a lo previsto con carácter general en la legislación vigente.",
+    "recommendation": "Conserve siempre los justificantes bancarios de las transferencias mensuales realizadas como acreditación fehaciente del pago.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula prevé la actualización anual condicionada al índice aplicable y fija el límite que establece la ley, impidiendo incrementos que lo superen. Respeta el régimen establecido para la actualización de rentas de vivienda.",
+    "recommendation": "Asegúrese anualmente de que cualquier incremento notificado no sobrepase el índice legal publicado que corresponda.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- FIANZA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La exigencia de una mensualidad de fianza en metálico y su depósito en el organismo administrativo correspondiente cumplen con los requisitos legales para el alquiler de vivienda. No contempla garantías adicionales indebidas en este apartado.",
+    "recommendation": "Exija el justificante de ingreso de la fianza en el organismo autonómico oficial y revise conjuntamente el estado del piso al terminar el arriendo.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- GASTOS Y SUMINISTROS.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Se acuerda que los tributos generales de la vivienda y los gastos comunes corran a cargo de la arrendadora, atribuyendo al arrendatario únicamente los suministros con contador individual. Esta distribución es conforme a derecho y favorable al inquilino.",
+    "recommendation": "Compruebe que las lecturas iniciales de los contadores queden debidamente registradas y suscritas al acceder a la vivienda.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- CONSERVACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula traslada correctamente el régimen legal que atribuye las reparaciones de habitabilidad a la arrendadora y las pequeñas reparaciones por uso común al arrendatario. No traslada responsabilidades improcedentes de conservación estructural.",
+    "recommendation": "Comunique por escrito de manera inmediata cualquier avería que menoscabe la habitabilidad de la vivienda para que la arrendadora proceda a subsanarla.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula exige abonar una indemnización de una mensualidad por año que reste en caso de desistimiento transcurridos seis meses. Según el artículo 11 de la Ley de Arrendamientos Urbanos aportado, el desistimiento válidamente comunicado por el arrendatario no generará indemnización a favor del arrendador.",
+    "recommendation": "Solicite la supresión de la obligación indemnizatoria fijada para el desistimiento, ajustando la cláusula al régimen legal sin compensación económica.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art11",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "11",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "En los dos apartados anteriores el desistimiento del arrendatario así ejercido no generará derecho de indemnización en favor del arrendador.",
+      "match": "hybrid",
+      "cosine": 0.696
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- OBRAS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Exigir consentimiento previo y escrito del arrendador para acometer obras que alteren la configuración de la vivienda se ajusta plenamente a las normas arrendaticias. No contiene limitaciones desproporcionadas más allá de las previstas por ley.",
+    "recommendation": "No realice ninguna modificación o reforma en la vivienda sin contar con la preceptiva autorización firmada por la parte arrendadora.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Supeditar la cesión contractual o el subarriendo al previo consentimiento formal y por escrito de la arrendadora respeta lo estipulado por la Ley de Arrendamientos Urbanos para el arrendamiento residencial. No genera cargas indebidas.",
+    "recommendation": "Tenga presente que no puede realquilar habitaciones ni ceder su posición en el contrato sin permiso expreso y por escrito.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Se impone al inquilino la contratación forzosa de un servicio de gestión con la inmobiliaria por importe de una mensualidad más IVA como requisito para formalizar el arriendo. La ley prohíbe repercutir directa o indirectamente gastos de gestión inmobiliaria o de formalización al arrendatario, y los servicios accesorios no esenciales requieren solicitud voluntaria y expresa.",
+    "recommendation": "Exija la eliminación total de esta cláusula y rehúse el pago de honorarios o servicios obligatorios impuestos por la intermediaria inmobiliaria.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art20",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Los gastos de gestión inmobiliaria y de formalización del contrato no podrán ser repercutidos al arrendatario, ni directa ni indirectamente, bajo ningún concepto o denominación.",
+      "match": "hybrid",
+      "cosine": 0.2958
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 13,
+    "clause_heading": "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+    "page": 2,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "Se impone una comisión fija automática de 30 euros por devolución bancaria unida al devengo inmediato de un recargo sobre el interés legal, sin requerimiento previo ni justificación del perjuicio real. Esta penalización acumulativa crea un gravamen excesivo y desproporcionado contra el consumidor ante cualquier incidencia en el cobro.",
+    "recommendation": "Pida suprimir o negociar esta estipulación para que únicamente procedan intereses moratorios razonables tras un requerimiento fehaciente de pago.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 14,
+    "clause_heading": "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula atribuye al arrendatario todos los gastos judiciales y honorarios profesionales con independencia expresa del pronunciamiento del juez sobre las costas. Conforme al artículo 1168 del Código Civil, los gastos judiciales son decididos por el tribunal con arreglo a la ley procesal, resultando ilícito pactar su asunción obligatoria sin atender a la sentencia.",
+    "recommendation": "Solicite la eliminación íntegra de esta estipulación para dejar la atribución de costas y gastos procesales a la decisión del juzgado.",
+    "citations": [
+     {
+      "source_id": "ES-codigo-civil-art1168",
+      "norm": "Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976)",
+      "article": "1168",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+      "layer": "ES",
+      "quote": "Respecto de los judiciales, decidirá el Tribunal con arreglo a la Ley de Enjuiciamiento Civil.",
+      "match": "hybrid",
+      "cosine": 0.3163
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 15,
+    "clause_heading": "DECIMOCUARTA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "Se fija un trato asimétrico y desequilibrado al permitir a la gestora notificar mediante un simple SMS, mientras se obliga al inquilino al coste y trámite de un burofax con contenido certificado para cualquier comunicación válida. Esta falta de reciprocidad limita y encarece injustificadamente el ejercicio de los derechos del inquilino.",
+    "recommendation": "Modifique la cláusula para que ambas partes puedan utilizar los mismos medios fehacientes o admitan el correo electrónico como canal ordinario válido.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 16,
+    "clause_heading": "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+    "page": 2,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "Se recaba una autorización genérica para inscribir los datos en ficheros de insolvencia patrimonial por cualquier impago derivado del arriendo sin importar la cuantía ni el origen. La remisión a registros de morosidad exige el cumplimiento previo de requisitos legales estrictos como la existencia de una deuda cierta, líquida y exigible previa intimación.",
+    "recommendation": "Revoque o matice esta renuncia anticipada, exigiendo que solo proceda conforme al procedimiento previsto por la normativa de protección de datos tras deuda formalmente requerida.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 17,
+    "clause_heading": "DECIMOSEXTA.- SEGURO DE HOGAR.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula impone al inquilino contratar con carácter obligatorio un seguro bajo condiciones fijadas por la gestora o tramitado a través de su correduría designada. La ley prohíbe exigir al arrendatario la contratación forzosa de seguros o coberturas de garantía análogas.",
+    "recommendation": "Demande la supresión de la obligatoriedad de suscribir dicho seguro o el derecho a contratarlo de manera estrictamente voluntaria con la entidad que prefiera.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art36",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "36",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "En ningún caso podrá exigirse al arrendatario la contratación de seguros de impago de renta u otras coberturas análogas.",
+      "match": "hybrid",
+      "cosine": 0.355
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 18,
+    "clause_heading": "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La estipulación informa con carácter general del tratamiento de los datos para la finalidad del arrendamiento y el reconocimiento del ejercicio de derechos. No introduce restricciones a los derechos del usuario ni contraviene la normativa en este punto.",
+    "recommendation": "No se precisa modificar este apartado, si bien puede solicitar la política informativa completa si requiere más detalles sobre sus derechos.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 19,
+    "clause_heading": "DECIMOCTAVA.- JURISDICCIÓN.",
+    "page": 3,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula fija la sumisión a los juzgados del lugar de ubicación del inmueble alquilado, lo cual se corresponde con el fuero legalmente previsto para los arrendamientos de vivienda. No existe sumisión lesiva a tribunales lejanos o arbitrajes obligatorios.",
+    "recommendation": "No requiere cambios, ya que coincide con las normas procesales habituales aplicables a litigios de arrendamientos urbanos.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 41722,
+   "output_tokens": 2962,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 19
+  },
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low"
+ }
+}

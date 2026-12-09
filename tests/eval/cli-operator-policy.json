@@ -1,0 +1,86 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListFunctions",
+      "Effect": "Allow",
+      "Action": "lambda:ListFunctions",
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadAndConfigureVerifaiFunctions",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:ListVersionsByFunction",
+        "lambda:PublishVersion",
+        "lambda:UpdateFunctionConfiguration"
+      ],
+      "Resource": [
+        "arn:aws:lambda:eu-south-2:353503499788:function:extract",
+        "arn:aws:lambda:eu-south-2:353503499788:function:analyze",
+        "arn:aws:lambda:eu-south-2:353503499788:function:index-corpus",
+        "arn:aws:lambda:eu-south-2:353503499788:function:verifai-*"
+      ]
+    },
+    {
+      "Sid": "InvokeAnalyzeForEvaluation",
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:eu-south-2:353503499788:function:analyze"
+    },
+    {
+      "Sid": "ReadLambdaLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogStreams",
+        "logs:FilterLogEvents",
+        "logs:GetLogEvents",
+        "logs:StartQuery",
+        "logs:GetQueryResults"
+      ],
+      "Resource": "arn:aws:logs:eu-south-2:353503499788:log-group:/aws/lambda/*"
+    },
+    {
+      "Sid": "ReadStepFunctionsRuns",
+      "Effect": "Allow",
+      "Action": [
+        "states:ListStateMachines",
+        "states:ListExecutions",
+        "states:DescribeExecution",
+        "states:GetExecutionHistory"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ListCorpusAndReports",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::verifai-auditoria",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["corpus/*", "corpus-source/*", "reports/*"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadCorpus",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::verifai-auditoria/corpus/*",
+        "arn:aws:s3:::verifai-auditoria/corpus-source/*"
+      ]
+    },
+    {
+      "Sid": "ReadAndDeleteEvaluationReports",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::verifai-auditoria/reports/*"
+    }
+  ]
+}

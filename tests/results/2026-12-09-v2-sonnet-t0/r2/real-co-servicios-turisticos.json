@@ -1,0 +1,284 @@
+{
+ "file": "co-servicios-turisticos.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 38.3,
+ "pages": 1,
+ "clauses": 9,
+ "legal_sources": 54,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.7
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   34.5
+  ],
+  [
+   "COMPLETED",
+   38.3
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "0be183f0-cd64-46e7-a222-f5c9442ee32f",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:15:35.064041+00:00",
+  "elapsed_seconds": 34.2,
+  "summary": {
+   "high": 3,
+   "medium": 2,
+   "low": 4,
+   "none": 0
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "El preámbulo identifica a las partes y declara que el contrato se rige por la Ley 1480 de 2011 (Estatuto del Consumidor). La Ley 527 de 1999 confirma que un contrato celebrado por mensajes de datos es válido. No se detectan cláusulas problemáticas en este apartado.",
+    "recommendation": "Este apartado es meramente identificatorio. Verifique que sus datos personales y los de la agencia estén correctamente escritos antes de firmar.",
+    "citations": [
+     {
+      "source_id": "CO-ley-527-1999-art14",
+      "norm": "Ley 527 de 1999 (mensajes de datos, comercio electrónico y firmas digitales)",
+      "article": "14",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0527_1999.html",
+      "layer": "CO",
+      "quote": "No se negará validez o fuerza obligatoria a un contrato por la sola razón de haberse utilizado en su formación uno o más mensajes de datos.",
+      "match": "hybrid",
+      "cosine": 0.3234,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 14 of Law 527/1999 directly establishes that contracts formed via data messages are valid, supporting the warning that an electronically concluded contract is legally binding."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula PRIMERA describe el servicio de forma general y remite a un 'itinerario anexo', pero ese anexo no forma parte del texto del contrato que se presenta. Si el anexo no se entrega antes de firmar, usted no sabrá exactamente qué hoteles, vuelos o traslados está contratando.",
+    "recommendation": "Asegúrese de recibir y leer el itinerario anexo antes de firmar y de que quede adjunto al contrato. Sin ese documento, será difícil reclamar si los servicios no coinciden con lo prometido. Puede comparar ofertas de otras agencias que detallen los servicios directamente en el contrato.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula SEGUNDA fija el precio en $6.000.000 pagaderos en tres cuotas antes del viaje. Las fuentes asignadas a esta cláusula (capitales mínimos de instituciones financieras y prestaciones laborales) no regulan el precio de servicios turísticos, por lo que no se identifica una infracción legal con base en las fuentes disponibles.",
+    "recommendation": "Tenga en cuenta que pagará la totalidad del precio antes de viajar. Verifique las fechas exactas de cada cuota y guarde los comprobantes de pago, pues serán su prueba en caso de reclamación.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula TERCERA obliga a la agencia a informar el hotel, la aerolínea y las condiciones antes del primer pago, lo cual es favorable para el viajero. El artículo 1000 del Código de Comercio exige que los reglamentos de la empresa estén exhibidos o insertos en el boleto para ser exigibles al pasajero.",
+    "recommendation": "Esta cláusula le protege: exija por escrito (correo electrónico o documento firmado) el nombre del hotel, la aerolínea y todas las condiciones antes de realizar el primer pago. Guarde esa información como prueba.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1000",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1000",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "El pasajero estará obligado a pagar el pasaje y a observar las condiciones de seguridad impuestas por el transportador y por los reglamentos oficiales y a cumplir los reglamentos de la empresa, estos últimos siempre y cuando estén exhibidos en lugares donde sean fácilmente conocidos por el usuario o se inserten en el boleto o billete.",
+      "match": "hybrid",
+      "cosine": 0.3219,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 1000 of the Commercial Code addresses passengers' obligations and the enforceability of carrier regulations, which is only indirectly related to the agency's pre-payment disclosure duty; it partially supports the warning but does not directly govern the agency's obligation to inform the trav"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula CUARTA permite a la agencia quedarse con TODO lo pagado si usted se retrasa en cualquier cuota, incluso si ya pagó la mayor parte del precio. Esto equivale a una pena sin límite que puede ser desproporcionada. Además, el artículo 1526 del Código Civil establece que no se puede renunciar a la acción de nulidad de actos declarados inválidos por la ley, lo que refuerza que cláusulas abusivas no pueden blindarse contractualmente.",
+    "recommendation": "En la práctica, un retraso mínimo en un pago podría hacerle perder todo lo abonado. Para reducir este riesgo, pague puntualmente y guarde todos los comprobantes. Si considera que la retención total es desproporcionada, puede presentar una reclamación ante la Superintendencia de Industria y Comercio, que tiene competencia en materia de protección al consumidor.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CAMBIOS DEL ITINERARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula QUINTA permite a la agencia cambiar fechas, hoteles y servicios de forma unilateral, sin previo aviso y sin reembolso ni compensación. La Circular Básica Jurídica de la Superintendencia Financiera (aplicable por analogía a prácticas abusivas en contratos de adhesión) prohíbe expresamente las cláusulas que facultan a modificar unilateralmente condiciones pactadas sin notificación previa cuando ello cause perjuicio al consumidor. Además, el artículo 1526 del Código Civil impide blindar contractualmente cláusulas que la ley declara inválidas.",
+    "recommendation": "Esta cláusula es muy desfavorable: la agencia podría cambiar su hotel o sus fechas sin avisarle y sin devolverle dinero. Antes de firmar, compare con otras agencias que ofrezcan condiciones más claras. Si ya firmó y la agencia realiza cambios sustanciales, puede reclamar ante la Superintendencia de Industria y Comercio.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-cbj-sfc-p1t3c1-num6-art6.1.5.4",
+      "norm": "Circular Básica Jurídica de la Superintendencia Financiera (Parte I, Título III, Capítulo I, numeral 6: cláusulas y prácticas abusivas)",
+      "article": "6.1.5.4",
+      "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Tools2&lTipo=descargas&lFuncion=descargar&idFile=1009810",
+      "layer": "CO",
+      "quote": "Las que facultan a las entidades vigiladas para modificar unilateralmente las tarifas, tasas de interés, precios o los costos asociados a los productos o servicios pactados sin notificación previa al titular del mismo por el medio y/o canal que habitualmente utiliza la entidad vigilada.",
+      "match": "hybrid",
+      "cosine": 0.3443,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "The Circular Básica Jurídica of the Superintendencia Financiera regulates financial entities and their consumers, not travel agencies or tourism service contracts, so it does not directly support the warning about abusive unilateral modification clauses in this context."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RETRACTO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula SEXTA reconoce el derecho de retracto de 5 días hábiles solo si el contrato se celebró a distancia, lo cual es correcto según el artículo 47 de la Ley 1480 de 2011. Sin embargo, la cláusula omite informarle que los costos de devolución corren por su cuenta, que debe devolver el producto en las mismas condiciones y que el reembolso puede tardar hasta 15 días calendario.",
+    "recommendation": "Si contrató a distancia (por teléfono, internet, etc.), tiene 5 días hábiles desde la celebración del contrato para arrepentirse y recuperar su dinero. Tenga en cuenta que los gastos de devolución serían suyos y que el reembolso puede demorar hasta 15 días calendario.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art47",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "47",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "En todos los contratos para la venta de bienes y prestación de servicios mediante sistemas de financiación otorgada por el productor o proveedor, venta de tiempos compartidos o ventas que utilizan métodos no tradicionales o a distancia... se entenderá pactado el derecho de retracto por parte del consumidor.",
+      "match": "hybrid",
+      "cosine": 0.5812,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- EXONERACIÓN.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula SÉPTIMA exonera a la agencia de toda responsabilidad por fallas en alojamiento o transporte, incluso cuando sean causadas por su propia negligencia. El artículo 992 del Código de Comercio establece expresamente que las cláusulas que impliquen exoneración total o parcial del transportador de sus obligaciones o responsabilidades no producirán efectos. Esta cláusula es, por tanto, nula.",
+    "recommendation": "Esta cláusula no tiene validez legal: aunque esté escrita en el contrato, la agencia sigue siendo responsable por los daños causados por su propia negligencia. Si sufre un perjuicio por fallas imputables a la agencia, puede reclamar ante la Superintendencia de Industria y Comercio o ante el juez competente.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art992",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "992",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Las cláusulas del contrato que impliquen la exoneración total o parcial por parte del transportador de sus obligaciones o responsabilidades, no producirán efectos.",
+      "match": "hybrid",
+      "cosine": 0.3329,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 992 of the Commercial Code expressly states that contractual clauses implying total or partial exoneration of the carrier's obligations or liabilities shall have no effect, directly supporting the warning that the exoneration clause is null."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- RECLAMACIONES.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula OCTAVA establece que las reclamaciones se responderán en 15 días hábiles, lo cual coincide con el plazo que fija el artículo 58 de la Ley 1480 de 2011 para que el productor o proveedor responda. La cláusula no restringe sus derechos legales de reclamación.",
+    "recommendation": "El plazo de 15 días hábiles para recibir respuesta es el que la ley ya le garantiza. Si la agencia no responde en ese plazo o la respuesta es desfavorable, puede acudir a la Superintendencia de Industria y Comercio o al juez competente, según lo prevé el artículo 58 del Estatuto del Consumidor.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art58-p1",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "58",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "El productor o el proveedor deberá dar respuesta dentro de los quince (15) días hábiles siguientes a la recepción de la reclamación.",
+      "match": "hybrid",
+      "cosine": 0.3355,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 58 of Law 1480/2011 establishes the 15-business-day response deadline within the context of the judicial/administrative claims procedure, not as a general contractual obligation on the provider, so it only partially supports the warning that the clause's 15-day term 'coincides' with the stat"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 18215,
+   "output_tokens": 3337,
+   "cache_read_input_tokens": 1048,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 9,
+   "judge": {
+    "input_tokens": 3788,
+    "output_tokens": 495,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": 0.0,
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "pertinent": 3,
+   "partial": 2,
+   "not_pertinent": 1
+  }
+ }
+}

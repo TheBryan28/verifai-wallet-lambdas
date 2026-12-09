@@ -1,0 +1,284 @@
+{
+ "file": "co-promesa-compraventa-vivienda.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 35.7,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 67,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   1.0
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.8
+  ],
+  [
+   "PREPARING_REPORT",
+   31.6
+  ],
+  [
+   "COMPLETED",
+   35.7
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "9ad7f260-d3b9-429a-9855-2f9b49b0dced",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:00:24.231590+00:00",
+  "elapsed_seconds": 28.7,
+  "summary": {
+   "high": 2,
+   "medium": 1,
+   "low": 1,
+   "none": 8
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Identifica a las partes y el propósito del acuerdo sin imponer cargas perjudiciales ni contener estipulaciones contrarias a la ley aplicable.",
+    "recommendation": "Revise que sus datos personales de identificación estén consignados de forma exacta antes de suscribir el documento.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Define el bien inmueble objeto de la promesa de venta de conformidad con las normas generales de la compraventa.",
+    "recommendation": "Verifique que la descripción y los planos aprobados correspondan exactamente con el apartamento que desea adquirir.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece el precio acordado y las modalidades de pago mediante cuota inicial y saldo con crédito hipotecario de manera clara.",
+    "recommendation": "Considere sus posibilidades financieras para cumplir oportunamente con las cuotas fijadas y gestione con suficiente antelación la aprobación del crédito hipotecario.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- ENTREGA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Fija una fecha límite cierta para la entrega material del inmueble condicionada a la escrituración y formalización del acta.",
+    "recommendation": "Tenga presente la fecha convenida para planificar sus compromisos habitacionales y revise que coincida con el cronograma previsto.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Obliga al vendedor a comunicar modificaciones técnicas y a suministrar la documentación relevante del proyecto inmobiliario.",
+    "recommendation": "Exija y conserve por escrito las copias de la licencia y los reglamentos prometidos para su archivo y control.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Establece una sanción económica por desistimiento o incumplimiento del comprador que se descuenta del dinero entregado. Dicha cuantía no excede el valor total del contrato, lo cual se ajusta al límite general previsto en la legislación mercantil.",
+    "recommendation": "Tenga presente que desistir del negocio o incurrir en mora conllevará la pérdida de hasta un tercio del valor acordado. Compare esta condición con otras ofertas inmobiliarias antes de vincularse.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La estipulación restringe la responsabilidad del vendedor únicamente al pago de intereses corrientes ante demoras en la entrega. Esta limitación vulnera la ley, la cual otorga al comprador el derecho a exigir la indemnización plena de perjuicios o desistir del contrato en caso de retardo atribuible al tradente.",
+    "recommendation": "Tenga en cuenta que esta restricción limita su facultad de exigir la compensación integral de los daños que un retraso le ocasione. Si el constructor no cumple con los plazos previstos, podrá acudir a los jueces competentes para reclamar los perjuicios que correspondan según la ley.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1882",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1882",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si el vendedor, por hecho o culpa suya ha retardado la entrega, podrá el comprador, a su arbitrio, perseverar en el contrato o desistir de él y en ambos casos con derecho para ser indemnizado de los perjuicios según las reglas generales.",
+      "match": "hybrid",
+      "cosine": 0.4402,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1882 of the Civil Code directly establishes the buyer's right to persevere or withdraw with full compensation for damages when the seller delays delivery."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Permite a la parte vendedora retirarse unilateralmente del contrato en cualquier tiempo y sin pagar penalidad ni reconocer intereses, lo cual contraría las limitaciones temporales y patrimoniales que la ley asigna al derecho de retractación.",
+    "recommendation": "Esta estipulación deja el negocio sujeto a la sola voluntad del vendedor, quien podría restituir su dinero desvalorizado sin consecuencia alguna. Valore el riesgo de asumir este desequilibrio y analice alternativas en el mercado con promesas más equilibradas.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1860",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1860",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si los contratantes no hubieren fijado plazo dentro del cual puedan retractarse, perdiendo las arras, no habrá lugar a la retractación después de los dos meses subsiguientes a la convención, ni después de otorgada escritura pública de la venta o de principiada la entrega.",
+      "match": "hybrid",
+      "cosine": 0.4807,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "Impone una deducción automática del veinte por ciento del valor de la unidad por el solo hecho de retirarse de la fiducia, acumulando una sanción muy gravosa para el adquirente.",
+    "recommendation": "Evalúe con cautela su capacidad de pago a largo plazo antes de comprometer fondos bajo este esquema de encargo fiduciario. Compare las penalidades pactadas en otros proyectos antes de tomar una decisión definitiva.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La distribución de los gastos notariales por mitad y la asunción de derechos de registro por el adquirente es válida y coincide con lo previsto en el régimen civil.",
+    "recommendation": "Reserve con antelación el rubro financiero necesario para sufragar los honorarios de registro e impuestos que recaerán en su totalidad bajo su cuenta.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1862",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1862",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Las costas de la escritura de venta serán divisibles entre el vendedor y el comprador, a menos que las partes contratantes estipulen otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.4511,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- GARANTÍA.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Recoge fielmente los plazos de garantía previstos por el Estatuto del Consumidor para bienes inmuebles respecto de la estabilidad de la estructura y la cobertura de los acabados.",
+    "recommendation": "Conserve la documentación y el acta de entrega para hacer efectivas las reparaciones oportunas dentro de las fechas fijadas legalmente.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art8",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "8",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Para los bienes inmuebles la garantía legal comprende la estabilidad de la obra por diez (10) años, y para los acabados un (1) año.",
+      "match": "hybrid",
+      "cosine": 0.4657,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Estipula las direcciones de contacto contractual entre los suscriptores conforme a la práctica regular del derecho procesal y contractual.",
+    "recommendation": "Asegúrese de consignar buzones de correo y domicilios a los que tenga acceso constante, y notifique por escrito de inmediato cualquier cambio de domicilio.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 18356,
+   "output_tokens": 1799,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 592,
+    "output_tokens": 194,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": "default",
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 4
+  }
+ }
+}

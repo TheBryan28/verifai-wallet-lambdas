@@ -1,0 +1,310 @@
+{
+ "file": "co-promesa-compraventa-vivienda.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 156.7,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 46,
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "27e0ebdd-e571-46a7-93e7-59c709cc9fba",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T04:56:13.096844+00:00",
+  "elapsed_seconds": 152.2,
+  "summary": {
+   "high": 1,
+   "medium": 2,
+   "low": 1,
+   "none": 8
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "El encabezado identifica a las partes contratantes y precisa la naturaleza del acuerdo como promesa de compraventa sobre planos. No se evidencian estipulaciones lesivas ni contrarias a las normas aplicables.",
+    "recommendation": "Verifique que los datos personales de identificación de las partes estén correctamente registrados.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula define claramente el bien inmueble objeto del contrato de acuerdo con los planos aprobados. La venta de cosas que no estén prohibidas por la ley es plenamente válida.",
+    "recommendation": "Asegúrese de contar con copia de los planos y especificaciones anexas para corroborar las áreas del inmueble.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1866",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1866",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Pueden venderse todas las cosas corporales, o incorporales, cuya enajenación no esté prohibida por ley.",
+      "match": "hybrid",
+      "cosine": 0.3009,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "The article supports the premise that things not prohibited by law can be lawfully sold."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La estipulación fija el precio total pactado y el esquema de pagos entre cuota inicial y crédito hipotecario sin cláusulas desproporcionadas. No se identifican irregularidades legales con base en las normas provistas.",
+    "recommendation": "Revise que los plazos de las cuotas coincidan con su capacidad de pago y las aprobaciones de su crédito bancario.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- ENTREGA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Se establece una fecha límite clara y específica para la entrega material del inmueble. El plazo pactado entre las partes rige válidamente la entrega de acuerdo con la normativa comercial.",
+    "recommendation": "Tenga presente la fecha límite pactada para realizar seguimiento periódico al avance de la obra.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art924",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "924",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "El vendedor deberá hacer la entrega de la cosa dentro del plazo estipulado.",
+      "match": "hybrid",
+      "cosine": 0.4494,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "The cited article directly establishes that the seller must deliver the item within the agreed-upon timeframe."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La disposición impone a la vendedora la obligación de informar sobre modificaciones y suministrar licencias y reglamentos pertinentes al adquirente. Esto contribuye a la transparencia y debida información del negocio.",
+    "recommendation": "Solicite y conserve los documentos referidos tan pronto como le sean suministrados.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula fija una pena convencional del 30 % del contrato ante incumplimiento o desistimiento, la cual no excede el valor de la prestación principal según el Código de Comercio. No obstante, al permitir la retención directa de sumas pagadas, resulta un porcentaje severo.",
+    "recommendation": "Procure negociar un porcentaje menor para la cláusula penal con el fin de atenuar el impacto económico ante eventuales dificultades de pago.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art867",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "867",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Cuando la prestación principal esté determinada o sea determinable en una suma cierta de dinero la pena no podrá ser superior al monto de aquella.",
+      "match": "hybrid",
+      "cosine": 0.4974,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "page": 1,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "La disposición restringe la responsabilidad del vendedor por mora a pagar únicamente intereses corrientes, suprimiendo cualquier otra indemnización de perjuicios que pudiera corresponder al comprador. Esto deja al adquirente en una posición desprotegida frente a retrasos prolongados en la entrega.",
+    "recommendation": "Solicite suprimir la limitación que excluye indemnizaciones o pactar una sanción moratoria recíproca y equitativa para la constructora.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La estipulación otorga a la vendedora una facultad unilateral e injustificada para apartarse del negocio en cualquier momento sin penalidad alguna y devolviendo el dinero sin intereses. Esto genera un claro desequilibrio contractual frente al comprador, a quien la cláusula QUINTA sí sanciona severamente si desiste.",
+    "recommendation": "Exija la eliminación de esta facultad de retracto discrecional o exija que se pacte en condiciones de estricta reciprocidad con las mismas penalidades e intereses.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "Se faculta descontar una penalidad del 20 % del valor de la unidad si el comprador desiste del encargo fiduciario, lo cual se suma a la penalidad general por desistimiento prevista en la cláusula QUINTA. Esta acumulación puede dar lugar a dobles cobros o retenciones excesivas sobre los ahorros del adquirente.",
+    "recommendation": "Aclare expresamente si esta deducción sustituye o se acumula a la cláusula penal general pactada en la cláusula QUINTA, limitando las retenciones totales.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "El acuerdo distribuye los gastos notariales por mitades y asigna el registro al adquirente, lo cual concuerda con las prácticas comerciales y con la autorización legal para acordar la división de costos notariales. No se aprecian contravenciones legales.",
+    "recommendation": "Consulte de antemano el cálculo aproximado de los derechos de registro y beneficencia para incorporarlos a su presupuesto de cierre.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1862",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1862",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Las costas de la escritura de venta serán divisibles entre el vendedor y el comprador, a menos que las partes contratantes estipulen otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.4511,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-codigo-comercio-art909",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "909",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Los gastos que ocasione la celebración del contrato se dividirán por partes iguales entre los contratantes, si éstos no acuerdan otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.3676,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "The article expressly permits parties to divide or allocate contract expenses as they see fit."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- GARANTÍA.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula reproduce con fidelidad los términos y plazos de garantía legal que el Estatuto del Consumidor exige para bienes inmuebles (diez años para estabilidad estructural y un año para acabados). Se ajusta plenamente a la legislación colombiana.",
+    "recommendation": "Conserve el acta de entrega material debidamente firmada, ya que desde esa fecha comenzarán a contarse los plazos de garantía.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art8",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "8",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Para los bienes inmuebles la garantía legal comprende la estabilidad de la obra por diez (10) años, y para los acabados un (1) año.",
+      "match": "hybrid",
+      "cosine": 0.4657,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-ley-1480-2011-art7",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "7",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Es la obligación, en los términos de esta ley, a cargo de todo productor y/o proveedor de responder por la calidad, idoneidad, seguridad y el buen estado y funcionamiento de los productos.",
+      "match": "hybrid",
+      "cosine": 0.4457,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 7 establishes the general legal warranty obligation, but article 8 contains the specific statutory terms for real estate (10 years for structure, 1 year for finishes)."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta disposición regula la forma y canales mediante los cuales las partes recibirán comunicaciones contractuales de manera habitual y recíproca. No contiene condiciones abusivas ni restrictivas de derechos procesales.",
+    "recommendation": "Verifique que las direcciones de correo electrónico y físicas registradas al firmar correspondan a sus canales habituales de consulta.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 14373,
+   "output_tokens": 2038,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 1242,
+    "output_tokens": 185,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 6,
+   "partial": 1
+  }
+ }
+}

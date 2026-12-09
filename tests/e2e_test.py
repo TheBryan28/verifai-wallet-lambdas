@@ -442,13 +442,91 @@ for location in ("us-central1", "global"):
         pass
 os.environ["VERTEX_LOCATION"] = "eu"
 
+# ---- Weighted rank fusion (RRF_VECTOR_WEIGHT) ----
+import lexical as lexical_module
+assert lexical_module.reciprocal_rank_fusion([[1, 2], [2, 3]]) == [2, 1, 3], "equal weights are unchanged"
+# The weight decides between a source found only by meaning (1) and one found only by words (2)
+assert lexical_module.reciprocal_rank_fusion([[1], [2]], weights=[2.0, 1.0]) == [1, 2]
+assert lexical_module.reciprocal_rank_fusion([[1], [2]], weights=[1.0, 2.0]) == [2, 1]
+
+# ---- Prompt rules for recommendations (adhesion contracts) and consistent risk ----
+for prompt in (an.SYSTEM_PROMPT, an.SYSTEM_PROMPT_NO_RAG):
+    assert "should negotiate" not in prompt, "medium risk must not tell the signer to negotiate"
+    assert "adhesion" in prompt and "same risk" in prompt
+
+# ---- Sampling temperature (LLM_TEMPERATURE) and call logging ----
+import contextlib
+GEMINI_OK = {"candidates": [{"content": {"parts": [{"functionCall": {"name": "report_findings", "args": ARGS}}]},
+                             "finishReason": "STOP"}], "usageMetadata": {"promptTokenCount": 9, "candidatesTokenCount": 3}}
+CLAUDE_OK = {"content": [{"type": "tool_use", "name": "report_findings", "input": ARGS}], "stop_reason": "end_turn",
+             "usage": {"input_tokens": 1, "output_tokens": 1}}
+OPENAI_OK = {"choices": [{"finish_reason": "stop", "message": {"tool_calls": [
+    {"function": {"name": "report_findings", "arguments": json.dumps(ARGS)}}]}}], "usage": {}}
+
+def vertex_body(model, response, temperature):
+    """Request body that the Vertex adapter sends for `model` with LLM_TEMPERATURE set to `temperature`."""
+    os.environ.pop("LLM_TEMPERATURE", None)
+    if temperature is not None:
+        os.environ["LLM_TEMPERATURE"] = temperature
+    fake = FakeHttp(FakeResponse(200, response))
+    llm.VertexProvider(model, http=fake).call("s", "p", TOOL, 10)
+    return fake.requests[-1][1]
+
+# Unset: nothing is sent, so each model keeps its own default (Gemini 3 recommends its default of 1.0)
+assert "temperature" not in vertex_body("google/gemini-3.8-flash", GEMINI_OK, None)["generationConfig"]
+assert "temperature" not in vertex_body("anthropic/claude-sonnet-4-6", CLAUDE_OK, None)
+assert "temperature" not in vertex_body("mistralai/mistral-medium-3", OPENAI_OK, "default")
+# Set: every API receives it as a number
+assert vertex_body("google/gemini-3.8-flash", GEMINI_OK, "0")["generationConfig"]["temperature"] == 0.0
+assert vertex_body("anthropic/claude-sonnet-4-6", CLAUDE_OK, "0.2")["temperature"] == 0.2
+assert vertex_body("mistralai/mistral-medium-3", OPENAI_OK, "0")["temperature"] == 0.0
+for bad in ("hot", "-1", "2.5"):
+    os.environ["LLM_TEMPERATURE"] = bad
+    try:
+        llm.temperature_setting(); raise SystemExit(f"bad temperature {bad!r} accepted")
+    except llm.ProviderConfigError:
+        pass
+
+class RecordingBedrock:
+    def __init__(self): self.requests = []
+    def converse(self, **request):
+        self.requests.append(request)
+        return {"output": {"message": {"content": [{"toolUse": {"name": "report_findings", "input": ARGS}}]}},
+                "stopReason": "tool_use", "usage": {"inputTokens": 1, "outputTokens": 1}}
+for value, expected in ((None, None), ("0", 0.0)):
+    os.environ.pop("LLM_TEMPERATURE", None)
+    if value is not None:
+        os.environ["LLM_TEMPERATURE"] = value
+    fake_bedrock = RecordingBedrock()
+    llm.BedrockProvider("eu.test-claude", client=fake_bedrock).call("s", "p", TOOL, 10)
+    assert fake_bedrock.requests[-1]["inferenceConfig"].get("temperature") == expected, value
+os.environ.pop("LLM_TEMPERATURE", None)
+
+# A retried Vertex call is logged with its status and wait, never with the response body (it may echo the prompt)
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    llm.VertexProvider("google/gemini-3.8-flash", http=FakeHttp(
+        FakeResponse(429, {"error": "quota echo of the contract text"}), FakeResponse(200, GEMINI_OK))).call("s", "p", TOOL, 10)
+retries = [json.loads(line) for line in out.getvalue().splitlines() if '"llm_retry"' in line]
+assert len(retries) == 1 and retries[0]["status"] == 429 and retries[0]["attempt"] == 1 and "wait_seconds" in retries[0], out.getvalue()
+assert "contract text" not in out.getvalue()
+
 # A whole analysis through Vertex, chosen with an override, Gemini answering in the model's own words
 llm._providers[("vertex", "google/gemini-3.8-flash")] = gemini
 gemini._http = FakeHttp(*[FakeResponse(200, {"candidates": [{"content": {"parts": [{"functionCall": {
     "name": "report_findings", "args": {"findings": [{"clause_index": c["index"], "risk": "low", "category": "informational",
                                                       "explanation": "e", "citations": []} for c in clauses]}}}]},
     "finishReason": "STOP"}], "usageMetadata": {"promptTokenCount": 1, "candidatesTokenCount": 1}})])
-_, report = run({"llm_provider": "vertex", "model": "google/gemini-3.8-flash", "retrieval_mode": "none"})
+os.environ["LLM_TEMPERATURE"] = "0"
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    _, report = run({"llm_provider": "vertex", "model": "google/gemini-3.8-flash", "retrieval_mode": "none"})
+os.environ.pop("LLM_TEMPERATURE")
 assert report["llm_provider"] == "vertex" and report["model_id"] == "google/gemini-3.8-flash"
 assert all(f["evaluated"] for f in report["findings"])
+assert report["temperature"] == 0.0, report.get("temperature")
+assert report["top_k_national"] == an.TOP_K_NATIONAL and report["rrf_vector_weight"] == 1.0
+# Every model call is logged with its purpose, duration and tokens (no contract text)
+calls = [json.loads(line) for line in out.getvalue().splitlines() if '"llm_call"' in line]
+assert calls and all(c["purpose"] == "analysis" and c["seconds"] >= 0 and "input_tokens" in c for c in calls), calls
 print("ALL END-TO-END TESTS PASSED")

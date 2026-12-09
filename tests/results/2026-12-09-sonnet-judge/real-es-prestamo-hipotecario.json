@@ -1,0 +1,394 @@
+{
+ "file": "es-prestamo-hipotecario.pdf",
+ "country": "ES",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 49.9,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 52,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.6
+  ],
+  [
+   "PREPARING_REPORT",
+   42.3
+  ],
+  [
+   "COMPLETED",
+   49.9
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "434ab3db-2b6a-4f2a-af16-251fba5797c0",
+  "country": "ES",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "ES",
+   "EU"
+  ],
+  "corpus_version": "ES@2026-12+EU@2026-12",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T18:34:45.173436+00:00",
+  "elapsed_seconds": 46.2,
+  "summary": {
+   "high": 5,
+   "medium": 2,
+   "low": 3,
+   "none": 2
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Este preámbulo identifica a las partes y el objeto del contrato: un préstamo hipotecario sobre vivienda habitual concedido por una entidad profesional a un consumidor persona física. Ello significa que la Ley 5/2019 (LCCI) es plenamente aplicable y protege al firmante.",
+    "recommendation": "No hay nada que negociar en este apartado, pero conviene confirmar que se han recibido todos los documentos precontractuales obligatorios (FEIN, FiAE, copia del proyecto de contrato) con al menos diez días de antelación antes de firmar.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art2",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "Esta Ley será de aplicación a los contratos de préstamo concedidos por personas físicas o jurídicas que realicen dicha actividad de manera profesional, cuando el prestatario, el fiador o garante sea una persona física y dicho contrato tenga por objeto: a) La concesión de préstamos con garantía hipotecaria u otro derecho real de garantía sobre un inmueble de uso residencial.",
+      "match": "hybrid",
+      "cosine": 0.3137,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LCCI Article 2 defines the scope of the law and directly confirms it applies to mortgage loans on residential property granted by a professional to a consumer, fully supporting the warning."
+      }
+     },
+     {
+      "source_id": "ES-lcci-art14-p1",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "14",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "El prestamista, intermediario de crédito o su representante designado, en su caso, deberá entregar al prestatario o potencial prestatario, con una antelación mínima de diez días naturales respecto al momento de la firma del contrato, la siguiente documentación.",
+      "match": "hybrid",
+      "cosine": 0.3816,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "LCCI Article 14 governs pre-contractual transparency obligations (delivery of FEIN, FiAE, etc.) rather than the identification of parties and scope of application, so it only indirectly supports the warning that LCCI is applicable."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- CAPITAL.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta cláusula simplemente establece el capital entregado (150.000 €) y su recepción por el prestatario. No se aprecian condiciones abusivas ni contrarias a la ley en las fuentes disponibles.",
+    "recommendation": "Verifique que el importe recibido coincide exactamente con el que figura en la FEIN y en el cuadro de amortización entregados previamente.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- AMORTIZACIÓN.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula establece 360 cuotas mensuales con referencia a un cuadro de amortización entregado aparte. La ley exige que ese cuadro esté disponible gratuitamente en cualquier momento durante la vida del préstamo, y que el contrato lo mencione expresamente.",
+    "recommendation": "Asegúrese de que el contrato recoja de forma expresa el derecho a obtener el cuadro de amortización actualizado de forma gratuita en cualquier momento, tal como exige la normativa.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "EU-directiva-2023-2225-art21-p2",
+      "norm": "Directiva (UE) 2023/2225 (contratos de crédito al consumo)",
+      "article": "21",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02023L2225-20231030",
+      "layer": "EU",
+      "quote": "el prestamista deberá poner gratuitamente a disposición del consumidor un extracto de cuenta en forma de cuadro de amortización, y ello en cualquier momento a lo largo de toda la duración del contrato de crédito.",
+      "match": "hybrid",
+      "cosine": 0.3018,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Directive 2023/2225 governs consumer credit contracts (personal loans, etc.), not mortgage credit contracts on residential property, which are regulated by Directive 2014/17/EU and LCCI, so it does not directly support the warning about amortisation table availability for this mortgage."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- INTERÉS ORDINARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula TERCERA BIS fija un suelo del 4 % que impide que el tipo de interés baje aunque el Euríbor caiga. La Ley 5/2019 prohíbe expresamente pactar límites a la baja del tipo de interés en préstamos a tipo variable. Esta cláusula es contraria a la ley y, por tanto, nula.",
+    "recommendation": "Exija la eliminación total del límite mínimo del 4 % antes de firmar. Si la entidad se niega, consulte a un abogado, pues dicha cláusula sería nula y no le vincularía.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art21",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "21",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "En las operaciones con tipo de interés variable no se podrá fijar un límite a la baja del tipo de interés.",
+      "match": "hybrid",
+      "cosine": 0.4707,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "EU-directiva-93-13-art3",
+      "norm": "Directiva 93/13/CEE",
+      "article": "3",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:01993L0013-20220528",
+      "layer": "EU",
+      "quote": "Las cláusulas contractuales que no se hayan negociado individualmente se considerarán abusivas cuando, contrariamente a las exigencias de la buena fe, causen en detrimento del consumidor un desequilibrio importante entre los derechos y obligaciones de las partes que se derivan del contrato.",
+      "match": "hybrid",
+      "cosine": 0.2533,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Directive 93/13/CEE Article 3 addresses unfair terms in general and could support a finding of nullity on abusiveness grounds, but the warning specifically states the floor clause is prohibited by LCCI (which expressly bans interest-rate floors in variable-rate mortgages), a stronger and more direct"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- GASTOS.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Esta cláusula impone al prestatario todos los gastos notariales, registrales y de gestoría. Sin embargo, la Ley 5/2019 establece que los aranceles notariales de la escritura y los gastos de inscripción de la hipoteca en el registro corresponden al prestamista, y los de gestoría también son cargo del prestamista. Repercutirlos al prestatario es ilegal.",
+    "recommendation": "Solicite la supresión o corrección de esta cláusula para que refleje la distribución legal de gastos: notaría e inscripción registral a cargo de la ENTIDAD, y gestoría igualmente a cargo de la ENTIDAD. Solo los gastos de tasación pueden recaer sobre usted.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art14-p1",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "14",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "El prestamista asumirá el coste de los aranceles notariales de la escritura de préstamo hipotecario y los de las copias los asumirá quien las solicite. Los gastos de inscripción de las garantías en el registro de la propiedad corresponderán al prestamista.",
+      "match": "hybrid",
+      "cosine": 0.3742,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LCCI Article 14(1)(e) explicitly distributes notarial, registration and gestoría costs between lender and borrower, directly supporting the warning that charging all such costs to the borrower is illegal."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- INTERESES DE DEMORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula fija un interés de demora del 25 % anual. La Ley 5/2019 dispone imperativamentepara préstamos hipotecarios sobre vivienda habitual que el interés de demora es el interés remuneratorio más tres puntos porcentuales, sin que quepa pacto en contrario. Un 25 % supera con creces ese límite legal y es nulo.",
+    "recommendation": "Exija que esta cláusula se sustituya por la fórmula legal: interés remuneratorio pactado más tres puntos porcentuales. Esta norma no admite ningún pacto en contrario, por lo que la cláusula actual sería inválida.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art25",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "25",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "El interés de demora será el interés remuneratorio más tres puntos porcentuales a lo largo del período en el que aquel resulte exigible. El interés de demora sólo podrá devengarse sobre el principal vencido y pendiente de pago.",
+      "match": "hybrid",
+      "cosine": 0.595,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- VENCIMIENTO ANTICIPADO.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula permite a la entidad dar por vencido todo el préstamo con el impago de una sola cuota. La Ley 5/2019 establece requisitos mínimos mucho más exigentes para el vencimiento anticipado (impago equivalente al 3 % del capital en la primera mitad o al 7 % en la segunda, más requerimiento previo con un mes de plazo). Esta cláusula es nula por contravenir normas imperativas.",
+    "recommendation": "Exija que esta cláusula se redacte conforme a los requisitos legales del artículo 24 de la Ley 5/2019. La ley no admite pacto en contrario, por lo que la cláusula actual no le sería aplicable.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art24",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "24",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "la cuantía de las cuotas vencidas y no satisfechas equivalgan al menos: i. Al tres por ciento de la cuantía del capital concedido, si la mora se produjera dentro de la primera mitad de la duración del préstamo.",
+      "match": "hybrid",
+      "cosine": 0.5391,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- AMORTIZACIÓN ANTICIPADA.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula reconoce el derecho a amortizar anticipadamente y remite a «la compensación máxima prevista en la ley», pero sin concretar si se trata de un préstamo a tipo variable o fijo ni los porcentajes aplicables. Esta falta de concreción puede generar confusión sobre el coste real de la cancelación anticipada.",
+    "recommendation": "Solicite que se especifiquen los porcentajes máximos de compensación aplicables según el tipo de interés (variable o fijo) y el momento de la amortización, conforme a lo previsto en el artículo 23 de la Ley 5/2019, para saber exactamente a qué coste se expone.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art23-p1",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "23",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "El prestamista no podrá cobrar compensación o comisión por reembolso o amortización anticipada total o parcial en los préstamos en supuestos distintos de los previstos en los tres apartados siguientes.",
+      "match": "hybrid",
+      "cosine": 0.5332,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- SEGURO DE DAÑOS.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La obligación de mantener un seguro de daños sobre el inmueble hipotecado es habitual y legalmente admitida. La cláusula permite elegir libremente la compañía aseguradora, lo que es favorable para el prestatario.",
+    "recommendation": "Verifique que la entidad no condiciona la concesión del préstamo o sus condiciones a la contratación de un seguro con una compañía de su grupo, pues ello podría constituir una práctica de venta vinculada no permitida. Si la compañía es de libre elección, como dice la cláusula, no hay problema.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula solo prevé un extracto anual, pero la ley exige que el prestatario pueda obtener el cuadro de amortización actualizado gratuitamente en cualquier momento durante la vida del préstamo, no solo una vez al año.",
+    "recommendation": "Solicite que se añada expresamente el derecho a obtener el cuadro de amortización actualizado en cualquier momento y de forma gratuita, no solo con periodicidad anual, conforme a lo que exige la normativa.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "EU-directiva-2023-2225-art21-p2",
+      "norm": "Directiva (UE) 2023/2225 (contratos de crédito al consumo)",
+      "article": "21",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02023L2225-20231030",
+      "layer": "EU",
+      "quote": "el prestamista deberá poner gratuitamente a disposición del consumidor un extracto de cuenta en forma de cuadro de amortización, y ello en cualquier momento a lo largo de toda la duración del contrato de crédito.",
+      "match": "hybrid",
+      "cosine": 0.3386,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Directive 2023/2225 applies to consumer credit contracts, not to mortgage credit on residential property, which is governed by Directive 2014/17/EU and LCCI, so it does not support the warning about the amortisation table obligation in this mortgage contract."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- FUERO.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula somete cualquier litigio a los tribunales del domicilio de la ENTIDAD y contiene una renuncia expresa al fuero del consumidor. La Ley de Usura de 1908 declara nula la renuncia al fuero propio hecha por el deudor en contratos de préstamo, y la normativa de consumidores protege el derecho a litigar en el tribunal del domicilio del consumidor.",
+    "recommendation": "Exija la eliminación de esta cláusula. La renuncia al fuero propio es nula por ley en este tipo de contratos; en caso de litigio, usted tiene derecho a acudir a los tribunales de su propio domicilio.",
+    "citations": [
+     {
+      "source_id": "ES-ley-usura-art1",
+      "norm": "Ley de 23 de julio de 1908 sobre nulidad de los contratos de préstamos usurarios (Ley de Represión de la Usura)",
+      "article": "1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1908-5579",
+      "layer": "ES",
+      "quote": "Será también nula la renuncia del fuero propio, dentro de la población, hecha por el deudor en esta clase de contratos.",
+      "match": "hybrid",
+      "cosine": 0.2231,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "The Ley de Usura's final sentence of Article 1 does nullify the waiver of the debtor's own forum in loan contracts, which partially supports the warning, but the law does not address the broader consumer-protection basis for the warning and is a narrow, ancillary ground compared to general consumer-"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- PROTECCIÓN DE DATOS.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula indica que los datos se tratarán para gestionar el préstamo conforme al RGPD y que el prestatario puede ejercer sus derechos. Es una mención genérica y correcta, aunque muy escueta.",
+    "recommendation": "Asegúrese de que la entidad le entregue una información más detallada sobre protección de datos (finalidades concretas, plazo de conservación, posibles cesiones a terceros, incluidas centrales de riesgo) antes o en el momento de la firma, como exige el RGPD.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 37707,
+   "output_tokens": 4367,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 7252,
+    "output_tokens": 695,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "pertinent": 6,
+   "partial": 3,
+   "not_pertinent": 2
+  }
+ }
+}

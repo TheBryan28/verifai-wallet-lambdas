@@ -1,0 +1,299 @@
+{
+ "file": "co-promesa-compraventa-vivienda.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 23.5,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 67,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   19.8
+  ],
+  [
+   "COMPLETED",
+   23.5
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "f0dba5c8-662d-44e1-8bee-9f52e135d728",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:01:26.540179+00:00",
+  "elapsed_seconds": 18.5,
+  "summary": {
+   "high": 2,
+   "medium": 2,
+   "low": 0,
+   "none": 8
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "El encabezado y preámbulo identifican a las partes y el marco de la promesa de compraventa. No contiene obligaciones gravosas ni vulnera las normas invocables.",
+    "recommendation": "Verifique que los datos personales y de identificación de la parte vendedora y compradora sean totalmente correctos.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula define el inmueble prometido en venta y su área aproximada conforme a planos autorizados. No transgrede ninguna norma aplicable.",
+    "recommendation": "Revise con atención los planos aprobados y las especificaciones técnicas del apartamento antes de obligarse.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La estipulación fija el precio del bien y el esquema de pago mediante cuota inicial y crédito hipotecario. Se encuentra dentro de la libertad contractual y no genera un riesgo indebido.",
+    "recommendation": "Confirme que cuenta con la aprobación previa de su entidad crediticia para no incurrir en demoras en el pago final.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- ENTREGA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Fija una fecha máxima para la entrega del bien subordinada al otorgamiento de la escritura pública y el acta respectiva. No contraviene los límites legales citados.",
+    "recommendation": "Tenga presente este plazo máximo y coordine con tiempo los trámites notariales y de desembolso previos a la entrega.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece el deber de informar cambios y entregar copia de la licencia de construcción y del reglamento de copropiedad. Protege el derecho a la información del comprador.",
+    "recommendation": "Conserve copia de la licencia y el reglamento para verificar que la obra cumpla lo pactado.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "page": 1,
+    "risk": "medium",
+    "category": "informational",
+    "explanation": "La cláusula fija una sanción del 30 % del valor total del contrato en caso de incumplimiento o desistimiento del comprador. Aunque el límite legal comercial permite penas hasta el 100 % de la obligación principal, se trata de una penalidad económica considerable.",
+    "recommendation": "Tenga en cuenta que cualquier desistimiento o retraso generará la pérdida inmediata de un monto muy representativo de sus ahorros. Compare estas condiciones de penalidad con las ofertas de otros proyectos antes de comprometerse.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art867",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "867",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Cuando la prestación principal esté determinada o sea determinable en una suma cierta de dinero la pena no podrá ser superior al monto de aquella.",
+      "match": "hybrid",
+      "cosine": 0.4974,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La estipulación restringe la responsabilidad del vendedor únicamente al pago de intereses bancarios y excluye cualquier otra indemnización. Esto desconoce el derecho legal del comprador a ser indemnizado plenamente por los perjuicios que cause el retraso culposo del vendedor.",
+    "recommendation": "Tenga presente que si la constructora se retrasa, esta cláusula le impedirá cobrar daños mayores, como cánones de arrendamiento asumidos. Evalúe este riesgo o compare con constructoras que ofrezcan garantías o sanciones simétricas ante retrasos.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1882",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1882",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si el vendedor, por hecho o culpa suya ha retardado la entrega, podrá el comprador, a su arbitrio, perseverar en el contrato o desistir de él y en ambos casos con derecho para ser indemnizado de los perjuicios según las reglas generales.",
+      "match": "hybrid",
+      "cosine": 0.4402,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1882 of the Civil Code explicitly establishes the buyer's right to full indemnification for damages resulting from the seller's delay in delivery according to general rules."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula faculta a la vendedora a desistir en cualquier momento sin penalidad y sin pagar intereses, mientras que la cláusula QUINTA castiga duramente al comprador. Además, la ley limita la facultad de retractación en el tiempo y no autoriza una renuncia unilateral arbitraria e indefinida sin consecuencias.",
+    "recommendation": "Advierta que el constructor podría cancelar el negocio a su discreción en cualquier momento devolviéndole el dinero devaluado y sin compensación alguna. Si no puede descartar este término de adhesión, considere abstenerse de firmar y buscar proyectos con mayor firmeza contractual.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1860",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1860",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si los contratantes no hubieren fijado plazo dentro del cual puedan retractarse, perdiendo las arras, no habrá lugar a la retractación después de los dos meses subsiguientes a la convención, ni después de otorgada escritura pública de la venta o de principiada la entrega.",
+      "match": "hybrid",
+      "cosine": 0.4807,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula impone una penalidad del 20 % por desistimiento del encargo fiduciario, acumulándose potencialmente con la penalidad fijada en la cláusula QUINTA. Ninguna norma citada autoriza explícitamente doble penalización en estas vinculaciones.",
+    "recommendation": "Tome en cuenta que renunciar a la preventa o al encargo podría costarle hasta la quinta parte del valor de la unidad. Verifique bien su capacidad de pago antes de ingresar para evitar la pérdida de sus aportes.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula distribuye los gastos notariales por mitades y asigna registro e impuestos al comprador, lo cual está expresamente autorizado por la ley. Corresponde a la práctica usual en el mercado inmobiliario colombiano.",
+    "recommendation": "Presupueste con anticipación el valor aproximado de los derechos de registro e impuestos de beneficencia para el momento de la escrituración.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1862",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1862",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Las costas de la escritura de venta serán divisibles entre el vendedor y el comprador, a menos que las partes contratantes estipulen otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.4511,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- GARANTÍA.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula reconoce textualmente los términos mínimos legales de garantía para bienes inmuebles fijados por el Estatuto del Consumidor. Respeta cabalmente los diez años de estabilidad estructural y un año para acabados.",
+    "recommendation": "Al recibir el inmueble, realice una inspección detallada de acabados para formular cualquier reclamo dentro del primer año.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art8",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "8",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Para los bienes inmuebles la garantía legal comprende la estabilidad de la obra por diez (10) años, y para los acabados un (1) año.",
+      "match": "hybrid",
+      "cosine": 0.4657,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece el acuerdo sobre las direcciones válidas para remitir notificaciones contractuales entre las partes. No vulnera las formalidades legales.",
+    "recommendation": "Asegúrese de reportar inmediatamente por escrito cualquier cambio en sus direcciones físicas o electrónicas para mantenerse enterado.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 18356,
+   "output_tokens": 1941,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 582,
+    "output_tokens": 72,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": "default",
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 5
+  }
+ }
+}

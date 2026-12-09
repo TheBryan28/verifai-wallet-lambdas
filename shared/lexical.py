@@ -83,10 +83,12 @@ def bm25_scores(lexical_index, query_text, k1=1.2, b=0.75):
     return scores
 
 
-def reciprocal_rank_fusion(rankings, k=60):
-    """Merges several rankings using only positions, so scores on different scales can be combined."""
+def reciprocal_rank_fusion(rankings, k=60, weights=None):
+    """Merges several rankings using only positions, so scores on different scales can be combined.
+    weights (one per ranking, default 1.0) give one ranking more say than the others."""
+    weights = weights or [1.0] * len(rankings)
     fused = {}
-    for ranking in rankings:
+    for ranking, weight in zip(rankings, weights):
         for rank, doc in enumerate(ranking):
-            fused[doc] = fused.get(doc, 0.0) + 1.0 / (k + rank + 1)
+            fused[doc] = fused.get(doc, 0.0) + weight / (k + rank + 1)
     return sorted(fused, key=fused.get, reverse=True)

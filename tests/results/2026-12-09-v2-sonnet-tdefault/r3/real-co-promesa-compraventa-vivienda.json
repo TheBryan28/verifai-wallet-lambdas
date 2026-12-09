@@ -1,0 +1,493 @@
+{
+ "file": "co-promesa-compraventa-vivienda.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 60.9,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 67,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   49.5
+  ],
+  [
+   "COMPLETED",
+   60.9
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "aeb44f29-a07b-46b3-a1df-b505205273ff",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:06:35.068256+00:00",
+  "elapsed_seconds": 57.0,
+  "summary": {
+   "high": 4,
+   "medium": 3,
+   "low": 4,
+   "none": 1
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Este preámbulo identifica a las partes y declara que el contrato es una promesa de compraventa de vivienda sobre planos sujeta a la Ley 1480 de 2011. Para que la promesa sea válida en Colombia, debe cumplir requisitos formales específicos como constar por escrito, determinar el contrato prometido y fijar un plazo o condición para la firma de la escritura.",
+    "recommendation": "Verifique que el contrato cumpla todos los requisitos del artículo 1611 del Código Civil antes de firmarlo. Si alguno falta, la promesa no producirá obligación alguna.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1611",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1611",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "La promesa de celebrar un contrato no produce obligación alguna, salvo que concurran las circunstancias siguientes: 1a.) Que la promesa conste por escrito.",
+      "match": "hybrid",
+      "cosine": 0.3186,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1611 of the Código Civil directly establishes the formal requirements for a valid promise to contract in Colombia, including the requirements cited in the warning (written form, determination of the promised contract, and a term or condition)."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-comercio-art119",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "119",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "La promesa de contrato de sociedad deberá hacerse por escrito, con las cláusulas que deban expresarse en el contrato, según lo previsto en el artículo 110, y con indicación del término o condición que fije la fecha en que ha de constituirse la sociedad.",
+      "match": "hybrid",
+      "cosine": 0.2993,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 119 of the Código de Comercio governs promises to form a partnership (contrato de sociedad), not promises to sell real estate, and therefore does not support the warning about requirements for a promise of sale of housing."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "El área del apartamento se describe como 'aproximada de 60 m²', lo que significa que el área real podría ser diferente a la que usted espera. Esta imprecisión puede generar disputas sobre si el inmueble entregado corresponde realmente a lo prometido, ya que el vendedor está obligado a entregar exactamente lo que reza el contrato.",
+    "recommendation": "Tenga en cuenta que si el área real difiere significativamente de los 60 m² indicados, usted podría exigir ajuste del precio o incluso la rescisión del contrato, ya que la ley ordena entregar lo pactado. Antes de firmar, compare con otros proyectos que especifiquen áreas exactas.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1884",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1884",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "El vendedor es obligado a entregar lo que reza el contrato.",
+      "match": "hybrid",
+      "cosine": 0.299,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1884 of the Código Civil directly establishes that the seller is obliged to deliver exactly what the contract states, directly supporting the warning that an 'approximate' area description may create disputes about whether the delivered property matches what was promised."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-civil-art2036",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "2036",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si la cabida fuere diferente de la estipulada, habrá lugar al aumento o disminución del precio o renta, o a la rescisión del contrato, según lo dispuesto en el titulo De la compraventa.",
+      "match": "hybrid",
+      "cosine": 0.2994,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 2036 of the Código Civil governs delivery of rural leased property (predio rústico) under a lease agreement, not the sale of an apartment, and therefore does not support the warning about the sales contract clause."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula indica que el saldo se pagará con crédito hipotecario al momento de la escrituración, pero no establece qué sucede si el banco no aprueba el crédito. Esto deja al comprador expuesto a perder las cuotas pagadas si no obtiene financiamiento, sin que el contrato regule esa situación.",
+    "recommendation": "Esta cláusula no prevé un mecanismo de salida si el crédito hipotecario no es aprobado. En la práctica, si no consigue el préstamo, podría quedar en incumplimiento y enfrentar la cláusula penal de la cláusula QUINTA. Evalúe su situación crediticia antes de comprometerse y compare con otros proyectos que incluyan condición resolutoria por no aprobación del crédito.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-civil-art2444",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "2444",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "La hipoteca de bienes futuros sólo da al acreedor el derecho de hacerla inscribir sobre los inmuebles que el deudor adquiera en lo sucesivo, y a medida que los adquiera.",
+      "match": "hybrid",
+      "cosine": 0.2608,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 2444 of the Código Civil governs mortgages on future property and has no bearing on the warning about the absence of a provision for the scenario where the buyer's mortgage credit is not approved."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- ENTREGA.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La entrega se condiciona a la previa firma de la escritura pública y del acta de entrega, sin establecer un plazo máximo para la escrituración. Esto significa que la constructora podría demorar la escrituración indefinidamente, retrasando así el inicio del plazo de entrega de junio de 2028.",
+    "recommendation": "Considere que si la escrituración se demora por causas de la vendedora, la entrega también se retrasará, y la protección por ese retraso queda limitada por lo pactado en la cláusula SEXTA. El artículo 924 del Código de Comercio obliga al vendedor a entregar dentro del plazo estipulado, por lo que conserve toda comunicación escrita sobre el avance del proyecto.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art924",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "924",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "El vendedor deberá hacer la entrega de la cosa dentro del plazo estipulado.",
+      "match": "hybrid",
+      "cosine": 0.4494,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 924 of the Código de Comercio addresses delivery deadlines in commercial sales, which is related to the warning about delays in delivery, but it does not specifically address the risk of the seller indefinitely postponing the escrituración to delay the start of the delivery period."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Esta cláusula obliga a la vendedora a informar modificaciones en los planos y a entregar copia de la licencia y del reglamento de propiedad horizontal, lo cual es favorable para el comprador. No obstante, no establece un plazo concreto para hacer esas entregas ni las consecuencias del incumplimiento.",
+    "recommendation": "Guarde constancia escrita de todas las comunicaciones y documentos que reciba. Si la vendedora no entrega la licencia o el reglamento de propiedad horizontal de manera oportuna, conserve los mensajes que evidencien su solicitud, pues podrían ser útiles ante cualquier disputa futura.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1268",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1268",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "El mandatario deberá informar al mandante de la marcha del negocio; rendirle cuenta detallada y justificada de la gestión y entregarle todo lo que haya recibido por causa del mandato, dentro de los tres días siguientes a la terminación del mismo.",
+      "match": "hybrid",
+      "cosine": 0.4231,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 1268 of the Código de Comercio governs the agent's (mandatario's) duty to inform the principal (mandante) in a mandate contract, which is an entirely different type of contract and does not support the warning about the seller's obligation to inform the buyer of plan modifications."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Se impone al comprador una pena del 30% del valor total del contrato ($60.000.000) por cualquier incumplimiento o desistimiento, mientras que la cláusula SÉPTIMA permite a la vendedora desistir sin penalidad alguna. Esta asimetría es abusiva. Además, el artículo 867 del Código de Comercio establece que cuando la prestación principal sea una suma de dinero, la pena no puede superar el monto de dicha prestación, y la ley faculta al juez a reducirla si es manifiestamente excesiva.",
+    "recommendation": "Esta cláusula es muy onerosa para usted: perder el 30% del precio total equivale a $60.000.000. La ley colombiana permite al juez reducir la pena si la considera manifiestamente excesiva. Si llegara a incumplir involuntariamente, puede acudir a la justicia ordinaria para solicitar esa reducción. Compare con otros proyectos que fijen penalidades más equilibradas.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art867",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "867",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Cuando la prestación principal esté determinada o sea determinable en una suma cierta de dinero la pena no podrá ser superior al monto de aquella.",
+      "match": "hybrid",
+      "cosine": 0.4974,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-codigo-comercio-art949",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "949",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Cuando se estipule que el comprador, en caso de incumplimiento, pierda la parte pagada del precio por concepto de perjuicios, pena u otro semejante, se entenderá que las partes han pactado una cláusula penal, sujeta a la regulación prevista en el artículo 867.",
+      "match": "hybrid",
+      "cosine": 0.487,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Esta cláusula limita la responsabilidad de la vendedora por retraso a solo pagar intereses a tasa bancaria corriente, excluyendo cualquier otra indemnización. Esto contradice el Código Civil, que reconoce al comprador el derecho a indemnización de perjuicios en caso de retraso imputable al vendedor. Combinada con la cláusula QUINTA, crea una situación gravemente desequilibrada: el comprador responde con el 30% de penalidad, pero la vendedora solo con intereses.",
+    "recommendation": "En la práctica, si la entrega se demora, usted solo recibiría intereses sobre lo pagado, sin compensación por los perjuicios reales que el retraso le cause (como arriendo que deba seguir pagando). La ley le da el derecho a más, pero esta cláusula intenta limitarlo. Tenga en cuenta este desequilibrio al decidir si firma; compare con otros proyectos antes de comprometerse.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1882",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1882",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si el vendedor, por hecho o culpa suya ha retardado la entrega, podrá el comprador, a su arbitrio, perseverar en el contrato o desistir de él y en ambos casos con derecho para ser indemnizado de los perjuicios según las reglas generales.",
+      "match": "hybrid",
+      "cosine": 0.4402,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1882 of the Código Civil directly establishes that a seller who delays delivery is liable to indemnify the buyer for all damages under general rules, directly supporting the warning that the clause's limitation to bank-rate interest contradicts the buyer's right to full indemnification."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La vendedora puede retractarse en cualquier momento sin pagar penalidad, devolviendo solo el dinero recibido sin intereses. Esto es gravemente desequilibrado frente a la cláusula QUINTA, que castiga al comprador con el 30% del precio si desiste. Además, devolver el dinero sin intereses significa que el comprador pierde el valor real del dinero entregado durante meses o años de construcción.",
+    "recommendation": "Esta cláusula pone a la vendedora en posición de abandonar el proyecto sin costo, mientras que usted arriesga hasta $60.000.000 de penalidad. Si la vendedora desiste, usted debería recibir al menos el dinero más los intereses generados durante el tiempo que estuvo en poder de ella. Evalúe si acepta este riesgo o compare con otros proyectos que establezcan obligaciones simétricas.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1859",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1859",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Si se vende con arras, esto es, dando una cosa en prenda de la celebración o ejecución del contrato, se entiende que cada uno de los contratantes podrá retractarse; el que ha dado las arras, perdiéndoles, y el que las ha recibido, restituyéndolas dobladas.",
+      "match": "hybrid",
+      "cosine": 0.4054,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 1859 of the Código Civil addresses earnest money (arras) as a mechanism for retraction with symmetric consequences for both parties, which is related to the imbalance warned about, but it applies to arras specifically and does not directly govern the general right to withdraw from a promise "
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Se impone al comprador una penalidad adicional del 20% del valor de la unidad si se desvincula del encargo fiduciario, lo que se suma a la posible penalidad del 30% de la cláusula QUINTA. Acumuladas, estas penalidades podrían superar el 50% del precio total, lo cual puede ser desproporcionado y susceptible de reducción judicial.",
+    "recommendation": "Esta penalidad del 20% se cobra directamente de los aportes que usted ha entregado a la fiduciaria, antes de que le devuelvan su dinero. El artículo 867 del Código de Comercio permite al juez reducir la pena manifiestamente excesiva. Si en algún momento debe desistir, consulte si puede acudir a la justicia ordinaria para solicitar esa reducción.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Los gastos notariales se dividen por partes iguales, lo cual es consistente con la ley. Sin embargo, los gastos de registro y beneficencia, que suelen ser los más costosos, corren íntegramente a cargo del comprador, apartándose del reparto igualitario que prevé el Código de Comercio a falta de pacto en contrario.",
+    "recommendation": "Esta distribución es válida porque la ley permite que las partes acuerden algo distinto al reparto por mitades. Tenga en cuenta que los derechos de registro y la contribución de valorización pueden representar un costo significativo adicional al precio del apartamento. Presupueste estos gastos con anticipación.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-civil-art1862",
+      "norm": "Código Civil (Ley 57 de 1887)",
+      "article": "1862",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil.html",
+      "layer": "CO",
+      "quote": "Las costas de la escritura de venta serán divisibles entre el vendedor y el comprador, a menos que las partes contratantes estipulen otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.4511,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-codigo-comercio-art909",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "909",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Los gastos que ocasione la celebración del contrato se dividirán por partes iguales entre los contratantes, si éstos no acuerdan otra cosa.",
+      "match": "hybrid",
+      "cosine": 0.3676,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 909 of the Código de Comercio directly establishes that contract costs are split equally between the parties absent agreement otherwise, directly supporting the warning that assigning all registration and beneficencia costs to the buyer departs from the statutory default of equal division."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- GARANTÍA.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Esta cláusula reproduce exactamente las garantías legales mínimas que establece la Ley 1480 de 2011 para inmuebles: 10 años de estabilidad de obra y 1 año para acabados. No restringe ni amplía los derechos del consumidor.",
+    "recommendation": "Esta es la garantía mínima que la ley ya le reconoce como consumidor, sin necesidad de que esté pactada. Guarde el acta de entrega del inmueble, pues desde esa fecha empiezan a correr los plazos de garantía.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art8",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "8",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Para los bienes inmuebles la garantía legal comprende la estabilidad de la obra por diez (10) años, y para los acabados un (1) año.",
+      "match": "hybrid",
+      "cosine": 0.4657,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "CO-ley-1480-2011-art7",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "7",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "Es la obligación, en los términos de esta ley, a cargo de todo productor y/o proveedor de responder por la calidad, idoneidad, seguridad y el buen estado y funcionamiento de los productos.",
+      "match": "hybrid",
+      "cosine": 0.4457,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 7 of Law 1480 of 2011 establishes the general legal guarantee obligation for producers and suppliers but does not specifically set out the 10-year/1-year timeframes for housing mentioned in the warning; those specific terms are found in other provisions of the same law."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula establece que las notificaciones se harán a las direcciones físicas y electrónicas indicadas al final del documento. Es importante que esas direcciones estén correctamente registradas, pues cualquier comunicación enviada a ellas se considerará válidamente recibida.",
+    "recommendation": "Asegúrese de que sus datos de contacto estén correctamente escritos al final del documento. Si cambia de dirección física o correo electrónico, comuníquelo por escrito a la vendedora de inmediato, ya que las notificaciones enviadas a la dirección antigua seguirán siendo válidas hasta que informe el cambio.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-ley-820-2003-art12",
+      "norm": "Ley 820 de 2003 (arrendamiento de vivienda urbana)",
+      "article": "12",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0820_2003.html",
+      "layer": "CO",
+      "quote": "La dirección suministrada conservará plena validez para todos los efectos legales, hasta tanto no sea informado a la otra parte del contrato, el cambio de la misma.",
+      "match": "hybrid",
+      "cosine": 0.4242,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 12 of Law 820 of 2003 governs notification addresses in urban residential lease contracts, not in promises of sale of housing, and therefore does not support the warning about this sales contract clause."
+      }
+     },
+     {
+      "source_id": "CO-decreto-2364-2012-art6",
+      "norm": "Decreto 2364 de 2012 (firma electrónica; compilado en el Decreto Único Reglamentario 1074 de 2015, sección 2.2.2.47)",
+      "article": "6",
+      "url": "https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_2364_2012.htm",
+      "layer": "CO",
+      "quote": "El firmante debe: 1. Mantener control y custodia sobre los datos de creación de la firma. 2. Actuar con diligencia para evitar la utilización no autorizada de sus datos de creación de la firma.",
+      "match": "hybrid",
+      "cosine": 0.3149,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 6 of Decree 2364 of 2012 governs the obligations of a signatory regarding electronic signature security, which is unrelated to the warning about the importance of correctly registering notification addresses."
+      }
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "input_tokens": 20908,
+   "output_tokens": 5217,
+   "cache_read_input_tokens": 1048,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 5884,
+    "output_tokens": 1187,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": "default",
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "pertinent": 8,
+   "not_pertinent": 6,
+   "partial": 3
+  }
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "file": "es-arrendamiento-intermediaria.pdf",
+ "country": "ES",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 30.9,
+ "pages": 3,
+ "clauses": 19,
+ "legal_sources": 109,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   27.1
+  ],
+  [
+   "COMPLETED",
+   30.9
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "172ca819-86af-451c-b1ff-e07ce85c2716",
+  "country": "ES",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "ES",
+   "EU"
+  ],
+  "corpus_version": "ES@2026-12+EU@2026-12",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:11:02.824699+00:00",
+  "elapsed_seconds": 27.0,
+  "summary": {
+   "high": 3,
+   "medium": 1,
+   "low": 2,
+   "none": 13
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Identifica a las partes del contrato, al representante gestor y el objeto del arrendamiento sin imponer cargas o restricciones indebidas.",
+    "recommendation": "Compruebe que los datos de identificación personal y del inmueble coincidan con la realidad antes de formalizar la firma.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Estipula la cesión del uso de la vivienda arrendada y su destino habitual y permanente de conformidad con las normas básicas del arriendo.",
+    "recommendation": "Asegúrese de destinar el inmueble exclusivamente a su vivienda habitual y la de su unidad familiar.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- DURACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece el plazo inicial de un año y reconoce las prórrogas legales anuales obligatorias para el arrendador hasta cumplir cinco años.",
+    "recommendation": "Tenga en cuenta que si desea dejar la vivienda al vencimiento de cualquier anualidad, debe avisar con al menos treinta días de antelación.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Fija la renta convenida, el periodo de abono mensual y los medios admitidos de pago dentro de los límites habituales previstos legalmente.",
+    "recommendation": "Realice el pago por transferencia bancaria dentro de los primeros siete días de cada mes para mantener el justificante de pago.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Regula la revisión periódica del importe de la renta sujetándola a los límites fijados por la normativa de arrendamientos urbanos.",
+    "recommendation": "Verifique en cada anualidad que el incremento exigido coincida exactamente con el índice legal de referencia publicado.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- FIANZA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Exige una mensualidad de fianza en metálico y prevé su depósito legal autonómico y posterior restitución tras la entrega del inmueble.",
+    "recommendation": "Revise y documente por escrito el estado de la vivienda al entrar y al salir para asegurar la devolución íntegra de la fianza.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- GASTOS Y SUMINISTROS.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Atribuye el pago de impuestos y comunidad a la propiedad, dejando a cargo de la parte arrendataria únicamente los suministros por contador individual.",
+    "recommendation": "Considere que deberá afrontar los costes de sus consumos particulares de suministros como luz, agua y gas.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- CONSERVACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Distingue adecuadamente el deber del arrendador de reparar los elementos de habitabilidad del deber del arrendatario de costear el pequeño desgaste ordinario.",
+    "recommendation": "Notifique de forma inmediata al arrendador cualquier avería estructural o deterioro que afecte a la habitabilidad para que sea reparado.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Reconoce el derecho a finalizar el arriendo pasados seis meses con preaviso, aplicando la indemnización legalmente pactable de un mes por año pendiente.",
+    "recommendation": "Si decide marcharse antes del término pactado tras el sexto mes, calcule que deberá indemnizar la parte proporcional estipulada.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- OBRAS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Prohíbe llevar a cabo obras que alteren la configuración arquitectónica de la vivienda sin autorización escrita de la propiedad.",
+    "recommendation": "Pida siempre autorización expresa y por escrito antes de realizar cualquier intervención u obra material en la vivienda.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Exige el consentimiento escrito del arrendador para poder ceder el contrato o realizar subarriendos, ajustándose a la ley.",
+    "recommendation": "No alquile habitaciones ni transmita el contrato a otras personas sin haber recabado previamente la autorización expresa y escrita del arrendador.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La ley prohíbe repercutir al inquilino gastos de gestión inmobiliaria o de formalización, e impide imponerle servicios no esenciales sin una petición expresa y habiendo sido informado de su carácter voluntario. Cobrar forzosamente el servicio de atención para formalizar el alquiler y prohibir el desistimiento vulnera esta prohibición.",
+    "recommendation": "En la práctica implica pagar una mensualidad extra más IVA de forma no negociable; si no desea asumir este coste, compare con otras ofertas antes de contratar.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art20",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Los gastos de gestión inmobiliaria y de formalización del contrato no podrán ser repercutidos al arrendatario, ni directa ni indirectamente, bajo ningún concepto o denominación.",
+      "match": "hybrid",
+      "cosine": 0.2958,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 20.2 LAU expressly prohibits passing management and formalization fees to the tenant and requires express written consent and prior notice of optionality for non-essential services."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 13,
+    "clause_heading": "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Establece una penalización por gastos de devolución de recibo bancario y un tipo de interés de demora pactado ante retrasos en el pago.",
+    "recommendation": "Mantenga saldo suficiente en la cuenta para evitar devoluciones que originen recargos adicionales sobre la renta.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 14,
+    "clause_heading": "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La ley establece que los gastos y costas procesales derivados de reclamaciones judiciales son competencia exclusiva de los tribunales. Imponer al inquilino todos los gastos de abogado y procurador con independencia del resultado del litigio y del pronunciamiento judicial contraviene dicha norma.",
+    "recommendation": "Tenga presente que esta imposición anticipada de gastos judiciales difícilmente podrá ser exigida al margen de lo que determine un juez en su sentencia.",
+    "citations": [
+     {
+      "source_id": "ES-codigo-civil-art1168",
+      "norm": "Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976)",
+      "article": "1168",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+      "layer": "ES",
+      "quote": "Respecto de los judiciales, decidirá el Tribunal con arreglo a la Ley de Enjuiciamiento Civil.",
+      "match": "hybrid",
+      "cosine": 0.3163,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 1168 of the Civil Code expressly provides that judicial expenses are to be decided by the court pursuant to the Civil Procedure Act."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 15,
+    "clause_heading": "DECIMOCUARTA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "Genera una grave asimetría procesal al facultar al gestor a usar simples mensajes de texto mientras exige burofax con coste al arrendatario. No obstante, no consta una regla prohibitiva expresa en las fuentes jurídicas citadas para esta cláusula.",
+    "recommendation": "Considere que para cualquier aviso formal deberá asumir el gasto de un burofax certificado, mientras la contraparte podrá comunicarse por SMS.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 16,
+    "clause_heading": "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "Recoge una autorización previa para comunicar posibles impagos derivados del contrato de alquiler a ficheros de morosidad.",
+    "recommendation": "Asegúrese de abonar puntualmente las cantidades contractualmente debidas para evitar inclusiones indeseadas en registros de solvencia.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 17,
+    "clause_heading": "DECIMOSEXTA.- SEGURO DE HOGAR.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La ley prohíbe exigir al arrendatario coberturas análogas a los seguros sobre la vivienda y sus rentas, además de coartar su libre elección de aseguradora imponiendo la correduría de la gestora. Esta imposición contractual vulnera las limitaciones de garantías de la Ley de Arrendamientos Urbanos.",
+    "recommendation": "Esta estipulación le obliga a asumir la prima de una póliza impuesta o validada por la gestora; sopese este coste añadido antes de firmar o busque alternativas sin este requisito.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art36",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "36",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "En ningún caso podrá exigirse al arrendatario la contratación de seguros de impago de renta u otras coberturas análogas.",
+      "match": "hybrid",
+      "cosine": 0.355,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 36.5 LAU prohibits requiring default rent insurance or analogous coverage as an additional guarantee, but does not regulate the choice of broker or general multi-risk home insurance."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 18,
+    "clause_heading": "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Informa sobre el tratamiento de datos personales para la ejecución y gestión del arriendo conforme a las directrices generales de privacidad.",
+    "recommendation": "Puede dirigirse a la gestora en cualquier momento para solicitar el acceso, rectificación o ejercicio de sus derechos sobre sus datos.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 19,
+    "clause_heading": "DECIMOCTAVA.- JURISDICCIÓN.",
+    "page": 3,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Atribuye la competencia judicial al fuero del lugar donde se encuentra radicado el inmueble arrendado, respetando el cauce legal ordinario.",
+    "recommendation": "Tenga en cuenta que cualquier litigio se sustanciará en los juzgados del partido judicial donde se ubica la vivienda.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 48063,
+   "output_tokens": 2496,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 19,
+   "judge": {
+    "input_tokens": 2146,
+    "output_tokens": 181,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": 0.0,
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 2,
+   "partial": 1
+  }
+ }
+}

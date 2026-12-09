@@ -1,0 +1,557 @@
+{
+ "file": "es-arrendamiento-intermediaria.pdf",
+ "country": "ES",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 76.5,
+ "pages": 3,
+ "clauses": 19,
+ "legal_sources": 109,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.9
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.6
+  ],
+  [
+   "PREPARING_REPORT",
+   68.9
+  ],
+  [
+   "COMPLETED",
+   76.5
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "9e96ad77-80b7-42f0-8362-9a0bb0658aec",
+  "country": "ES",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "ES",
+   "EU"
+  ],
+  "corpus_version": "ES@2026-12+EU@2026-12",
+  "llm_provider": "bedrock",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:04:51.629572+00:00",
+  "elapsed_seconds": 72.5,
+  "summary": {
+   "high": 5,
+   "medium": 2,
+   "low": 5,
+   "none": 7
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "El preámbulo identifica a las partes: la arrendadora actúa a través de una gestora (GESTORA DE ALQUILERES EJEMPLO, S.L.) y el arrendatario es [PERSON_1] Ficticio Gómez. Es importante saber que las cláusulas fueron redactadas por la gestora, que actúa en nombre de la arrendadora, no del arrendatario.",
+    "recommendation": "Este contrato es de adhesión: las cláusulas las redacta la gestora para la arrendadora. Conviene leerlas con atención y comparar con otros contratos antes de firmar.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula identifica la vivienda objeto del contrato (calle Ejemplo n.º 0, 3.º B, Madrid, 70 m²) y establece que se destina a vivienda habitual y permanente del arrendatario y su familia, lo que encaja con la definición legal de arrendamiento de vivienda habitual.",
+    "recommendation": "No se detectan problemas en esta cláusula. Sirve para definir qué se arrienda y con qué finalidad, lo cual protege al arrendatario al quedar sujeto el contrato a la Ley de Arrendamientos Urbanos.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art2",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Se considera arrendamiento de vivienda habitual aquel arrendamiento que recae sobre una edificación habitable cuyo destino primordial sea satisfacer la necesidad de vivienda del arrendatario.",
+      "match": "hybrid",
+      "cosine": 0.3744,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LAU art. 2 defines 'arrendamiento de vivienda habitual' as a lease whose primary purpose is to satisfy the tenant's housing need, which directly supports the warning that the clause fits that legal definition."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- DURACIÓN.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula fija un año de duración con prórrogas hasta cinco años, lo cual es correcto. Sin embargo, solo menciona el derecho del arrendatario a no prorrogar con 30 días de antelación, pero no recoge el derecho del arrendatario a solicitar prórrogas extraordinarias ni la obligación del arrendador de preavisar con al menos cuatro meses si no quiere prorrogar.",
+    "recommendation": "Aunque la cláusula no excluye expresamente los derechos legales, debe saber que la ley le da derecho a prórrogas obligatorias hasta cinco años y, en ciertos casos, a prórrogas extraordinarias adicionales. El arrendador debe avisarle con al menos cuatro meses de antelación si no quiere renovar; usted solo necesita avisar con dos meses.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art9",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "9",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Si esta fuera inferior a cinco años... el contrato se prorrogará obligatoriamente por plazos anuales hasta que el arrendamiento alcance una duración mínima de cinco años.",
+      "match": "hybrid",
+      "cosine": 0.4032,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "LAU art. 9 supports the warning regarding the minimum 5-year term and the tenant's 30-day notice right, but the warning also mentions the landlord's 4-month pre-notice obligation, which is governed by art. 10, not art. 9."
+      }
+     },
+     {
+      "source_id": "ES-lau-art10-p1",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "10",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "al menos con cuatro meses de antelación a aquella fecha en el caso del arrendador y al menos con dos meses de antelación en el caso del arrendatario, su voluntad de no renovarlo.",
+      "match": "hybrid",
+      "cosine": 0.4129,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LAU art. 10 governs post-5-year tacit renewal and expressly requires the landlord to give at least 4 months' notice, and also establishes the extraordinary extension rights mentioned in the warning."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La renta se fija en 1.050 € mensuales, pagadera en los primeros siete días del mes por transferencia, todo ello conforme a la ley. No se exige pago anticipado de más de una mensualidad.",
+    "recommendation": "Las condiciones de pago son las habituales que marca la ley. Guarde siempre justificante de las transferencias realizadas como prueba de pago.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art17-p1",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "17",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Salvo pacto en contrario, el pago de la renta será mensual y habrá de efectuarse en los siete primeros días del mes. En ningún caso podrá el arrendador exigir el pago anticipado de más de una mensualidad de renta.",
+      "match": "hybrid",
+      "cosine": 0.3169,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LAU art. 17 directly governs rent determination, payment timing (first 7 days of the month), payment method, and the prohibition on advance payment of more than one monthly instalment, all of which the warning relies upon."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula establece que la renta se actualizará según el índice de referencia del artículo 18 LAU (IRAV) y que el incremento no podrá superar dicho índice, lo que es conforme a la ley.",
+    "recommendation": "Esta cláusula sigue lo que marca la ley: la subida de la renta estará limitada por el Índice de Referencia para la Actualización Anual de Contratos de Arrendamiento de Vivienda (IRAV). Puede consultar su valor actualizado en el INE antes de cada anualidad.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art18",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "18",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "el incremento producido como consecuencia de la actualización anual de la renta no podrá exceder del resultado de aplicar la variación porcentual experimentada por el Índice de Referencia para la Actualización Anual de los Contratos de Arrendamiento de Vivienda (IRAV).",
+      "match": "hybrid",
+      "cosine": 0.7537,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- FIANZA.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La fianza equivale a una mensualidad (1.050 €), que es lo que exige la ley. La cláusula no menciona que el arrendatario tiene derecho a recibir intereses legales si la fianza no se devuelve en el plazo de un mes tras la entrega de llaves, ni el derecho a que conste por escrito el estado de la vivienda al finalizar.",
+    "recommendation": "La ley le protege: si la fianza no se devuelve en el plazo de un mes desde que entregue las llaves, genera interés legal. Además, al finalizar el contrato, exija que se firme un documento de estado de la vivienda; si no se firma ni consta ningún desperfecto, se presume que la entregó en buen estado.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art36",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "36",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "El saldo de la fianza en metálico que deba ser restituido al arrendatario al final del arriendo, devengará el interés legal, transcurrido un mes desde la entrega de las llaves por el mismo sin que se hubiere hecho efectiva dicha restitución.",
+      "match": "hybrid",
+      "cosine": 0.5513,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- GASTOS Y SUMINISTROS.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula asigna el IBI y los gastos de comunidad a la arrendadora, y los suministros medidos por contador al arrendatario. Esto es correcto: la ley prohíbe imponer tributos al arrendatario salvo que sea el obligado tributario, y los gastos de suministros individuales son siempre del arrendatario.",
+    "recommendation": "El reparto de gastos es el que establece la ley y resulta favorable para usted. Compruebe al inicio qué contadores están a su nombre para evitar sorpresas.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art20",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "En ningún caso podrán imponerse los tributos asociados a la vivienda a la parte arrendataria, excepto en los supuestos en los que dicha parte tenga la condición de obligado tributario.",
+      "match": "hybrid",
+      "cosine": 0.5232,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- CONSERVACIÓN.",
+    "page": 1,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula reproduce correctamente el reparto legal: la arrendadora asume las reparaciones de habitabilidad y el arrendatario las pequeñas reparaciones por desgaste ordinario. No obstante, no recoge el derecho del arrendatario a ejecutar reparaciones urgentes y descontarlas de la renta si el arrendador no responde en 15 días, ni el derecho de suspender el contrato si la vivienda queda inhabitable por obras.",
+    "recommendation": "La ley le da más derechos de los que cita la cláusula: si la arrendadora no responde en 15 días a un requerimiento escrito de reparación, puede usted ejecutar las obras y descontar su coste de la renta. Si la vivienda quedara inhabitable por obras de conservación ordenadas por autoridad, puede suspender el contrato (y la renta) o desistir sin indemnización.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art21",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "21",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Transcurrido dicho plazo sin respuesta o en caso de negativa injustificada, el arrendatario podrá ejecutar las obras necesarias y descontar su importe de las rentas futuras.",
+      "match": "hybrid",
+      "cosine": 0.6095,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     },
+     {
+      "source_id": "ES-lau-art26",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "26",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Cuando la ejecución en la vivienda arrendada de obras de conservación o de obras acordadas por una autoridad competente la hagan inhabitable, tendrá el arrendatario la opción de suspender el contrato o de desistir del mismo, sin indemnización alguna.",
+      "match": "hybrid",
+      "cosine": 0.393,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "LAU art. 26 supports only the part of the warning about the tenant's right to suspend the contract when works make the dwelling uninhabitable, but does not cover the right to carry out urgent repairs and deduct them from rent (which is art. 21 LAU)."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula impone al arrendatario una indemnización por desistimiento de una mensualidad por cada año que reste del contrato. Sin embargo, la ley establece que el desistimiento ejercido correctamente —con preaviso de 30 días tras los primeros 6 meses— no genera derecho de indemnización en favor del arrendador.",
+    "recommendation": "Esta cláusula es contraria a la ley y probablemente nula. Si decide desistir correctamente (tras 6 meses y con 30 días de preaviso), la ley dice expresamente que no debe ninguna indemnización. No firme asumiendo esta obligación; si ya firmó y desiste, puede negarse a pagar basándose en el artículo 11 de la LAU.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art11",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "11",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "El arrendatario podrá desistir del contrato de arrendamiento, una vez que hayan transcurrido al menos seis meses, siempre que se lo comunique al arrendador con una antelación mínima de treinta días.",
+      "match": "hybrid",
+      "cosine": 0.696,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- OBRAS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La prohibición de realizar obras que modifiquen la configuración sin consentimiento escrito de la arrendadora reproduce lo que ya establece la ley. La cláusula es correcta.",
+    "recommendation": "Recuerde que sí puede hacer obras de accesibilidad o adaptación para discapacidad o mayores de 70 años con solo notificarlo por escrito, sin necesidad de autorización expresa. Para cualquier otra obra de modificación, pida siempre autorización por escrito.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art23",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "23",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "El arrendatario no podrá realizar sin el consentimiento del arrendador, expresado por escrito, obras que modifiquen la configuración de la vivienda.",
+      "match": "hybrid",
+      "cosine": 0.5695,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La prohibición de ceder o subarrendar sin consentimiento escrito de la arrendadora reproduce exactamente lo que establece la ley para arrendamientos de vivienda.",
+    "recommendation": "Esta cláusula es la norma legal por defecto para viviendas: sin permiso escrito de la arrendadora no puede ceder el contrato ni subarrendar, ni siquiera de forma parcial.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art8",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "8",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "El contrato no se podrá ceder por el arrendatario sin el consentimiento escrito del arrendador. La vivienda arrendada sólo se podrá subarrendar de forma parcial y previo consentimiento escrito del arrendador.",
+      "match": "hybrid",
+      "cosine": 0.6312,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+    "page": 2,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula obliga al arrendatario a contratar y pagar a la gestora un servicio de atención (una mensualidad + IVA, unos 1.050 € + IVA) como condición para firmar el arrendamiento. La ley prohíbe expresamente repercutir al arrendatario los gastos de gestión inmobiliaria y de formalización del contrato, directa o indirectamente, bajo ningún concepto. Además, la exclusión del desistimiento es especialmente gravosa.",
+    "recommendation": "Este cobro es muy probablemente ilegal. La ley prohíbe que el arrendatario pague gastos de gestión o formalización. Si ya lo abonó, puede reclamar su devolución. Compare otras ofertas que no impongan este cargo antes de firmar.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art20",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "20",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "Los gastos de gestión inmobiliaria y de formalización del contrato no podrán ser repercutidos al arrendatario, ni directa ni indirectamente, bajo ningún concepto o denominación.",
+      "match": "hybrid",
+      "cosine": 0.2958,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "LAU art. 20.2 expressly prohibits passing on estate-agency and contract-formation costs to the tenant under any name or concept, directly supporting the high-risk warning about the compulsory service fee."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 13,
+    "clause_heading": "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+    "page": 2,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula impone 30 € por gastos bancarios y el interés legal más dos puntos como «lucro cesante» automáticamente y sin necesidad de reclamación previa. Los 30 € por devolución de recibo constituyen una indemnización desproporcionada sin respaldo en la ley, y el devengo automático de intereses sin ningún umbral de importe es abusivo. Además, se cobra en favor de la gestora, que no es parte del contrato de arrendamiento.",
+    "recommendation": "Esta cláusula impone costes que pueden ser desproporcionados y que la ley no contempla en estos términos. Si se produce un impago, la ley ya prevé mecanismos de resolución del contrato, pero no autoriza este tipo de penalizaciones automáticas a favor de un tercero. Puede impugnar su aplicación en caso de conflicto.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 14,
+    "clause_heading": "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+    "page": 2,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula obliga al arrendatario a pagar todos los gastos judiciales —incluidos honorarios de abogado y procurador aunque no sean preceptivos— con independencia del resultado del procedimiento y del pronunciamiento judicial sobre costas. Esto priva al arrendatario de la protección que ofrecen las reglas legales de costas y supone una ventaja unilateral para la arrendadora y la gestora.",
+    "recommendation": "Esta cláusula es muy desfavorable y probablemente abusiva: le obliga a pagar incluso si gana el pleito o si el tribunal condena en costas al arrendador. Las reglas de costas las fija el juez conforme a la ley; no puede pactarse de antemano su imposición total al arrendatario. En caso de litigio, puede alegar su nulidad.",
+    "citations": [
+     {
+      "source_id": "ES-codigo-civil-art1168",
+      "norm": "Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976)",
+      "article": "1168",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763",
+      "layer": "ES",
+      "quote": "Los gastos extrajudiciales que ocasione el pago serán de cuenta del deudor. Respecto de los judiciales, decidirá el Tribunal con arreglo a la Ley de Enjuiciamiento Civil.",
+      "match": "hybrid",
+      "cosine": 0.3163,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "CC art. 1168 expressly states that judicial costs are decided by the court in accordance with the LEC, directly supporting the warning that the clause unlawfully overrides the statutory costs rules."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 15,
+    "clause_heading": "DECIMOCUARTA.- NOTIFICACIONES.",
+    "page": 2,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula establece una asimetría grave: la gestora puede notificar al arrendatario válidamente por SMS, pero el arrendatario solo puede comunicarse por burofax con certificación de contenido (lo que supone un coste económico cada vez). Esta diferencia de trato crea una situación desventajosa y onerosa para el arrendatario.",
+    "recommendation": "Esta asimetría es muy desfavorable: cualquier comunicación suya (reclamaciones, avisos de reparación, etc.) le costará dinero, mientras que a la otra parte le basta un mensaje de texto. En la práctica, intente siempre dejar constancia escrita de sus comunicaciones y conserve los justificantes.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 16,
+    "clause_heading": "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+    "page": 2,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula autoriza a la gestora a incluir los datos del arrendatario en ficheros de solvencia «ante cualquier impago de cantidades derivadas de este contrato, cualquiera que sea su importe y su acreedor». La expresión «cualquiera que sea su importe» es muy amplia y podría permitir la inclusión en ficheros negativos por cantidades mínimas o no acreditadas, lo que puede vulnerar el principio de proporcionalidad del RGPD.",
+    "recommendation": "Tenga en cuenta que la inclusión en ficheros de morosos requiere que la deuda sea cierta, vencida, exigible y no impugnada. La autorización genérica «cualquiera que sea el importe» es ambigua y podría usarse de forma desproporcionada. Si alguna vez le incluyen indebidamente, puede ejercer sus derechos ante la AEPD (Agencia Española de Protección de Datos).",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 17,
+    "clause_heading": "DECIMOSEXTA.- SEGURO DE HOGAR.",
+    "page": 2,
+    "risk": "medium",
+    "category": "abusive_clause",
+    "explanation": "La cláusula obliga al arrendatario a contratar un seguro de hogar con las coberturas que indique la gestora y, salvo que la gestora valide una póliza alternativa, a contratarlo a través de la correduría designada por ella. Esto limita la libertad del arrendatario de elegir aseguradora y puede suponer un sobrecoste. La ley prohíbe exigir la contratación de seguros de impago de renta u otras coberturas análogas como garantía adicional del alquiler.",
+    "recommendation": "La obligación de asegurarse con una correduría impuesta por la gestora puede ser abusiva porque restringe su libre elección. En la práctica, puede intentar presentar una póliza equivalente de otra compañía; si la gestora la rechaza sin causa justificada, eso refuerza la idea de que la cláusula es abusiva. Compruebe además que el seguro exigido no encubre un seguro de impago de renta, que la ley prohíbe imponer.",
+    "citations": [
+     {
+      "source_id": "ES-lau-art36",
+      "norm": "Ley 29/1994 de Arrendamientos Urbanos (LAU)",
+      "article": "36",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003",
+      "layer": "ES",
+      "quote": "En ningún caso podrá exigirse al arrendatario la contratación de seguros de impago de renta u otras coberturas análogas.",
+      "match": "hybrid",
+      "cosine": 0.355,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "LAU art. 36.5 prohibits requiring the tenant to take out rent-default insurance or analogous cover, which partially supports the warning, but does not address the restriction on choice of insurer or the specific home-contents insurance obligation flagged in the clause."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 18,
+    "clause_heading": "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula informa de que los datos se tratan para la gestión del arrendamiento conforme al RGPD y que el arrendatario puede ejercer sus derechos ante la gestora. Es una cláusula de información básica en materia de protección de datos.",
+    "recommendation": "La cláusula es genérica. Tiene derecho a solicitar a la gestora información detallada sobre qué datos se tratan, con qué finalidad, durante cuánto tiempo y a quién se ceden. También puede ejercer los derechos de acceso, rectificación, supresión y limitación. Si la gestora no responde, puede acudir a la AEPD.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 19,
+    "clause_heading": "DECIMOCTAVA.- JURISDICCIÓN.",
+    "page": 3,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula somete las controversias a los juzgados del lugar donde radica la vivienda, que es también el domicilio del arrendatario durante el contrato. Esta sumisión resulta razonable y no perjudica al arrendatario.",
+    "recommendation": "El fuero pactado (lugar de la vivienda) coincide con donde usted reside, por lo que no supone ningún perjuicio en la práctica. En caso de conflicto, además de la vía judicial, puede intentar la mediación o arbitraje como alternativas más rápidas y económicas.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "EU-directiva-93-13-art5",
+      "norm": "Directiva 93/13/CEE",
+      "article": "5",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:01993L0013-20220528",
+      "layer": "EU",
+      "quote": "En caso de duda sobre el sentido de una cláusula, prevalecerá la interpretación más favorable para el consumidor.",
+      "match": "hybrid",
+      "cosine": 0.2602,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Directive 93/13/CEE art. 5 deals with the obligation to draft contract terms clearly and the contra proferentem rule, and does not govern jurisdiction clauses or their fairness in the context assessed by the warning."
+      }
+     }
+    ]
+   }
+  ],
+  "usage": {
+   "input_tokens": 59952,
+   "output_tokens": 6900,
+   "cache_read_input_tokens": 1048,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 19,
+   "judge": {
+    "input_tokens": 8513,
+    "output_tokens": 810,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": "default",
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "pertinence_summary": {
+   "pertinent": 12,
+   "partial": 3,
+   "not_pertinent": 1
+  }
+ }
+}

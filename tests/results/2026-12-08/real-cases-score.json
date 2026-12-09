@@ -1,0 +1,461 @@
+{
+ "model_id": "google/gemini-3.8-flash",
+ "retrieval_mode": "hybrid",
+ "rows": [
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Código Civil (Ley 57 de 1887) art. 1866",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "TERCERA.- ENTREGA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 924",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "CUARTA.- INFORMACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+   "ABUSIVA",
+   "low",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 867",
+   "fn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Código Civil (Ley 57 de 1887) art. 1862; Código de Comercio (Decreto 410 de 1971) art. 909",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "DÉCIMA.- GARANTÍA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 8; Ley 1480 de 2011 (Estatuto del Consumidor) art. 7",
+   "tn"
+  ],
+  [
+   "co-promesa-compraventa-vivienda.pdf",
+   "UNDÉCIMA.- NOTIFICACIONES.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SEGUNDA.- PRECIO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+   "ABUSIVA",
+   "medium",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 973",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "QUINTA.- CAMBIOS DEL ITINERARIO.",
+   "ABUSIVA",
+   "high",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SEXTA.- RETRACTO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 47",
+   "tn"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "SÉPTIMA.- EXONERACIÓN.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código de Comercio (Decreto 410 de 1971) art. 992",
+   "tp"
+  ],
+  [
+   "co-servicios-turisticos.pdf",
+   "OCTAVA.- RECLAMACIONES.",
+   "VÁLIDA",
+   "none",
+   true,
+   "Ley 1480 de 2011 (Estatuto del Consumidor) art. 58",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "PRIMERA.- CAPITAL.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SEGUNDA.- AMORTIZACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "TERCERA.- INTERÉS ORDINARIO.",
+   "VÁLIDA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 21",
+   "merged"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "TERCERA BIS.- LÍMITE A LA VARIACIÓN DEL TIPO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 21",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "CUARTA.- GASTOS.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 14",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "QUINTA.- INTERESES DE DEMORA.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 25",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SEXTA.- VENCIMIENTO ANTICIPADO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI) art. 24",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "SÉPTIMA.- AMORTIZACIÓN ANTICIPADA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "OCTAVA.- SEGURO DE DAÑOS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "NOVENA.- INFORMACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "DÉCIMA.- FUERO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley de 23 de julio de 1908 sobre nulidad de los contratos de préstamos usurarios (Ley de Represión de la Usura) art. 1",
+   "tp"
+  ],
+  [
+   "es-prestamo-hipotecario.pdf",
+   "UNDÉCIMA.- PROTECCIÓN DE DATOS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "PRIMERA.- OBJETO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SEGUNDA.- DURACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "TERCERA.- RENTA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "QUINTA.- FIANZA.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SEXTA.- GASTOS Y SUMINISTROS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "SÉPTIMA.- CONSERVACIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+   "VÁLIDA",
+   "high",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 11",
+   "fp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "NOVENA.- OBRAS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Ley 29/1994 de Arrendamientos Urbanos (LAU) art. 20",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+   "ABUSIVA",
+   "high",
+   true,
+   "Código Civil (Real Decreto de 24 de julio de 1889), libro IV: de las obligaciones y contratos (arts. 1088 a 1976) art. 1",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOCUARTA.- NOTIFICACIONES.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOSEXTA.- SEGURO DE HOGAR.",
+   "ABUSIVA",
+   "medium",
+   false,
+   "",
+   "tp"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ],
+  [
+   "es-arrendamiento-intermediaria.pdf",
+   "DECIMOCTAVA.- JURISDICCIÓN.",
+   "VÁLIDA",
+   "none",
+   true,
+   "",
+   "tn"
+  ]
+ ],
+ "totals": {
+  "tp": 17,
+  "fp": 1,
+  "fn": 1,
+  "tn": 29,
+  "cited_ok": 9,
+  "high_fp": 1,
+  "merged": 1
+ },
+ "metrics": {
+  "precision": 0.94,
+  "recall": 0.94,
+  "f1": 0.94
+ }
+}

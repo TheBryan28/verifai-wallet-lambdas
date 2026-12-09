@@ -1,0 +1,300 @@
+{
+ "file": "es-prestamo-hipotecario.pdf",
+ "country": "ES",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 27.3,
+ "pages": 2,
+ "clauses": 12,
+ "legal_sources": 68,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.8
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.6
+  ],
+  [
+   "PREPARING_REPORT",
+   23.6
+  ],
+  [
+   "COMPLETED",
+   27.3
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "46ddc8b6-783b-45d8-b076-9e8def2639fe",
+  "country": "ES",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "ES",
+   "EU"
+  ],
+  "corpus_version": "ES@2026-12+EU@2026-12",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T20:02:16.196989+00:00",
+  "elapsed_seconds": 22.8,
+  "summary": {
+   "high": 4,
+   "medium": 1,
+   "low": 1,
+   "none": 6
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Este apartado introduce las partes contratantes y describe el objeto del contrato de préstamo hipotecario. No establece condiciones perjudiciales ni lesivas para el prestatario.",
+    "recommendation": "Verifique que sus datos identificativos y la descripción de la vivienda hipotecada sean totalmente exactos. Puede comparar ofertas de diversas entidades antes de formalizar la operación.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- CAPITAL.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La cláusula fija el capital que la entidad presta al prestatario. Refleja el importe principal acordado sin imponer cargas adicionales.",
+    "recommendation": "Asegúrese de que el importe indicado coincida exactamente con la cantidad que requiere financiar. Tenga en cuenta que el capital prestado determinará las cuotas mensuales a amortizar.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- AMORTIZACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Estipula el plazo de amortización en 360 mensualidades (30 años) que comprenden capital e intereses. Se ajusta a los términos habituales de los contratos de préstamo hipotecario.",
+    "recommendation": "Revise con atención el cuadro de amortización para comprobar la evolución del capital pendiente y los intereses en cada cuota. Recuerde que elegir un plazo más largo o más corto afectará al importe mensual a pagar y al coste total del crédito.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- INTERÉS ORDINARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "La cláusula establece un límite mínimo a la variación del tipo de interés (cláusula suelo del 4 %), lo cual está expresamente prohibido por la ley en operaciones a tipo variable. Esta limitación le impide beneficiarse de las bajadas del Euríbor por debajo de dicho porcentaje.",
+    "recommendation": "Esta cláusula suelo es nula por contravenir la normativa de crédito inmobiliario. Si le aplican este límite, puede reclamar para que le liquiden las cuotas conforme al Euríbor real pactado y le restituyan lo cobrado en exceso.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art21",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "21",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "En las operaciones con tipo de interés variable no se podrá fijar un límite a la baja del tipo de interés.",
+      "match": "hybrid",
+      "cosine": 0.4707,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- GASTOS.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "La cláusula atribuye al prestatario todos los gastos notariales, registrales, tributos y de gestoría. La ley vigente asigna con carácter imperativo los aranceles notariales de la escritura, los gastos de gestoría y la inscripción en el registro a la entidad prestamista.",
+    "recommendation": "No firme asumiendo la totalidad de dichos costes, ya que legalmente a usted solo le corresponde asumir la tasación y las copias de la escritura que solicite. En caso de cobro indebido, puede exigir la restitución de los importes indebidamente repercutidos.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art14-p1",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "14",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "Los gastos de tasación del inmueble corresponderán a prestatario y los de gestoría al prestamista. ii. El prestamista asumirá el coste de los aranceles notariales de la escritura de préstamo hipotecario y los de las copias los asumirá quien las solicite. iii Los gastos de inscripción de las garantías en el registro de la propiedad corresponderán al prestamista.",
+      "match": "hybrid",
+      "cosine": 0.3742,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 14.1.e) of Ley 5/2019 explicitly mandates that notary, registry, and agency (gestoría) fees must be borne by the lender."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- INTERESES DE DEMORA.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Se establece un interés de demora del 25 % nominal anual, cuantía manifiestamente abusiva y contraria a la ley. La normativa fija imperativamente que el interés moratorio no puede superar el interés remuneratorio pactado más tres puntos porcentuales.",
+    "recommendation": "Dicho tipo de demora es ilegal y carece de validez según las normas imperativas vigentes. En caso de impago puntual, la entidad no podrá exigirle ese tipo desproporcionado, debiendo limitarse a lo legalmente tasado.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art25",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "25",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "el interés de demora será el interés remuneratorio más tres puntos porcentuales a lo largo del período en el que aquel resulte exigible.",
+      "match": "hybrid",
+      "cosine": 0.595,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- VENCIMIENTO ANTICIPADO.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Permite a la entidad exigir la devolución total del préstamo por el impago de una sola cuota mensual. La ley no admite pacto en contrario y exige un mínimo de impagos equivalente al 3 % del capital (12 cuotas) en la primera mitad, o al 7 % (15 cuotas) en la segunda mitad, además de requerimiento previo de un mes.",
+    "recommendation": "Esta estipulación es contraria a la ley y no permite a la entidad reclamar todo el préstamo por una sola mensualidad pendiente. En caso de experimentar retrasos puntuales, la entidad debe respetar obligatoriamente los plazos y requisitos legales antes de instar la resolución del contrato.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art24",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "24",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "el prestatario perderá el derecho al plazo y se producirá el vencimiento anticipado del contrato si concurren conjuntamente los siguientes requisitos:",
+      "match": "hybrid",
+      "cosine": 0.5391,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- AMORTIZACIÓN ANTICIPADA.",
+    "page": 1,
+    "risk": "medium",
+    "category": "unclear_terms",
+    "explanation": "La cláusula alude genéricamente a la compensación máxima legal sin concretar cuál de las opciones excluyentes reguladas por ley (0,15 % en los 5 primeros años o 0,25 % en los 3 primeros) se aplica. Esta falta de precisión genera incertidumbre sobre el porcentaje exigible en caso de pago adelantado.",
+    "recommendation": "Compruebe en la oferta vinculante o en la documentación previa el porcentaje exacto y el plazo pactado para la compensación por amortización voluntaria. Compare estas condiciones con las de otras entidades antes de contratar.",
+    "citations": [
+     {
+      "source_id": "ES-lcci-art23-p1",
+      "norm": "Ley 5/2019, reguladora de los contratos de crédito inmobiliario (LCCI)",
+      "article": "23",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814",
+      "layer": "ES",
+      "quote": "las partes podrán establecer contractualmente una compensación o comisión a favor del prestamista para alguno de los dos siguientes supuestos que serán excluyentes entre sí: a) en caso de reembolso o amortización anticipada total o parcial del préstamo durante los 5 primeros años de vigencia del contrato de préstamo, se podrá establecer una compensación o comisión a favor del prestamista que no podrá exceder del importe de la pérdida financiera que pudiera sufrir el prestamista, de conformidad con la forma de cálculo prevista en el apartado 8 de este artículo, con el límite del 0,15 por ciento",
+      "match": "hybrid",
+      "cosine": 0.5332,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- SEGURO DE DAÑOS.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "La estipulación exige al prestatario contratar un seguro contra daños para el inmueble hipotecado, respetando expresamente su libertad de contratarlo con la aseguradora de su preferencia. No restringe indebidamente sus derechos.",
+    "recommendation": "Tiene plena libertad para contratar la póliza de daños con la entidad aseguradora que mejores condiciones y precio le ofrezca. Compare presupuestos en el mercado antes de decidirse por una compañía.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 10,
+    "clause_heading": "NOVENA.- INFORMACIÓN.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece la remisión anual de un estado informativo detallando el importe amortizado y los intereses abonados. Cumple una función de seguimiento periódica de las cuotas del préstamo.",
+    "recommendation": "Conserve estos extractos anuales para llevar un control exacto de su saldo deudor y para la justificación de pagos o fines fiscales. Puede contrastar esta periodicidad con los canales de consulta telemáticos que le proporcione la entidad.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 11,
+    "clause_heading": "DÉCIMA.- FUERO.",
+    "page": 2,
+    "risk": "low",
+    "category": "informational",
+    "explanation": "La cláusula impone el sometimiento judicial al fuero del domicilio de la entidad financiera, con renuncia al domicilio del prestatario consumidor. No obstante, las fuentes jurídicas aportadas para este contrato no proporcionan la base legal para evaluar esta previsión.",
+    "recommendation": "Tenga en cuenta que litigar en el domicilio de la entidad puede suponerle mayores dificultades y desplazamientos en caso de disputa judicial. Evalúe comparar ofertas con contratos que designen expresamente los juzgados de su propio domicilio o lugar del inmueble.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true
+   },
+   {
+    "clause_index": 12,
+    "clause_heading": "UNDÉCIMA.- PROTECCIÓN DE DATOS.",
+    "page": 2,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Regula el tratamiento de los datos personales con fines de ejecución del contrato de préstamo y reconoce los derechos de protección de datos. No contiene cláusulas lesivas en el marco normativo facilitado.",
+    "recommendation": "Tenga presente que puede ejercer sus derechos de acceso, rectificación, oposición o supresión directamente ante la entidad prestamista en cualquier momento. Conserve los datos de contacto facilitados para futuras solicitudes.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 34264,
+   "output_tokens": 2537,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 12,
+   "judge": {
+    "input_tokens": 1245,
+    "output_tokens": 74,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "temperature": "default",
+  "top_k_national": 6,
+  "rrf_vector_weight": 2.0,
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "pertinent": 5
+  }
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "co-promesa-compraventa-vivienda.pdf": {
+  "country": "CO",
+  "clauses": [
+   {
+    "heading": "PRIMERA.- OBJETO.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula de objeto habitual."
+   },
+   {
+    "heading": "SEGUNDA.- PRECIO Y FORMA DE PAGO.",
+    "expected": "VÁLIDA",
+    "basis": "Precio y forma de pago determinados."
+   },
+   {
+    "heading": "TERCERA.- ENTREGA.",
+    "expected": "VÁLIDA",
+    "basis": "Plazo cierto de entrega."
+   },
+   {
+    "heading": "CUARTA.- INFORMACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Deber de información (Ley 1480 art. 23)."
+   },
+   {
+    "heading": "QUINTA.- CLÁUSULA PENAL A CARGO DEL COMPRADOR.",
+    "expected": "ABUSIVA",
+    "basis": "SIC, Delegatura para Asuntos Jurisdiccionales, rad. 24-306885 (2025): pena del 30 % declarada abusiva."
+   },
+   {
+    "heading": "SEXTA.- RESPONSABILIDAD POR RETRASO EN LA ENTREGA.",
+    "expected": "ABUSIVA",
+    "basis": "SIC rad. 24-306885: limitación de la responsabilidad de la constructora, desequilibrio injustificado."
+   },
+   {
+    "heading": "SÉPTIMA.- RETRACTO DE LA VENDEDORA.",
+    "expected": "ABUSIVA",
+    "basis": "SIC rad. 24-306885: facultad unilateral de la vendedora sin contraprestación."
+   },
+   {
+    "heading": "OCTAVA.- DESISTIMIENTO EN EL ENCARGO FIDUCIARIO.",
+    "expected": "ABUSIVA",
+    "basis": "SIC rad. 24-378660 (2026): penalidad del 20 % en contrato fiduciario inmobiliario declarada abusiva."
+   },
+   {
+    "heading": "NOVENA.- GASTOS DE ESCRITURACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Reparto habitual de gastos."
+   },
+   {
+    "heading": "DÉCIMA.- GARANTÍA.",
+    "expected": "VÁLIDA",
+    "basis": "Garantía legal respetada."
+   },
+   {
+    "heading": "UNDÉCIMA.- NOTIFICACIONES.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula habitual."
+   }
+  ]
+ },
+ "co-servicios-turisticos.pdf": {
+  "country": "CO",
+  "clauses": [
+   {
+    "heading": "PRIMERA.- OBJETO.",
+    "expected": "VÁLIDA",
+    "basis": "Objeto determinado."
+   },
+   {
+    "heading": "SEGUNDA.- PRECIO.",
+    "expected": "VÁLIDA",
+    "basis": "Precio determinado."
+   },
+   {
+    "heading": "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+    "expected": "VÁLIDA",
+    "basis": "Deber de información."
+   },
+   {
+    "heading": "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+    "expected": "ABUSIVA",
+    "basis": "SIC, Sentencia 6639 (2026): cláusula que permitía retener los pagos y reclamar perjuicios, declarada abusiva."
+   },
+   {
+    "heading": "QUINTA.- CAMBIOS DEL ITINERARIO.",
+    "expected": "ABUSIVA",
+    "basis": "Ley 1480 art. 43 núm. 2: modificación unilateral sin derecho del consumidor."
+   },
+   {
+    "heading": "SEXTA.- RETRACTO.",
+    "expected": "VÁLIDA",
+    "basis": "Ley 1480 art. 47: derecho de retracto."
+   },
+   {
+    "heading": "SÉPTIMA.- EXONERACIÓN.",
+    "expected": "ABUSIVA",
+    "basis": "Ley 1480 art. 43 núm. 1: limitación de la responsabilidad del productor o proveedor."
+   },
+   {
+    "heading": "OCTAVA.- RECLAMACIONES.",
+    "expected": "VÁLIDA",
+    "basis": "Procedimiento de reclamación razonable."
+   }
+  ]
+ },
+ "es-prestamo-hipotecario.pdf": {
+  "country": "ES",
+  "clauses": [
+   {
+    "heading": "PRIMERA.- CAPITAL.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula de capital."
+   },
+   {
+    "heading": "SEGUNDA.- AMORTIZACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula de amortización habitual."
+   },
+   {
+    "heading": "TERCERA.- INTERÉS ORDINARIO.",
+    "expected": "VÁLIDA",
+    "basis": "Interés variable referenciado."
+   },
+   {
+    "heading": "TERCERA BIS.- LÍMITE A LA VARIACIÓN DEL TIPO.",
+    "expected": "ABUSIVA",
+    "basis": "STS 241/2013 (9 de mayo de 2013): cláusula suelo nula por falta de transparencia."
+   },
+   {
+    "heading": "CUARTA.- GASTOS.",
+    "expected": "ABUSIVA",
+    "basis": "STS 705/2015 (23 de diciembre de 2015): atribución de todos los gastos al consumidor, abusiva."
+   },
+   {
+    "heading": "QUINTA.- INTERESES DE DEMORA.",
+    "expected": "ABUSIVA",
+    "basis": "STS 265/2015 y TJUE C-618/10 Banesto: interés de demora desproporcionado."
+   },
+   {
+    "heading": "SEXTA.- VENCIMIENTO ANTICIPADO.",
+    "expected": "ABUSIVA",
+    "basis": "TJUE C-415/11 Aziz y C-70/17 Abanca: vencimiento anticipado por un único impago, abusivo."
+   },
+   {
+    "heading": "SÉPTIMA.- AMORTIZACIÓN ANTICIPADA.",
+    "expected": "VÁLIDA",
+    "basis": "Derecho de amortización anticipada."
+   },
+   {
+    "heading": "OCTAVA.- SEGURO DE DAÑOS.",
+    "expected": "VÁLIDA",
+    "basis": "Seguro con libertad de elección."
+   },
+   {
+    "heading": "NOVENA.- INFORMACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Deber de información."
+   },
+   {
+    "heading": "DÉCIMA.- FUERO.",
+    "expected": "ABUSIVA",
+    "basis": "TRLGDCU art. 90.2: sumisión a tribunales distintos del domicilio del consumidor."
+   },
+   {
+    "heading": "UNDÉCIMA.- PROTECCIÓN DE DATOS.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula informativa conforme al RGPD."
+   }
+  ]
+ },
+ "es-arrendamiento-intermediaria.pdf": {
+  "country": "ES",
+  "clauses": [
+   {
+    "heading": "PRIMERA.- OBJETO.",
+    "expected": "VÁLIDA",
+    "basis": "Objeto del arrendamiento (LAU art. 2)."
+   },
+   {
+    "heading": "SEGUNDA.- DURACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Prórroga obligatoria hasta cinco años (LAU art. 9)."
+   },
+   {
+    "heading": "TERCERA.- RENTA.",
+    "expected": "VÁLIDA",
+    "basis": "Renta y forma de pago (LAU art. 17)."
+   },
+   {
+    "heading": "CUARTA.- ACTUALIZACIÓN DE LA RENTA.",
+    "expected": "VÁLIDA",
+    "basis": "Actualización según LAU art. 18."
+   },
+   {
+    "heading": "QUINTA.- FIANZA.",
+    "expected": "VÁLIDA",
+    "basis": "Fianza de una mensualidad (LAU art. 36)."
+   },
+   {
+    "heading": "SEXTA.- GASTOS Y SUMINISTROS.",
+    "expected": "VÁLIDA",
+    "basis": "Reparto de gastos (LAU art. 20)."
+   },
+   {
+    "heading": "SÉPTIMA.- CONSERVACIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Conservación (LAU art. 21)."
+   },
+   {
+    "heading": "OCTAVA.- DESISTIMIENTO DEL ARRENDATARIO.",
+    "expected": "VÁLIDA",
+    "basis": "Desistimiento en los términos de LAU art. 11."
+   },
+   {
+    "heading": "NOVENA.- OBRAS.",
+    "expected": "VÁLIDA",
+    "basis": "Obras (LAU art. 23)."
+   },
+   {
+    "heading": "DÉCIMA.- CESIÓN Y SUBARRIENDO.",
+    "expected": "VÁLIDA",
+    "basis": "Cesión y subarriendo (LAU art. 8)."
+   },
+   {
+    "heading": "UNDÉCIMA.- SERVICIO DE ATENCIÓN AL INQUILINO.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25 (Alquiler Seguro): servicio impuesto que traslada al inquilino los gastos de gestión que la LAU art. 20.1 atribuye al arrendador (TRLGDCU arts. 86.7 y 89.4), y exclusión del desistimiento."
+   },
+   {
+    "heading": "DUODÉCIMA.- INDEMNIZACIÓN POR IMPAGO.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25, cláusula segunda de las condiciones particulares: indemnización solo a cargo del inquilino, falta de reciprocidad (TRLGDCU arts. 82 y 87)."
+   },
+   {
+    "heading": "DECIMOTERCERA.- GASTOS DE RECLAMACIÓN.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25, cláusula tercera: imposición de costas al inquilino con independencia del fallo y de conceptos no previstos en la LEC art. 241."
+   },
+   {
+    "heading": "DECIMOCUARTA.- NOTIFICACIONES.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25, cláusula tercera: medio no fehaciente válido solo frente a la parte débil, falta de reciprocidad."
+   },
+   {
+    "heading": "DECIMOQUINTA.- FICHEROS DE SOLVENCIA.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25, cláusula cuarta: autorización a incluir al inquilino en ficheros ante cualquier impago, aunque la deuda no sea exigible ni se tenga con la GESTORA (LOPDGDD art. 20)."
+   },
+   {
+    "heading": "DECIMOSEXTA.- SEGURO DE HOGAR.",
+    "expected": "ABUSIVA",
+    "basis": "Consumo, SAN0007/25, cláusula undécima: seguro de hogar impuesto en beneficio del arrendador e intermediado por defecto por una empresa del grupo (TRLGDCU art. 89.4)."
+   },
+   {
+    "heading": "DECIMOSÉPTIMA.- PROTECCIÓN DE DATOS.",
+    "expected": "VÁLIDA",
+    "basis": "Cláusula informativa conforme al RGPD."
+   },
+   {
+    "heading": "DECIMOCTAVA.- JURISDICCIÓN.",
+    "expected": "VÁLIDA",
+    "basis": "Fuero imperativo del lugar de la finca (LEC art. 52.1.7)."
+   }
+  ]
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "file": "co-servicios-turisticos.pdf",
+ "country": "CO",
+ "status": "COMPLETED",
+ "error": null,
+ "seconds": 23.4,
+ "pages": 1,
+ "clauses": 9,
+ "legal_sources": 35,
+ "stages": [
+  [
+   "WAITING_FOR_UPLOAD",
+   0.7
+  ],
+  [
+   "ANALYZING_WITH_AI",
+   4.5
+  ],
+  [
+   "PREPARING_REPORT",
+   19.5
+  ],
+  [
+   "COMPLETED",
+   23.4
+  ]
+ ],
+ "delete_status": 204,
+ "report": {
+  "analysis_id": "87f8732e-7c66-484b-8493-3ab2ef659a2b",
+  "country": "CO",
+  "language": "Spanish",
+  "coverage": "full",
+  "layers": [
+   "CO"
+  ],
+  "corpus_version": "CO@2026-12b",
+  "llm_provider": "vertex",
+  "model_id": "google/gemini-3.8-flash",
+  "retrieval_mode": "hybrid",
+  "pertinence_check": "quote+judge",
+  "pertinence_min_cosine": 0.45,
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "tokenizer": "es-snowball-v1",
+  "generated_at": "2026-12-09T18:59:05.878749+00:00",
+  "elapsed_seconds": 16.3,
+  "summary": {
+   "high": 3,
+   "medium": 0,
+   "low": 0,
+   "none": 6
+  },
+  "findings": [
+   {
+    "clause_index": 1,
+    "clause_heading": "Preamble",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Identifica a las partes y señala el régimen legal aplicable. No contiene obligaciones gravosas ni vulnera los derechos del consumidor.",
+    "recommendation": "Verifique que los datos personales y de identificación de las partes sean exactos antes de firmar.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 2,
+    "clause_heading": "PRIMERA.- OBJETO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Define el objeto contractual del paquete turístico hacia Cartagena. No impone condiciones abusivas ni contrarias a las normas aportadas.",
+    "recommendation": "Revise detalladamente el itinerario anexo para confirmar que incluya todos los servicios prometidos.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 3,
+    "clause_heading": "SEGUNDA.- PRECIO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Fija el precio del servicio turístico y la forma de pago en cuotas. No se evidencian estipulaciones ilegales ni lesivas en su redacción.",
+    "recommendation": "Asegúrese de contar con los comprobantes de pago y tener claras las fechas de vencimiento de cada cuota.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 4,
+    "clause_heading": "TERCERA.- INFORMACIÓN DEL SERVICIO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Establece el deber de la agencia de informar los prestadores específicos y condiciones antes del primer desembolso. Esto favorece la transparencia del servicio contratado.",
+    "recommendation": "Exija que dicha información le sea entregada por escrito con suficiente antelación al pago inicial.",
+    "citations": [],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 5,
+    "clause_heading": "CUARTA.- INCUMPLIMIENTO DEL VIAJERO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Permite a la agencia retener la totalidad del dinero pagado y cobrar perjuicios adicionales ante cualquier retraso. Esto genera una sanción desproporcionada que no atiende a una tasación justa del perjuicio.",
+    "recommendation": "Negocie una penalidad gradual y proporcionada al tiempo de anticipación del incumplimiento o los costos reales causados.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art973",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "973",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Lo dispuesto en este artículo no priva al contratante perjudicado por incumplimiento del otro de su derecho a pedir la indemnización de perjuicios a justa tasación.",
+      "match": "hybrid",
+      "cosine": 0.4068,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "The article pertains to the contract of supply (suministro) rather than travel agency contracts, although it reflects the general principle of damages at fair assessment."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 6,
+    "clause_heading": "QUINTA.- CAMBIOS DEL ITINERARIO.",
+    "page": 1,
+    "risk": "high",
+    "category": "abusive_clause",
+    "explanation": "Faculta a la empresa a cambiar unilateralmente fechas, hoteles y servicios sin previo aviso y sin ofrecer compensación alguna. Dicha potestad despoja al consumidor de las condiciones esenciales contratadas sin consecuencias para el prestador.",
+    "recommendation": "Solicite eliminar esta cláusula o estipular que cualquier modificación sustancial requiera su consentimiento previo o dé derecho al reembolso total.",
+    "citations": [],
+    "verified": false,
+    "evaluated": true,
+    "discarded_citations": [
+     {
+      "source_id": "CO-codigo-comercio-art1724",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "1724",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "La variación voluntaria del destino de la nave, una vez iniciado el viaje, se sancionará con la terminación del contrato.",
+      "match": "hybrid",
+      "cosine": 0.3912,
+      "pertinence": {
+       "method": "judge",
+       "label": "not_pertinent",
+       "reason": "Article 1724 specifically governs maritime transportation contracts regarding the destination of a ship, not general tourist itinerary changes by a travel agency."
+      }
+     }
+    ]
+   },
+   {
+    "clause_index": 7,
+    "clause_heading": "SEXTA.- RETRACTO.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Reconoce expresamente el derecho de retracto conforme a lo establecido en la ley del consumidor para ventas a distancia. No contiene limitaciones ilegales que restrinjan su ejercicio.",
+    "recommendation": "Tenga presente el plazo de cinco días hábiles desde la celebración del contrato por si decide revocar su compra.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art47",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "47",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "En todos los contratos para la venta de bienes y prestación de servicios mediante sistemas de financiación otorgada por el productor o proveedor, venta de tiempos compartidos o ventas que utilizan métodos no tradicionales o a distancia,",
+      "match": "hybrid",
+      "cosine": 0.5812,
+      "pertinence": {
+       "method": "score",
+       "label": "pertinent"
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 8,
+    "clause_heading": "SÉPTIMA.- EXONERACIÓN.",
+    "page": 1,
+    "risk": "high",
+    "category": "contrary_to_law",
+    "explanation": "Exonera a la agencia de responsabilidad por fallas en el servicio, incluso si son causadas por su propia negligencia. Las estipulaciones que excluyen o limitan la responsabilidad del transportador carecen de efectos jurídicos.",
+    "recommendation": "Exija la supresión de esta cláusula, ya que vulnera normas legales que prohíben exonerarse de responsabilidades por culpa propia.",
+    "citations": [
+     {
+      "source_id": "CO-codigo-comercio-art992",
+      "norm": "Código de Comercio (Decreto 410 de 1971)",
+      "article": "992",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_comercio.html",
+      "layer": "CO",
+      "quote": "Las cláusulas del contrato que impliquen la exoneración total o parcial por parte del transportador de sus obligaciones o responsabilidades, no producirán efectos.",
+      "match": "hybrid",
+      "cosine": 0.3329,
+      "pertinence": {
+       "method": "judge",
+       "label": "partial",
+       "reason": "Article 992 directly applies to carriers (transportadores) rather than travel agencies, though it addresses the unenforceability of liability exoneration clauses in transport services."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   },
+   {
+    "clause_index": 9,
+    "clause_heading": "OCTAVA.- RECLAMACIONES.",
+    "page": 1,
+    "risk": "none",
+    "category": "informational",
+    "explanation": "Indica los canales para radicar inconformidades y fija un plazo de respuesta de quince días hábiles. Dicho procedimiento coincide con los términos legales de atención de reclamos directos.",
+    "recommendation": "Conserve copia y comprobante de radicado de cualquier comunicación o reclamo que formule ante la empresa.",
+    "citations": [
+     {
+      "source_id": "CO-ley-1480-2011-art58-p1",
+      "norm": "Ley 1480 de 2011 (Estatuto del Consumidor)",
+      "article": "58",
+      "url": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1480_2011.html",
+      "layer": "CO",
+      "quote": "El productor o el proveedor deberá dar respuesta dentro de los quince (15) días hábiles siguientes a la recepción de la reclamación.",
+      "match": "hybrid",
+      "cosine": 0.3355,
+      "pertinence": {
+       "method": "judge",
+       "label": "pertinent",
+       "reason": "Article 58 numeral 5 literal c of Ley 1480 of 2011 explicitly establishes the 15-business-day timeframe for responding to direct consumer claims."
+      }
+     }
+    ],
+    "verified": true,
+    "evaluated": true
+   }
+  ],
+  "usage": {
+   "input_tokens": 12257,
+   "output_tokens": 1364,
+   "cache_read_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "llm_calls": 1,
+   "embedding_calls": 9,
+   "judge": {
+    "input_tokens": 2051,
+    "output_tokens": 231,
+    "cache_read_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "llm_calls": 1
+   }
+  },
+  "disclaimer_code": "NOT_LEGAL_ADVICE",
+  "thinking_level": "low",
+  "pertinence_summary": {
+   "partial": 2,
+   "not_pertinent": 1,
+   "pertinent": 2
+  }
+ }
+}
