@@ -38,6 +38,8 @@ POSITIVE = [
     ("signature block", "Firma: ______________\nNombre: Pedro Pablo Ramírez", "Pedro Pablo Ramírez"),
     ("I, the undersigned", "Yo, Carlos Andrés Mejía, declaro que", "Carlos Andrés Mejía"),
     ("single surname after title", "El señor Pérez pagará el canon", "Pérez"),
+    ("notarial formula", "Ante mí, Ernesto Valcárcel Ibáñez, Notario del Ilustre Colegio de Madrid", "Ernesto Valcárcel Ibáñez"),
+    ("name before profession", "Interviene Rosa Elvira Cano Duque, abogada en ejercicio", "Rosa Elvira Cano Duque"),
 ]
 for name, text, person in POSITIVE:
     (out,), p = pseudonymize(text)
@@ -51,6 +53,7 @@ NEGATIVE = [
     ("clause heading", "CLÁUSULA PRIMERA. OBJETO. El arrendador entrega el inmueble"),
     ("place and date", "En Bogotá D.C., a 5 de marzo de 2026, comparecen las partes"),
     ("country", "República de Colombia, Ministerio de Vivienda"),
+    ("notarial terms", "Inscrita en el Colegio Notarial de Madrid. El Notario autoriza la escritura"),
 ]
 for name, text in NEGATIVE:
     (out,), p = pseudonymize(text)

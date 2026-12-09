@@ -283,11 +283,13 @@ _ROLE = (
 _FOLLOWED_BY = (
     r"(?i:\s*,?\s*(?:mayor(?:es)?\s+de\s+edad|identificad[oa]s?|con\s+(?:c[ée]dula|c\.?\s?c\.?|dni|nie|pasaporte)"
     r"|vecin[oa]\s+de|domiciliad[oa]|de\s+nacionalidad|en\s+(?:su\s+)?(?:propio\s+)?nombre|en\s+calidad\s+de"
-    r"|c\.?\s?c\.?\s|dni\s|nie\s))"
+    r"|c\.?\s?c\.?\s|dni\s|nie\s"
+    r"|notari[oa]\b|abogad[oa]\b|letrad[oa]\b|procurador(?:a)?\b))"
 )
 PERSON_PATTERNS = [
     re.compile(rf"(?<![{_UPPER}{_LOWER}]){_TITLE}[ \t]+{_NAME}"),
-    re.compile(rf"(?<![{_UPPER}{_LOWER}])(?i:yo|el\s+suscrito|la\s+suscrita)\s*,?[ \t]+{_NAME}"),
+    # "Yo, ...", "El suscrito ...", and the notarial "Ante mí, ..."
+    re.compile(rf"(?<![{_UPPER}{_LOWER}])(?i:yo|el\s+suscrito|la\s+suscrita|ante\s+m[íi])\s*,?[ \t]+{_NAME}"),
     re.compile(rf"(?<![{_UPPER}{_LOWER}]){_ROLE}[ \t]*:[ \t]*{_NAME}"),
     re.compile(rf"(?<![{_UPPER}{_LOWER}]){_NAME}(?={_FOLLOWED_BY})"),
 ]
@@ -408,24 +410,63 @@ class Pseudonymizer:
 
 # ---------- clause segmentation ----------
 
-ORDINALS = (
-    r"PRIMER[AO]|SEGUND[AO]|TERCER[AO]|CUART[AO]|QUINT[AO]|SEXT[AO]|S[ÉE]PTIM[AO]|OCTAV[AO]|NOVEN[AO]"
-    r"|D[ÉE]CIM[AO](?:\s+\w+)?|UND[ÉE]CIM[AO]|DUOD[ÉE]CIM[AO]|VIG[ÉE]SIM[AO](?:\s+\w+)?"
-)
-# Formal headings: PRIMERA.  CLÁUSULA 5  CLÁUSULA QUINTA:  Artículo 5.
+UNITS = r"(?:PRIMER|SEGUND|TERCER|CUART|QUINT|SEXT|S[ÉE]PTIM|OCTAV|NOVEN)[AO]"
+TENS = r"(?:D[ÉE]CIM|VIG[ÉE]SIM|TRIG[ÉE]SIM|CUADRAG[ÉE]SIM)"
+# PRIMERA, DÉCIMA, UNDÉCIMA, DÉCIMA TERCERA, DECIMOTERCERA, DECIMOCTAVA, VIGESIMOPRIMERA, TRIGÉSIMA SEGUNDA
+ORDINALS = rf"{TENS}[AO]?\s*{UNITS}|{UNITS}|{TENS}[AO]|UND[ÉE]CIM[AO]|DUOD[ÉE]CIM[AO]"
+# Formal headings: PRIMERA.  CLÁUSULA 5  CLÁUSULA 5ª.  CLÁUSULA QUINTA:  Artículo 5.
 FORMAL_HEADING_RE = re.compile(
     r"^\s*(?:"
-    r"(?:CL[ÁA]USULA|ART[ÍI]CULO)\s+(?:\d+(?:\.\d+)*|[A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)\s*(?:[.:\-–—)]|$)"
+    r"(?:CL[ÁA]USULA|ART[ÍI]CULO)\s+(?:\d+(?:\.\d+)*[ºª°]?|[A-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ]+)?)\s*(?:[.:\-–—)]|$)"
     rf"|(?:{ORDINALS})\s*[.:\-–—]"
     r")",
     re.IGNORECASE,
 )
-# Numbered headings, which are also used for lists inside a clause: 5. Título  5.1 Título
-NUMBERED_HEADING_RE = re.compile(r"^\s*\d{1,2}(?:\.\d{1,2})*\.?\s+[A-ZÁÉÍÓÚÑ]")
+# Numbered headings, which are also used for lists inside a clause: 5. Título  5.- Título  5) Título  5.1 Título
+NUMBERED_HEADING_RE = re.compile(
+    r"^\s*\d{1,2}(?:\.\d{1,2})*[ºª°]?(?:\.-|\.–|\.|-|–|\))?\s+[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑa-záéíóúñ]")
+# Roman numerals (IV. OBJETO), followed by a word of two or more letters. They count only in documents
+# without formal headings: elsewhere they number the recitals of the preamble (EXPONEN: I., II.)
+ROMAN_HEADING_RE = re.compile(r"^\s*[IVX]{1,5}\s*(?:\.-|\.|-|–|\))\s+[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑa-záéíóúñ]")
+TOP_LEVEL_NUMBER_RE = re.compile(r"^\s*(\d{1,2})[ºª°]?(?:\.-|\.–|\.|-|–|\))?\s")
+ROMAN_VALUES = {"I": 1, "V": 5, "X": 10}
 
 
-def is_heading(line):
-    return bool(FORMAL_HEADING_RE.match(line) or NUMBERED_HEADING_RE.match(line))
+def is_heading(line, roman=False):
+    return bool(FORMAL_HEADING_RE.match(line) or NUMBERED_HEADING_RE.match(line)
+                or roman and ROMAN_HEADING_RE.match(line))
+
+
+def top_level_number(line):
+    """5 for "5. Título" or "V. TÍTULO"; None for "5.1 Título", formal headings and prose."""
+    match = TOP_LEVEL_NUMBER_RE.match(line)
+    if match:
+        return int(match.group(1))
+    roman = re.match(r"^\s*([IVX]{1,5})\s*(?:\.-|\.|-|–|\))\s", line)
+    if not roman:
+        return None
+    values = [ROMAN_VALUES[c] for c in roman.group(1)]
+    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v for i, v in enumerate(values))
+
+
+def numbered_structure(lines, roman=False):
+    """Lines that number the clauses of a document with no formal headings: the top-level numbers that
+    follow 1, 2, 3... in order, each followed by at least a short clause's worth of text. A list inside a
+    clause restarts at 1, skips numbers or has short items, so its items are left out, and the clauses
+    can be as short as formal ones."""
+    heading_positions = [i for i, (_, line) in enumerate(lines) if is_heading(line, roman)]
+    expected, structural = None, set()
+    for n, position in enumerate(heading_positions):
+        line = lines[position][1]
+        numbered = NUMBERED_HEADING_RE.match(line) or roman and ROMAN_HEADING_RE.match(line)
+        number = top_level_number(line) if numbered else None
+        if number is None or not (expected is None and number == 1 or number == expected):
+            continue
+        end = heading_positions[n + 1] if n + 1 < len(heading_positions) else len(lines)
+        if word_count(lines[position:end]) >= MIN_FORMAL_CLAUSE_WORDS:
+            structural.add(position)
+            expected = number + 1
+    return structural
 
 
 def word_count(lines):
@@ -435,15 +476,23 @@ def word_count(lines):
 def split_into_clauses(pages):
     """Splits by clause headings, merges short clauses, splits long ones and keeps the start page."""
     lines = [(page_number, line) for page_number, page in enumerate(pages, 1) for line in page.split("\n")]
-    heading_count = sum(1 for _, line in lines if is_heading(line))
+    # Without formal headings, the 1, 2, 3... (or I, II, III...) sequence of numbered headings is the
+    # clause structure
+    formal_count = sum(1 for _, line in lines if FORMAL_HEADING_RE.match(line))
+    roman = formal_count < MIN_HEADINGS
+    heading_count = sum(1 for _, line in lines if is_heading(line, roman))
     if heading_count < MIN_HEADINGS:
         return number_clauses(fallback_blocks(lines))
+    structural = numbered_structure(lines, roman) if roman else set()
+    if len(structural) < MIN_HEADINGS:
+        structural = set()
 
     segments = []
-    for page_number, line in lines:
-        if is_heading(line) or not segments:
-            heading = line.strip()[:120] if is_heading(line) else "Preamble"
-            segments.append({"heading": heading, "formal": bool(FORMAL_HEADING_RE.match(line)), "lines": []})
+    for position, (page_number, line) in enumerate(lines):
+        if is_heading(line, roman) or not segments:
+            heading = line.strip()[:120] if is_heading(line, roman) else "Preamble"
+            formal = bool(FORMAL_HEADING_RE.match(line)) or position in structural
+            segments.append({"heading": heading, "formal": formal, "lines": []})
         segments[-1]["lines"].append((page_number, line))
 
     merged, carry = [], []
