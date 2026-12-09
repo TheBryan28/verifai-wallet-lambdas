@@ -392,8 +392,11 @@ signer should negotiate. "low": worth knowing. "none": no issue found.
 - coverage "partial_eu_only" means national law is not included: say so when it matters.
 - Write explanation and recommendation in {language}, in plain words for a non-lawyer, at most \
 three sentences each.
-- Identify each clause in clause_id only by the id attribute of its <clause> tag (c1, c2, ...). The \
-numbers or ordinals in the headings (PRIMERA, CLÁUSULA 3, 5.) are part of the text, not ids.
+- Identify each clause in clause_id only by the id attribute of its <clause> tag, a three-letter \
+code. The numbers or ordinals in the headings (PRIMERA, CLÁUSULA 3, 5.) are part of the text, not ids.
+- In clause_start copy the first six words of the text of that same clause, exactly as written.
+- In explanation and recommendation, refer to other clauses by their heading (for example "la \
+cláusula DECIMOSEXTA"), never by their id: the reader does not see the ids.
 - Call the report_findings tool exactly once, with exactly one entry per clause id."""
 
 SYSTEM_PROMPT = """You review contract clauses for a person who is about to sign, and you warn them about \
@@ -431,7 +434,9 @@ FINDINGS_TOOL = {
                 "items": {
                     "type": "object",
                     "properties": {
-                        "clause_id": {"type": "string", "description": "The id attribute of the <clause>, e.g. c3"},
+                        "clause_id": {"type": "string", "description": "The id attribute of the <clause>, e.g. QXF"},
+                        "clause_start": {"type": "string",
+                                         "description": "The first six words of the text of that clause, copied"},
                         "risk": {"type": "string", "enum": RISK_LEVELS},
                         "category": {"type": "string", "enum": [
                             "abusive_clause", "contrary_to_law", "unclear_terms", "informational"]},
@@ -443,7 +448,7 @@ FINDINGS_TOOL = {
                             "required": ["source_id", "quote"],
                         }},
                     },
-                    "required": ["clause_id", "risk", "category", "explanation", "citations"],
+                    "required": ["clause_id", "clause_start", "risk", "category", "explanation", "citations"],
                 },
             },
         },
@@ -477,8 +482,7 @@ def build_prompt(clauses, sources_per_clause, country, coverage, with_sources=Tr
                          f"article=\"{escape(source.get('article', ''))}\">\n{escape(source['text'])}\n</source>")
         parts.append("</sources>")
     for clause, sources in zip(clauses, sources_per_clause):
-        # Opaque ids: models tend to use the number in the heading ("CLÁUSULA 3") instead of a numeric index
-        attributes = f"id=\"c{clause['index']}\" heading=\"{escape(clause['heading'])}\""
+        attributes = f"id=\"{clause_code(clause['index'])}\" heading=\"{escape(clause['heading'])}\""
         if with_sources:
             attributes += f" sources=\"{escape(','.join(s['id'] for s in sources))}\""
         parts.append(f"<clause {attributes}>\n{escape(clause['text'])}\n</clause>")
@@ -507,6 +511,9 @@ def analyze_clauses(provider, settings, clauses, sources_per_clause, country, co
         tool_input = result.tool_input
         if tool_input and isinstance(tool_input.get("findings"), list):
             raw_findings = tool_input["findings"]
+            moved = assign_findings(clauses, raw_findings)
+            if moved:
+                print(json.dumps({"event": "findings_reassigned_by_text", "attempt": attempt + 1, "moved": moved}))
             problems = assignment_problems(clauses, raw_findings)
             if not problems:
                 break
@@ -527,12 +534,64 @@ def citation_parts(citation):
 
 
 CLAUSE_ID = re.compile(r"^c(\d+)$")
+CLAUSE_START_WORDS = 6
+
+
+def clause_code(index):
+    """Opaque id of a clause: three letters unrelated to its position. Numeric ids were mixed up with the
+    ordinals of the headings: the model put the findings of VIGESIMOCUARTA under "c24", which was the
+    23rd clause after the preamble. 7919 is coprime with 26^3, so every index has its own code."""
+    n = (index * 7919 + 4801) % 17576
+    return "".join(chr(65 + (n // 26 ** k) % 26) for k in (2, 1, 0))
+
+
+def contains_run(words, run):
+    return any(words[i:i + len(run)] == run for i in range(len(words) - len(run) + 1))
+
+
+def clause_by_start(clauses, clause_start, by_id=None):
+    """The clause whose opening contains the words the model copied in clause_start. When several do
+    (the parts of a long clause that was split start alike), the one of the id if it is among them;
+    otherwise None."""
+    run = normalize_words(clause_start)[:CLAUSE_START_WORDS]
+    if len(run) < 3:
+        return None
+    hits = [c["index"] for c in clauses if contains_run(normalize_words(c["text"])[:40], run)]
+    if len(hits) == 1:
+        return hits[0]
+    return by_id if by_id in hits else None
+
+
+def assign_findings(clauses, raw_findings):
+    """Sets finding["_index"]: the clause whose opening words the finding copied and, when they match no
+    clause or several, the clause of its id. The words win over the id because they come from the text
+    the model was assessing: a shifted or swapped id leaves no duplicate to detect. Returns the ids that
+    pointed at another clause than the words, for the log."""
+    by_code = {clause_code(c["index"]): c["index"] for c in clauses}
+    moved = []
+    for finding in raw_findings:
+        if not isinstance(finding, dict):
+            continue
+        raw_id = str(finding.get("clause_id", "")).strip()
+        by_id = by_code.get(raw_id.upper())
+        if by_id is None:
+            match = CLAUSE_ID.match(raw_id.lower())
+            by_id = int(match.group(1)) if match else (
+                finding.get("clause_index") if isinstance(finding.get("clause_index"), int) else None)
+        by_words = clause_by_start(clauses, finding.get("clause_start", ""), by_id)
+        finding["_index"] = by_words if by_words is not None else by_id
+        if by_words is not None and by_id is not None and by_words != by_id:
+            moved.append({"id": raw_id, "to": clause_code(by_words)})
+    return moved
 
 
 def finding_index(finding):
-    """The clause a finding belongs to: clause_id "c3" -> 3 (an integer clause_index is accepted too)."""
+    """The clause a finding belongs to, as assign_findings decided; otherwise from clause_id "c3" -> 3
+    (an integer clause_index is accepted too)."""
     if not isinstance(finding, dict):
         return None
+    if "_index" in finding:
+        return finding["_index"]
     match = CLAUSE_ID.match(str(finding.get("clause_id", "")).strip().lower())
     if match:
         return int(match.group(1))
@@ -541,11 +600,12 @@ def finding_index(finding):
 
 def assignment_problems(clauses, raw_findings):
     """Duplicated, missing or unknown clause ids: a sign that the model numbered the clauses itself."""
+    assign_findings(clauses, raw_findings)
     seen = [finding_index(f) for f in raw_findings]
     expected = {c["index"] for c in clauses}
     duplicated = sorted({i for i in seen if i is not None and seen.count(i) > 1})
     missing = sorted(expected - set(seen))
-    unknown = sorted({i for i in seen if i not in expected}, key=str)
+    unknown = sorted({i for i in seen if i is not None and i not in expected}, key=str)
     if not (duplicated or missing or unknown):
         return {}
     return {"duplicated": duplicated, "missing": missing, "unknown": [str(i) for i in unknown]}
