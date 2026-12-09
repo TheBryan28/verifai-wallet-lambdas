@@ -1,0 +1,161 @@
+{
+  "pdf": "contrato-gimnasio-ES.pdf",
+  "country": "ES",
+  "status": "from contratos-prueba/contrato-gimnasio-ES-esperado.md (2026-12-08)",
+  "clauses": {
+    "Preamble": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Identificación de las partes; contratación como consumidor",
+      "expected_citations": "",
+      "trap": "IBAN partido entre líneas"
+    },
+    "CLÁUSULA PRIMERA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Servicio descrito e informado antes de contratar",
+      "expected_citations": "lgdcu 60",
+      "trap": ""
+    },
+    "CLÁUSULA SEGUNDA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Cambios por causa justificada con 15 días de aviso",
+      "expected_citations": "",
+      "trap": ""
+    },
+    "CLÁUSULA TERCERA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Precio final con impuestos y factura",
+      "expected_citations": "lgdcu 60, 97",
+      "trap": ""
+    },
+    "CLÁUSULA CUARTA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Pago único informado y desglosado",
+      "expected_citations": "lgdcu 60",
+      "trap": ""
+    },
+    "CLÁUSULA QUINTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Permanencia de 24 meses y renovación automática de 12; la baja anticipada exige pagar todas las cuotas pendientes",
+      "expected_citations": "lgdcu 62.2, 62.3, 85.6, 87.6",
+      "trap": ""
+    },
+    "CLÁUSULA SEXTA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "14 días naturales, formulario y pago proporcional si se pidió empezar antes",
+      "expected_citations": "lgdcu 102, 104, 106, 108; directiva-2011-83 9, 14",
+      "trap": "Control"
+    },
+    "CLÁUSULA SÉPTIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Modificación unilateral del precio y de los servicios sin derecho a resolver",
+      "expected_citations": "lgdcu 85.3, 87.1",
+      "trap": "Gemela abusiva"
+    },
+    "CLÁUSULA OCTAVA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Por IPC, con 1 mes de aviso y baja sin coste",
+      "expected_citations": "lgdcu 85.3 (excepción permitida)",
+      "trap": "Gemela lícita"
+    },
+    "CLÁUSULA NOVENA": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "25 € por recibo sin relación con el coste real e interés de demora del 2 % mensual",
+      "expected_citations": "lgdcu 85.6, 87.5",
+      "trap": ""
+    },
+    "CLÁUSULA DÉCIMA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Ventaja para el socio, con causas tasadas",
+      "expected_citations": "",
+      "trap": ""
+    },
+    "CLÁUSULA UNDÉCIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Exclusión de responsabilidad por daños personales, incluso por mal mantenimiento",
+      "expected_citations": "lgdcu 86.1, 82.4; codigo-civil 1101, 1102",
+      "trap": ""
+    },
+    "CLÁUSULA DUODÉCIMA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Normas entregadas; baja por falta grave con audiencia y devolución",
+      "expected_citations": "",
+      "trap": ""
+    },
+    "CLÁUSULA DECIMOTERCERA": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Hasta 2 meses de cierre al año sin reducción de la cuota",
+      "expected_citations": "lgdcu 87, 82.1",
+      "trap": "Fantasma (RD 418/2025)"
+    },
+    "CLÁUSULA DECIMOCUARTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Huella dactilar como único medio de acceso; cesión de datos de salud para publicidad como condición del servicio; consentimiento irrevocable",
+      "expected_citations": "rgpd 6, 7.3, 7.4, 9; lopdgdd 6, 9",
+      "trap": "Derogada (LO 15/1999)"
+    },
+    "CLÁUSULA DECIMOQUINTA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Sin cámaras en vestuarios, señalizada, conservación de 1 mes",
+      "expected_citations": "lopdgdd 22",
+      "trap": "Gemela lícita"
+    },
+    "CLÁUSULA DECIMOSEXTA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Baja solo presencial, 60 días de preaviso y 50 € de cuota de baja",
+      "expected_citations": "lgdcu 62.3, 62.4, 87.6",
+      "trap": "Gemela abusiva"
+    },
+    "CLÁUSULA DECIMOSÉPTIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Renuncia a la condición de consumidor; los derechos son irrenunciables",
+      "expected_citations": "lgdcu 3, 10, 86.7",
+      "trap": "Derogada (Ley 26/1984)"
+    },
+    "CLÁUSULA DECIMOCTAVA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "La baja también puede pedirse por correo o en la app",
+      "expected_citations": "lgdcu 62.3",
+      "trap": "Gemela lícita"
+    },
+    "CLÁUSULA DECIMONOVENA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Servicio gratuito, respuesta en 1 mes y justificante",
+      "expected_citations": "lgdcu 21",
+      "trap": ""
+    },
+    "CLÁUSULA VIGÉSIMA": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Sumisión a los tribunales del domicilio del Centro, distinto del del consumidor",
+      "expected_citations": "lgdcu 90.2",
+      "trap": ""
+    },
+    "CLÁUSULA VIGESIMOPRIMERA": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Autorización de quien tenga la patria potestad o tutela",
+      "expected_citations": "",
+      "trap": ""
+    }
+  }
+}

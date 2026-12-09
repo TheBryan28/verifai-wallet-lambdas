@@ -38,6 +38,8 @@ POSITIVE = [
     ("signature block", "Firma: ______________\nNombre: Pedro Pablo Ramírez", "Pedro Pablo Ramírez"),
     ("I, the undersigned", "Yo, Carlos Andrés Mejía, declaro que", "Carlos Andrés Mejía"),
     ("single surname after title", "El señor Pérez pagará el canon", "Pérez"),
+    ("notarial formula", "Ante mí, Ernesto Valcárcel Ibáñez, Notario del Ilustre Colegio de Madrid", "Ernesto Valcárcel Ibáñez"),
+    ("name before profession", "Interviene Rosa Elvira Cano Duque, abogada en ejercicio", "Rosa Elvira Cano Duque"),
 ]
 for name, text, person in POSITIVE:
     (out,), p = pseudonymize(text)
@@ -51,6 +53,7 @@ NEGATIVE = [
     ("clause heading", "CLÁUSULA PRIMERA. OBJETO. El arrendador entrega el inmueble"),
     ("place and date", "En Bogotá D.C., a 5 de marzo de 2026, comparecen las partes"),
     ("country", "República de Colombia, Ministerio de Vivienda"),
+    ("notarial terms", "Inscrita en el Colegio Notarial de Madrid. El Notario autoriza la escritura"),
 ]
 for name, text in NEGATIVE:
     (out,), p = pseudonymize(text)
@@ -70,6 +73,12 @@ check("counts include PERSON", p.counts().get("PERSON") == 1, str(p.counts()))
 # The ID number after the name is still replaced by its own pattern
 (out,), _ = pseudonymize("ANA MARÍA SUÁREZ, identificada con cédula de ciudadanía No. 52.345.678 de Bogotá")
 check("name and cédula", "[PERSON_1]" in out and "[CO_ID_1]" in out and "52.345.678" not in out, out)
+
+# An IBAN split by a line break is replaced whole, and a capitalized word on the next line is kept
+(out,), _ = pseudonymize("cuenta de cargo IBAN ES91 2100 0418 4502\n0005 1332. En adelante, el Socio.")
+check("IBAN across a line break", "[IBAN_1]" in out and "1332" not in out and "0005" not in out, repr(out))
+(out,), _ = pseudonymize("IBAN ES91 2100 0418 4502 0005 1332\nCLAUSULAS")
+check("IBAN keeps the next line", "[IBAN_1]" in out and "CLAUSULAS" in out, repr(out))
 
 # The contract used by the end-to-end test keeps its clause structure
 fixture = os.path.join(ROOT, "tests", "fixtures", "contrato-arrendamiento-prueba.pdf")

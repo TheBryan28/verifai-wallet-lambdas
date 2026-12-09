@@ -1192,7 +1192,26 @@ python3 -X utf8 tests/e2e_test.py                 # index-corpus -> extract -> a
 python3 -X utf8 tests/pseudonymization_test.py    # nombres propios y datos personales
 python3 -I -X utf8 api/tests/check_api.py api api/events
 python3 -I -X utf8 tests/eval/metrics_test.py     # métricas de la evaluación
+python3 -I -X utf8 tests/segmentation_stress.py   # 19 estilos de encabezado con límites conocidos
+python3 -I -X utf8 tests/segmentation_golden.py   # los PDF reales de prueba no cambian de segmentación
 ```
+
+**Segmentación.**
+- `segmentation_stress.py` genera contratos sintéticos con 19 estilos de encabezado y comprueba que cada cláusula empiece un segmento. Los estilos incluyen `PRIMERA.-`, `CLÁUSULA 5ª`, `5.-`, `IV.`, ordinales compuestos hasta la TRIGÉSIMA, listas internas y apartados `1.1`.
+- Tres estilos son límites conocidos: se dividen en bloques de tamaño fijo porque ningún patrón los encuentra.
+  - encabezados de solo título;
+  - encabezados en mitad de una línea;
+  - cláusulas numeradas muy cortas con listas numeradas dentro.
+- `segmentation_golden.py` falla si un cambio en `extract` altera cómo se dividen y seudonimizan los PDF reales de prueba. Tras un cambio deliberado, se revisa la diferencia y se actualiza con `--update`.
+
+**Antes de desplegar.** `tests/local_run.py` ejecuta el `extract` y el `analyze` de la copia de trabajo contra el corpus real y el modelo real de Bedrock, sin escribir en S3 ni en DynamoDB:
+
+```bash
+AWS_PROFILE=<perfil> python3 -I tests/local_run.py --out <carpeta> --mode hybrid --mode none \
+    contrato-trabajo-ES=ES=tests/eval/contracts/contrato-trabajo-ES.pdf
+```
+
+Los informes quedan con el formato que lee `run_eval.py --from-reports`.
 
 La prueba de extremo a extremo simula S3 y Bedrock en memoria y cubre:
 - **Indexación:** artículos derogados, bloques de jurisprudencia, reutilización de la caché, activación del manifiesto y corte por tiempo.

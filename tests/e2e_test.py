@@ -1,5 +1,5 @@
 """End-to-end local test: index-corpus -> extract (segmentation) -> analyze, with fake S3 and Bedrock."""
-import hashlib, importlib.util, io, json, os, shutil, sys, tempfile, types
+import hashlib, importlib.util, io, json, os, re, shutil, sys, tempfile, types
 import numpy as np
 from botocore.exceptions import ClientError
 
@@ -43,7 +43,8 @@ class FakeBedrock:
     def __init__(self):
         self.embeds = 0; self.converse_calls = []; self.tools = []
         self.citation_style = "ids"; self.judge_label = "pertinent"
-        self.misnumbered_answers = 0  # answers that number clauses by their heading, as models did
+        self.misnumbered_answers = 0  # answers that number clauses by their heading, without clause_start
+        self.shifted_answers = 0  # answers with every id one clause off, but the right clause_start
     def invoke_model(self, modelId, body, **kw):
         self.embeds += 1
         return {"body": io.BytesIO(json.dumps({"embedding": fake_vector(json.loads(body)["inputText"])}).encode())}
@@ -60,9 +61,14 @@ class FakeBedrock:
                     "stopReason": "tool_use", "usage": {"inputTokens": 300, "outputTokens": 50}}
         texts = dict(re.findall(r'<source id="([^"]+)"[^>]*>\n(.*?)\n</source>', prompt, re.S))
         findings = []
+        import html
         misnumber = self.misnumbered_answers > 0
         self.misnumbered_answers -= misnumber
-        for idx, attributes in re.findall(r'<clause id="c(\d+)"([^>]*)>', prompt):
+        shift = self.shifted_answers > 0
+        self.shifted_answers -= shift
+        found = re.findall(r'<clause id="([A-Z]{3})"([^>]*)>\n(.*?)\n</clause>', prompt, re.S)
+        codes = [code for code, _, _ in found]
+        for position, (code, attributes, text) in enumerate(found):
             ids = re.search(r'sources="([^"]*)"', attributes)
             first = ids.group(1).split(",")[0] if ids and ids.group(1) else ""
             if self.citation_style == "free":
@@ -76,9 +82,15 @@ class FakeBedrock:
             else:
                 quote = " ".join(texts[first].split()[:12]) if self.citation_style == "quoted" else "texto que no aparece en ninguna norma"
                 citations = [{"source_id": first, "quote": quote}, {"source_id": "INVENTED-99", "quote": "x"}]
-            number = max(1, int(idx) - 1) if misnumber else int(idx)  # preamble and PRIMERA both become c1
-            findings.append({"clause_id": f"c{number}", "risk": "high" if "penaliz" in prompt else "low",
-                             "category": "abusive_clause", "explanation": "e", "citations": citations})
+            finding = {"clause_id": code, "clause_start": " ".join(html.unescape(text).split()[:6]),
+                       "risk": "high" if "penaliz" in prompt else "low",
+                       "category": "abusive_clause", "explanation": "e", "citations": citations}
+            if misnumber:  # preamble and PRIMERA both get the first id, and no words to tell them apart
+                finding["clause_id"] = codes[max(0, position - 1)]
+                del finding["clause_start"]
+            elif shift:  # every id is the next clause's, the last one an id that does not exist
+                finding["clause_id"] = codes[position + 1] if position + 1 < len(codes) else "ZZZ"
+            findings.append(finding)
         return {"output": {"message": {"content": [{"toolUse": {"name": "report_findings", "input": {"findings": findings}}}]}},
                 "stopReason": "tool_use", "usage": usage}
 
@@ -212,12 +224,43 @@ bedrock.misnumbered_answers = 2  # wrong twice: duplicated c1 is dropped, the la
 _, report = run()
 assert [f["evaluated"] for f in report["findings"]] == [False] + [True] * (len(clauses) - 2) + [False],     [f["evaluated"] for f in report["findings"]]
 assert an.assignment_problems(clauses, [{"clause_id": f"c{c['index']}"} for c in clauses]) == {}
+assert an.assignment_problems(clauses, [{"clause_id": an.clause_code(c["index"])} for c in clauses]) == {}
 assert an.assignment_problems(clauses, [{"clause_id": "c1"}, {"clause_id": "C1"}, {"clause_id": "c99"}]) ==     {"duplicated": [1], "missing": [c["index"] for c in clauses[1:]], "unknown": ["99"]}
 assert an.finding_index({"clause_id": " c7 "}) == 7 and an.finding_index({"clause_index": 4}) == 4
 assert an.finding_index({"clause_id": "CLÁUSULA 3"}) is None
 prompt = [c for c, t in zip(bedrock.converse_calls, bedrock.tools) if t == "report_findings"][-1]
-assert '<clause id="c1"' in prompt["messages"][0]["content"][0]["text"] and "index=" not in prompt["messages"][0]["content"][0]["text"]
-assert "not ids" in prompt["system"][0]["text"]
+text = prompt["messages"][0]["content"][0]["text"]
+assert f'<clause id="{an.clause_code(1)}"' in text and '<clause id="c1"' not in text and "index=" not in text
+assert "not ids" in prompt["system"][0]["text"] and "clause_start" in prompt["system"][0]["text"]
+codes = [an.clause_code(i) for i in range(1, 2000)]
+assert len(set(codes)) == len(codes) and all(re.fullmatch(r"[A-Z]{3}", c) for c in codes)
+
+# ---- every id one clause off (VIGESIMOCUARTA under the id of VIGESIMOTERCERA): the copied words win ----
+calls = bedrock.tools.count("report_findings")
+bedrock.shifted_answers = 1
+_, report = run()
+# The parts of the long clause start alike, so their words cannot fix their shifted ids: one retry
+assert bedrock.tools.count("report_findings") - calls == 2
+assert all(f["evaluated"] for f in report["findings"]), [f["evaluated"] for f in report["findings"]]
+# Clauses with distinct openings: the shift is fixed without a retry, every finding on its own clause
+distinct = [c for c in clauses if "(part" not in c["heading"]]
+raw = [{"clause_id": an.clause_code(distinct[(i + 1) % len(distinct)]["index"]),
+        "clause_start": " ".join(c["text"].split()[:6])} for i, c in enumerate(distinct)]
+moved = an.assign_findings(distinct, raw)
+assert [f["_index"] for f in raw] == [c["index"] for c in distinct] and len(moved) == len(distinct), (raw, moved)
+assert an.assignment_problems(distinct, raw) == {}
+# Parts that start alike: the id decides when it is one of them
+parts = [c for c in clauses if "(part" in c["heading"]]
+same = " ".join(parts[1]["text"].split()[:6])
+assert an.clause_by_start(parts, same, parts[1]["index"]) == parts[1]["index"]
+assert an.clause_by_start(parts, same, None) is None
+# Words that match no clause, or several, fall back to the id
+raw = [{"clause_id": an.clause_code(clauses[0]["index"]), "clause_start": "texto que no está en ninguna cláusula"},
+       {"clause_id": an.clause_code(clauses[1]["index"]), "clause_start": "de"}]
+assert an.assign_findings(clauses, raw) == [] and [f["_index"] for f in raw] == [clauses[0]["index"], clauses[1]["index"]]
+raw = [{"clause_id": an.clause_code(clauses[0]["index"]), "clause_start": " ".join(clauses[1]["text"].split()[:6])}]
+moved = an.assign_findings(clauses, raw)
+assert raw[0]["_index"] == clauses[1]["index"] and moved == [{"id": an.clause_code(clauses[0]["index"]), "to": an.clause_code(clauses[1]["index"])}], (raw, moved)
 
 # ---- pertinence: score above the threshold, judge against, quote not in the source ----
 bedrock.citation_style = "quoted"

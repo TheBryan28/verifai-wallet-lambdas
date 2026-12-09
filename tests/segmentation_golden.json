@@ -1,0 +1,527 @@
+{
+ "tests/fixtures/contrato-arrendamiento-prueba.pdf": {
+  "clauses": [
+   [
+    "Preamble",
+    1,
+    121
+   ],
+   [
+    "PRIMERA.- OBJETO.",
+    1,
+    74
+   ],
+   [
+    "SEGUNDA.- TÉRMINO.",
+    1,
+    66
+   ],
+   [
+    "TERCERA.- CANON Y REAJUSTE.",
+    1,
+    68
+   ],
+   [
+    "CUARTA.- DEPÓSITO.",
+    1,
+    59
+   ],
+   [
+    "QUINTA.- MORA.",
+    1,
+    56
+   ],
+   [
+    "SEXTA.- INSPECCIÓN DEL INMUEBLE.",
+    1,
+    57
+   ],
+   [
+    "SÉPTIMA.- REPARACIONES.",
+    2,
+    50
+   ],
+   [
+    "OCTAVA.- TERMINACIÓN POR PARTE DEL ARRENDATARIO.",
+    2,
+    63
+   ],
+   [
+    "NOVENA.- TERMINACIÓN POR PARTE DEL ARRENDADOR.",
+    2,
+    54
+   ],
+   [
+    "DÉCIMA.- RENUNCIAS.",
+    2,
+    43
+   ],
+   [
+    "UNDÉCIMA.- SUBARRIENDO Y CESIÓN.",
+    2,
+    46
+   ],
+   [
+    "DUODÉCIMA.- SERVICIOS PÚBLICOS.",
+    2,
+    47
+   ],
+   [
+    "DÉCIMA TERCERA.- DATOS PERSONALES.",
+    2,
+    58
+   ],
+   [
+    "DÉCIMA CUARTA.- CLÁUSULA PENAL.",
+    2,
+    61
+   ],
+   [
+    "DÉCIMA QUINTA.- RESTITUCIÓN.",
+    3,
+    49
+   ],
+   [
+    "DÉCIMA SEXTA.- NOTIFICACIONES.",
+    3,
+    99
+   ]
+  ],
+  "replacements": {
+   "EMAIL": 1,
+   "CO_ID": 2,
+   "TAX_ID": 1,
+   "PHONE": 1,
+   "PERSON": 2
+  }
+ },
+ "tests/eval/contracts/contrato-prestamo-hipotecario-ES.pdf": {
+  "clauses": [
+   [
+    "Preamble",
+    1,
+    468
+   ],
+   [
+    "CLÁUSULA 1. OBJETO Y CAPITAL DEL PRÉSTAMO",
+    2,
+    144
+   ],
+   [
+    "CLÁUSULA 2. PLAZO Y AMORTIZACIÓN",
+    2,
+    152
+   ],
+   [
+    "CLÁUSULA 3. INTERÉS ORDINARIO DURANTE EL PERIODO FIJO",
+    2,
+    138
+   ],
+   [
+    "CLÁUSULA 4. INTERÉS ORDINARIO DURANTE EL PERIODO VARIABLE",
+    3,
+    175
+   ],
+   [
+    "CLÁUSULA 5. BONIFICACIONES Y PENALIZACIÓN DEL DIFERENCIAL",
+    3,
+    165
+   ],
+   [
+    "CLÁUSULA 6. COMISIONES",
+    3,
+    135
+   ],
+   [
+    "CLÁUSULA 7. COMISIÓN POR RECLAMACIÓN DE POSICIONES DEUDORAS",
+    4,
+    74
+   ],
+   [
+    "CLÁUSULA 8. AMORTIZACIÓN ANTICIPADA",
+    4,
+    151
+   ],
+   [
+    "CLÁUSULA 9. GASTOS A CARGO DE LA PARTE PRESTATARIA",
+    4,
+    173
+   ],
+   [
+    "CLÁUSULA 10. INTERÉS DE DEMORA",
+    4,
+    99
+   ],
+   [
+    "CLÁUSULA 11. CAPITALIZACIÓN DE INTERESES",
+    5,
+    65
+   ],
+   [
+    "CLÁUSULA 12. IMPUTACIÓN DE PAGOS",
+    5,
+    76
+   ],
+   [
+    "CLÁUSULA 13. VENCIMIENTO ANTICIPADO",
+    5,
+    256
+   ],
+   [
+    "CLÁUSULA 14. CONSTITUCIÓN DE LA HIPOTECA",
+    6,
+    146
+   ],
+   [
+    "CLÁUSULA 15. TASACIÓN Y PROCEDIMIENTOS DE EJECUCIÓN",
+    6,
+    138
+   ],
+   [
+    "CLÁUSULA 16. CERTIFICACIÓN DE SALDO Y PACTO DE LIQUIDEZ",
+    6,
+    70
+   ],
+   [
+    "CLÁUSULA 17. FIANZA SOLIDARIA",
+    6,
+    115
+   ],
+   [
+    "CLÁUSULA 18. SEGUROS",
+    7,
+    154
+   ],
+   [
+    "CLÁUSULA 19. MODIFICACIÓN DE LAS CONDICIONES",
+    7,
+    98
+   ],
+   [
+    "CLÁUSULA 20. CESIÓN DEL PRÉSTAMO",
+    7,
+    80
+   ],
+   [
+    "CLÁUSULA 21. COMPENSACIÓN",
+    7,
+    70
+   ],
+   [
+    "CLÁUSULA 22. PROTECCIÓN DE DATOS PERSONALES",
+    7,
+    180
+   ],
+   [
+    "CLÁUSULA 23. INCLUSIÓN EN FICHEROS DE SOLVENCIA",
+    8,
+    63
+   ],
+   [
+    "CLÁUSULA 24. COMUNICACIONES",
+    8,
+    74
+   ],
+   [
+    "CLÁUSULA 25. OBLIGACIONES SOBRE LA FINCA",
+    8,
+    85
+   ],
+   [
+    "CLÁUSULA 26. RENUNCIA A DERECHOS",
+    8,
+    77
+   ],
+   [
+    "CLÁUSULA 27. FUERO",
+    8,
+    73
+   ],
+   [
+    "CLÁUSULA 28. LEY APLICABLE",
+    9,
+    78
+   ],
+   [
+    "CLÁUSULA 29. SOLICITUD DE INSCRIPCIÓN Y COPIAS",
+    9,
+    65
+   ],
+   [
+    "CLÁUSULA 30. ACEPTACIÓN",
+    9,
+    114
+   ]
+  ],
+  "replacements": {
+   "ES_ID": 3,
+   "PERSON": 5
+  }
+ },
+ "tests/eval/contracts/contrato-trabajo-ES.pdf": {
+  "clauses": [
+   [
+    "Preamble",
+    1,
+    125
+   ],
+   [
+    "CLÁUSULA PRIMERA. OBJETO Y GRUPO PROFESIONAL. La Trabajadora prestará sus",
+    1,
+    57
+   ],
+   [
+    "CLÁUSULA SEGUNDA. LUGAR DE TRABAJO. Los servicios se prestarán en el centro de",
+    1,
+    50
+   ],
+   [
+    "CLÁUSULA TERCERA. MODALIDAD Y DURACIÓN. El presente contrato se celebra como",
+    1,
+    71
+   ],
+   [
+    "CLÁUSULA CUARTA. PERIODO DE PRUEBA. Se establece un periodo de prueba de doce",
+    1,
+    61
+   ],
+   [
+    "CLÁUSULA QUINTA. JORNADA Y HORARIO. La jornada será de cuarenta y ocho horas",
+    1,
+    62
+   ],
+   [
+    "CLÁUSULA SEXTA. DISPONIBILIDAD PERMANENTE. De conformidad con la Ley",
+    2,
+    78
+   ],
+   [
+    "CLÁUSULA SÉPTIMA. HORAS EXTRAORDINARIAS. La Trabajadora se obliga a realizar",
+    2,
+    48
+   ],
+   [
+    "CLÁUSULA OCTAVA. RETRIBUCIÓN. La Trabajadora percibirá un salario bruto anual de",
+    2,
+    55
+   ],
+   [
+    "CLÁUSULA NOVENA. PAGAS EXTRAORDINARIAS. Las dos pagas extraordinarias se",
+    2,
+    50
+   ],
+   [
+    "CLÁUSULA DÉCIMA. VACACIONES. La Trabajadora disfrutará de quince días naturales ",
+    2,
+    46
+   ],
+   [
+    "CLÁUSULA UNDÉCIMA. DESCUENTOS POR DAÑOS. La Empresa descontará de la",
+    2,
+    65
+   ],
+   [
+    "CLÁUSULA DUODÉCIMA. AUSENCIAS AL TRABAJO. Conforme al artículo 52.d) del",
+    2,
+    62
+   ],
+   [
+    "CLÁUSULA DECIMOTERCERA. EMBARAZO Y SITUACIÓN FAMILIAR. La",
+    2,
+    64
+   ],
+   [
+    "CLÁUSULA DECIMOCUARTA. MOVILIDAD FUNCIONAL Y GEOGRÁFICA. La",
+    3,
+    58
+   ],
+   [
+    "CLÁUSULA DECIMOQUINTA. NO COMPETENCIA POSTCONTRACTUAL. Durante los",
+    3,
+    66
+   ],
+   [
+    "CLÁUSULA DECIMOSEXTA. PACTO DE PERMANENCIA. En contraprestación por la",
+    3,
+    64
+   ],
+   [
+    "CLÁUSULA DECIMOSÉPTIMA. PROTECCIÓN DE DATOS Y CONTROL. De",
+    3,
+    76
+   ],
+   [
+    "CLÁUSULA DECIMOCTAVA. ACTIVIDAD SINDICAL. La Trabajadora se compromete a no",
+    3,
+    51
+   ],
+   [
+    "CLÁUSULA DECIMONOVENA. PREAVISO EN CASO DE DIMISIÓN. La Trabajadora que",
+    3,
+    49
+   ],
+   [
+    "CLÁUSULA VIGÉSIMA. RENUNCIA DE DERECHOS. La Trabajadora renuncia",
+    3,
+    48
+   ],
+   [
+    "CLÁUSULA VIGESIMOPRIMERA. REGLAMENTO INTERNO. La Trabajadora acepta y se",
+    3,
+    53
+   ],
+   [
+    "CLÁUSULA VIGESIMOSEGUNDA. RÉGIMEN DISCIPLINARIO. Conforme a lo dispuesto",
+    4,
+    58
+   ],
+   [
+    "CLÁUSULA VIGESIMOTERCERA. EXTINCIÓN E INDEMNIZACIÓN. En caso de",
+    4,
+    57
+   ],
+   [
+    "CLÁUSULA VIGESIMOCUARTA. CONVENIO Y NORMATIVA APLICABLE. En lo no",
+    4,
+    60
+   ],
+   [
+    "CLÁUSULA VIGESIMOQUINTA. RESOLUCIÓN DE CONFLICTOS. Las partes se",
+    4,
+    51
+   ],
+   [
+    "CLÁUSULA VIGESIMOSEXTA. COMUNICACIONES. Las comunicaciones entre las partes",
+    4,
+    78
+   ]
+  ],
+  "replacements": {
+   "EMAIL": 1,
+   "ES_ID": 2,
+   "PHONE": 1,
+   "PERSON": 2
+  }
+ },
+ "tests/eval/contracts/contrato-gimnasio-ES.pdf": {
+  "clauses": [
+   [
+    "Preamble",
+    1,
+    125
+   ],
+   [
+    "CLÁUSULA PRIMERA. OBJETO. El Centro pondrá a disposición del Socio el acceso a l",
+    1,
+    51
+   ],
+   [
+    "CLÁUSULA SEGUNDA. INSTALACIONES Y HORARIO. El centro permanecerá abierto de",
+    1,
+    59
+   ],
+   [
+    "CLÁUSULA TERCERA. CUOTA Y FORMA DE PAGO. La cuota mensual de la modalidad",
+    1,
+    67
+   ],
+   [
+    "CLÁUSULA CUARTA. MATRÍCULA. En el momento del alta el Socio abonará una matrícul",
+    1,
+    51
+   ],
+   [
+    "CLÁUSULA QUINTA. DURACIÓN Y RENOVACIÓN. El contrato tiene una duración mínima",
+    1,
+    62
+   ],
+   [
+    "CLÁUSULA SEXTA. DERECHO DE DESISTIMIENTO. Al tratarse de un contrato celebrado",
+    2,
+    78
+   ],
+   [
+    "CLÁUSULA SÉPTIMA. MODIFICACIÓN DE LA CUOTA. El Centro podrá modificar en",
+    2,
+    59
+   ],
+   [
+    "CLÁUSULA OCTAVA. ACTUALIZACIÓN ANUAL. La cuota podrá actualizarse una vez al",
+    2,
+    67
+   ],
+   [
+    "CLÁUSULA NOVENA. RECIBOS DEVUELTOS. Por cada recibo devuelto el Centro cargará a",
+    2,
+    60
+   ],
+   [
+    "CLÁUSULA DÉCIMA. SUSPENSIÓN TEMPORAL DE LA CUOTA. El Socio podrá",
+    2,
+    51
+   ],
+   [
+    "CLÁUSULA UNDÉCIMA. RESPONSABILIDAD. El Centro no será responsable de las",
+    2,
+    63
+   ],
+   [
+    "CLÁUSULA DUODÉCIMA. NORMAS DE USO. El Socio se compromete a respetar las normas",
+    2,
+    78
+   ],
+   [
+    "CLÁUSULA DECIMOTERCERA. CIERRES TEMPORALES. De conformidad con el Real",
+    2,
+    60
+   ],
+   [
+    "CLÁUSULA DECIMOCUARTA. PROTECCIÓN DE DATOS. Conforme a la Ley Orgánica",
+    3,
+    87
+   ],
+   [
+    "CLÁUSULA DECIMOQUINTA. VIDEOVIGILANCIA. Por razones de seguridad, el Centro",
+    3,
+    64
+   ],
+   [
+    "CLÁUSULA DECIMOSEXTA. BAJA VOLUNTARIA. Una vez cumplido el periodo de",
+    3,
+    66
+   ],
+   [
+    "CLÁUSULA DECIMOSÉPTIMA. CONDICIÓN DE CONSUMIDOR. De acuerdo con la Ley",
+    3,
+    63
+   ],
+   [
+    "CLÁUSULA DECIMOCTAVA. COMUNICACIONES. Las comunicaciones del Centro al Socio",
+    3,
+    44
+   ],
+   [
+    "CLÁUSULA DECIMONOVENA. ATENCIÓN AL CLIENTE Y RECLAMACIONES. El",
+    3,
+    61
+   ],
+   [
+    "CLÁUSULA VIGÉSIMA. JURISDICCIÓN. Para cualquier controversia derivada del presen",
+    3,
+    30
+   ],
+   [
+    "CLÁUSULA VIGESIMOPRIMERA. MENORES DE EDAD. Los menores de dieciséis años",
+    3,
+    90
+   ]
+  ],
+  "replacements": {
+   "EMAIL": 1,
+   "IBAN": 1,
+   "ES_ID": 2,
+   "PHONE": 1,
+   "PERSON": 2
+  }
+ }
+}
