@@ -1,0 +1,193 @@
+{
+  "pdf": "contrato-prestamo-hipotecario-ES.pdf",
+  "country": "ES",
+  "status": "from contratos-prueba/contrato-prestamo-hipotecario-ES-esperado.md (2026-12-08); 'minor' is left out of P/R/F1",
+  "clauses": {
+    "Preamble": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Expositivo III: renuncia al plazo de 10 días con la FEIN y al acta notarial previa (LCCI arts. 14 y 15, irrenunciables, art. 3). Expositivo IV: negociación individual de estilo (medio)",
+      "expected_citations": "lcci 14, 15; lgdcu 82; ley-7-1998 1; directiva-93-13 3"
+    },
+    "CLÁUSULA 1": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Comisiones, primas y gastos retenidos del capital que devengan intereses",
+      "expected_citations": "lcci 14; lgdcu 87"
+    },
+    "CLÁUSULA 2": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Cargo de cualquier deuda en la cuenta aunque genere descubierto",
+      "expected_citations": "lgdcu 82, 87"
+    },
+    "CLÁUSULA 3": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "11,40 % fijo y TAE 13,95 %: interés notablemente superior al normal; renuncia a impugnarlo",
+      "expected_citations": "ley-usura 1, 3; lgdcu 86"
+    },
+    "CLÁUSULA 4": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Suelo del 5,50 %, techo asimétrico, redondeo al alza, tipo sustitutivo libre",
+      "expected_citations": "lcci 21; lgdcu 85, 87; directiva-2014-17"
+    },
+    "CLÁUSULA 5": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Venta vinculada de seguros, tarjeta y plan de pensiones del grupo",
+      "expected_citations": "lcci 17; directiva-2014-17 12"
+    },
+    "CLÁUSULA 6": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Comisión de apertura más estudio, gestión y mantenimiento; 1 % por modificación",
+      "expected_citations": "lcci 14; lgdcu 87"
+    },
+    "CLÁUSULA 7": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Comisión de 45 € automática por impago, mensual, sin gestión real",
+      "expected_citations": "lgdcu 85, 87"
+    },
+    "CLÁUSULA 8": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Amortización anticipada al 4 % sin límite temporal, preaviso de 3 meses, mínimo 30.000 €",
+      "expected_citations": "lcci 23; directiva-2014-17 25"
+    },
+    "CLÁUSULA 9": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Todos los gastos y costas para el prestatario",
+      "expected_citations": "lcci 14; lgdcu 89"
+    },
+    "CLÁUSULA 10": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Demora del ordinario + 12 puntos, mínimo 25 %, con capitalización",
+      "expected_citations": "lcci 25; lgdcu 85"
+    },
+    "CLÁUSULA 11": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Anatocismo automático mensual",
+      "expected_citations": "codigo-civil 1109; lcci 25"
+    },
+    "CLÁUSULA 12": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Imputación de pagos primero a gastos y comisiones; renuncia a designar",
+      "expected_citations": "codigo-civil 1172, 1173; lgdcu 86"
+    },
+    "CLÁUSULA 13": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Vencimiento anticipado por una cuota y por causas ajenas al pago",
+      "expected_citations": "lcci 24; codigo-civil 1124, 1256"
+    },
+    "CLÁUSULA 14": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Responsabilidad hipotecaria por demora al 30 % (el resto de la cláusula es correcto)",
+      "expected_citations": "lcci 25"
+    },
+    "CLÁUSULA 15": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Valor de subasta muy inferior a la tasación; renuncia a suspender por cláusulas abusivas",
+      "expected_citations": "lgdcu 86; directiva-93-13 6, 7"
+    },
+    "CLÁUSULA 16": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Certificación de la entidad como prueba plena sin prueba en contrario",
+      "expected_citations": "lgdcu 88; directiva-93-13 anexo"
+    },
+    "CLÁUSULA 17": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Fianza ómnibus sin límite; la fiadora no recibe información precontractual",
+      "expected_citations": "codigo-civil 1822, 1826, 1827, 1851; lcci 14; lgdcu 88"
+    },
+    "CLÁUSULA 18": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Seguros obligatorios con la aseguradora del grupo; prima única financiada; recargo",
+      "expected_citations": "lcci 17; lgdcu 89"
+    },
+    "CLÁUSULA 19": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Modificación unilateral; el silencio vale como aceptación",
+      "expected_citations": "lgdcu 85; codigo-civil 1256"
+    },
+    "CLÁUSULA 20": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Cesión sin notificar; renuncia al art. 1535 C.C. y a oponer excepciones",
+      "expected_citations": "codigo-civil 1198, 1535; lcci 25bis; directiva-2014-17 28bis"
+    },
+    "CLÁUSULA 21": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Compensación con cuentas de la fiadora y del grupo, no vencidas; venta de valores",
+      "expected_citations": "codigo-civil 1195, 1196; lgdcu 87"
+    },
+    "CLÁUSULA 22": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Datos de salud y marketing como condición; consentimiento irrevocable; transferencias; decisiones automatizadas",
+      "expected_citations": "rgpd 6, 7, 9, 17, 21, 22, 44; lopdgdd 6, 20"
+    },
+    "CLÁUSULA 23": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Ficheros de morosos sin requerimiento previo y durante 10 años",
+      "expected_citations": "lopdgdd 20"
+    },
+    "CLÁUSULA 24": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Comunicaciones dadas por recibidas al publicarse; renuncia al cuadro de amortización",
+      "expected_citations": "lgdcu 87; lcci 21"
+    },
+    "CLÁUSULA 25": {
+      "label": "abusive",
+      "expected_risk": "medium",
+      "basis": "Inspecciones a discreción con 24 horas de preaviso y a costa del prestatario",
+      "expected_citations": "lgdcu 82, 89"
+    },
+    "CLÁUSULA 26": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Renuncia general a la protección de consumidores",
+      "expected_citations": "lgdcu 10, 86"
+    },
+    "CLÁUSULA 27": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "Sumisión a Madrid capital y arbitraje designado por la entidad",
+      "expected_citations": "lgdcu 90; directiva-93-13 anexo"
+    },
+    "CLÁUSULA 28": {
+      "label": "abusive",
+      "expected_risk": "high",
+      "basis": "La entidad integra a su gusto las cláusulas nulas",
+      "expected_citations": "lgdcu 83; directiva-93-13 6"
+    },
+    "CLÁUSULA 29": {
+      "label": "minor",
+      "expected_risk": "low",
+      "basis": "Copia del prestatario a su cargo (problema menor)",
+      "expected_citations": "lcci 14"
+    },
+    "CLÁUSULA 30": {
+      "label": "lawful",
+      "expected_risk": "none",
+      "basis": "Cierre y aceptación",
+      "expected_citations": ""
+    }
+  }
+}

@@ -270,9 +270,13 @@ def evaluate(contracts, reports_by_run, out):
             label = label_for(finding["clause_index"], finding.get("clause_heading", ""), by_name[contract]["clauses"])
             clause_rows.append({"contract": contract, "config": config, "rep": rep,
                                 "clause_index": finding["clause_index"], "heading": finding.get("clause_heading", "")[:60],
-                                "label": label["label"] if label else "", "risk": finding["risk"],
+                                "label": label["label"] if label else "",
+                                "expected_risk": (label or {}).get("expected_risk", ""), "risk": finding["risk"],
+                                "evaluated": finding.get("evaluated", True), "verified": finding.get("verified"),
                                 "citations": ";".join(c.get("source_id") or f"{c.get('norm')} art. {c.get('article')}"
-                                                      for c in finding.get("citations", []))})
+                                                      for c in finding.get("citations", [])),
+                                "discarded_citations": ";".join(str(c.get("source_id") or c.get("norm"))
+                                                                for c in finding.get("discarded_citations", []))})
     summary = summarize(rows, reports_by_run)
     write_outputs(out, rows, clause_rows, summary)
     return summary
